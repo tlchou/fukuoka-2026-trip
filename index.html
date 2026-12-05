@@ -401,18 +401,18 @@
             <span>台灣入境海關 ＆ 航空攜帶規範提醒</span>
           </div>
           <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-darkMint/15 text-emerald-800 dark:text-darkMint font-bold shrink-0">
-            本頁均為可帶回台灣清單
+            全29項均為可帶回台灣清單
           </span>
         </div>
 
         <div class="grid grid-cols-1 gap-2 text-xs sm:text-sm text-slateInk/90 dark:text-darkText/90 leading-relaxed">
           <div class="p-3 rounded-xl bg-rose-50/80 dark:bg-rose-950/35 border border-rose-200/80 dark:border-rose-800/50">
             <strong class="text-terracotta dark:text-rose-400">❌ 嚴禁攜帶任何肉類製品入境台灣：</strong>
-            包含真空包裝肉乾、含肉塊/肉末的泡麵與調理包、肉鬆蛋捲、火腿香腸，以及著名的<strong>「努努雞（冷炸雞）」</strong>（請務必在日本當地吃完，切勿帶上飛機回台，違者重罰 20 萬起）。
+            包含真空包裝肉乾、含肉塊/肉末的泡麵與調理包、肉鬆蛋捲、火腿香腸，以及著名的<strong>「努努雞（冷炸雞）」</strong>（請務必在日本當地吃完，切勿帶上飛機回台，違者重罰 20 萬起；若買拉麵禮盒請挑選純湯包＋麵條無叉燒肉塊款）。
           </div>
           <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-darkAmber/10 border border-amber-200/80 dark:border-darkAmber/30">
             <strong class="text-amber-900 dark:text-darkAmber">✈️ 液體／膏狀與生鮮明太子托運規定：</strong>
-            生鮮冷藏明太子、明太子美乃滋管裝、果凍布丁等單件超過 100ml 的膏狀/液體類<strong>必須放進行李箱託運</strong>（不可手提上機）；常溫「明太子仙貝」與餅乾則手提、託運皆可。
+            生鮮冷藏明太子、明太子美乃滋管裝、透明醬油／老店釀造醬油等單件超過 100ml 的液體／膏狀類<strong>必須放進行李箱託運</strong>（不可手提上機）；常溫「明太子仙貝」、和菓子與茶葉則手提、託運皆可。
           </div>
         </div>
       </div>
@@ -420,13 +420,13 @@
       <!-- 採買進度與分類篩選 -->
       <div class="bg-white dark:bg-darkCard rounded-2xl p-4 shadow-sm border border-stone-200/70 dark:border-darkBorder">
         <div class="flex items-center justify-between mb-2">
-          <h2 class="font-serif text-lg font-bold text-slateInk dark:text-darkText">福岡必買伴手禮 ＆ 宇治名茶清單</h2>
+          <h2 class="font-serif text-lg font-bold text-slateInk dark:text-darkText">福岡限定 ＆ 機場免稅必買伴手禮全攻略</h2>
           <span id="souvenir-progress-badge" class="text-xs px-2.5 py-1 rounded-full bg-sage/15 dark:bg-darkMint/15 text-sage dark:text-darkMint font-bold">
-            已購 0 / 13
+            已購 0 / 29
           </span>
         </div>
         <p class="text-xs text-warmGray dark:text-darkMuted leading-relaxed">
-          點擊每張卡片右上角的「<strong class="text-slateInk dark:text-darkText">標記已買</strong>」可自動記錄採買進度；點擊下方按鈕可依類型篩選並直接開啟購買地點導航。
+          特別整理<strong>「只有福岡／九州才買得到」</strong>的限定銘菓、<strong>各景點專屬土產</strong>、<strong>傳統工藝品</strong>以及<strong>Day 5 福岡機場國際線出境免稅必買</strong>（不佔行李箱額度、免稅直接提上機）！點擊「<strong class="text-slateInk dark:text-darkText">標記已買</strong>」可自動記錄採買進度。
         </p>
 
         <!-- 伴手禮分類篩選按鈕 -->
@@ -1318,7 +1318,7 @@
       }
     ];
 
-    // ==================== 美食精選資料庫 (25間完整收錄) ====================
+    // ==================== 美食精選資料庫 (26間完整收錄) ====================
     const foodData = [
       {
         name: "Bread, Espresso & Hakata &&",
@@ -1553,20 +1553,66 @@
         hours: "08:00 – 20:00",
         note: "建築大師隈研吾以 2,000 根杉木交織設計的知名概念店，參拜完適合帶長輩進去點杯熱拿鐵拍照歇腳。",
         mapQuery: "スターバックス コーヒー 太宰府天満宮表参道店"
+      },
+      {
+        name: "【機場必吃】博多長濱拉麵 幸ちゃんラーメン（國際線出境後 3F）",
+        category: "機場必吃美食",
+        tabelog: "3.48",
+        area: "福岡機場 國際線航廈 3F 出境後美食街",
+        hours: "07:30 – 21:00",
+        note: "由名店「博多一幸舍」創辦人打造的輕盈豚骨拉麵！過完安檢與海關後就能在登機門旁吃到熱騰騰正宗拉麵，湯頭順口不油膩，Day 5 搭 12:10 JX843 登機前吃最方便。",
+        mapQuery: "幸ちゃんラーメン 福岡空港国際線"
+      },
+      {
+        name: "【機場必吃】元祖牛腸鍋 樂天地（國際線出境後 3F 美食街）",
+        category: "機場必吃美食",
+        tabelog: "3.44",
+        area: "福岡機場 國際線航廈 3F 出境後美食街",
+        hours: "08:00 – 21:00",
+        note: "回台灣前的最後機會！提供一人份個人牛腸鍋定食（附白飯與明太子），過安檢後在候機區就能輕鬆享用福岡招牌牛腸鍋，完全不用擔心趕飛機。",
+        mapQuery: "もつ鍋 楽天地 福岡空港国際線"
+      },
+      {
+        name: "【機場必吃】海鮮丼・天婦羅 博多長濱海鮮丼 うみの食堂（國際線 3F）",
+        category: "機場必吃美食",
+        tabelog: "3.42",
+        area: "福岡機場 國際線航廈 3F 出境後美食街",
+        hours: "07:30 – 21:00",
+        note: "過海關後想幫長輩點清爽熟食或海鮮丼的首選！有新鮮九州海鮮丼、炸蝦天婦羅蓋飯與熱烏龍麵，出餐快速、座位寬敞。",
+        mapQuery: "福岡空港 国際線 フードコート"
+      },
+      {
+        name: "【機場必吃】博多名代 吉塚鰻魚屋（國內線航廈 3F）",
+        category: "機場必吃美食",
+        tabelog: "3.56",
+        area: "福岡機場 國內線航廈 3F（須搭免費接駁巴士往返國際線）",
+        hours: "10:30 – 21:00",
+        note: "創業超過 150 年的博多第一鰻魚飯名店機場分店！外酥內嫩的蒲燒鰻魚飯深受長輩喜愛（注意：位於「國內線」航廈 3F，因 JX843 為 12:10 國際線起飛，Day 5 回程較趕，較適合 Day 1 抵達時想先衝國內線吃午餐才安排）。",
+        mapQuery: "博多名代 吉塚うなぎ屋 福岡空港店"
+      },
+      {
+        name: "【機場必吃】拉麵滑走路（國內線航廈 3F 美食街）",
+        category: "機場必吃美食",
+        tabelog: "3.55",
+        area: "福岡機場 國內線航廈 3F（集結海鳴、一幸舍、まんかい等 9 大名店）",
+        hours: "10:00 – 21:00",
+        note: "集結「拉麵海鳴（魚介豚骨）」、「博多一幸舍」、「滿懷（Mankai）」等九州人氣拉麵名店！同樣位於國內線航廈（搭接駁車往返國際線約 15 分鐘），Day 5 回程建議直接留在國際線過安檢吃幸ちゃん拉麵較從容。",
+        mapQuery: "ラーメン滑走路 福岡空港"
       }
     ];
 
-    // ==================== 可帶回台灣之必買伴手禮資料庫 (13項，含包裝示意插畫與辨識特徵) ====================
+    // ==================== 可帶回台灣之必買伴手禮資料庫 (20項完整收錄，含福岡限定＆各景點特產) ====================
     const souvenirData = [
+      // --- 福岡限定甜點 ---
       {
         id: "souv-amanberry",
         name: "Amanberry 福岡甘王草莓奶油脆餅",
         jpName: "アマンベリー（AMANBERRY）",
-        category: "甜點餅乾",
-        customsNote: "✅ 手提／託運皆可",
+        category: "福岡限定甜點",
+        customsNote: "✅ 手提／託運皆可（全日本僅博多阪急獨賣）",
         where: "博多阪急 B1（阪急百貨地下一樓）",
         packFeature: "純白質感紙盒＋紅色立體草莓燙金插畫，獨立小包裝上有鮮紅草莓圖案。",
-        desc: "博多阪急限定超人氣排隊伴手禮！酥脆薄餅夾著香濃生巧克力奶油與一整顆乾燥福岡甘王草莓，外盒精緻體面，建議上午或下午早點去買以免完售。",
+        desc: "全日本只有博多阪急買得到的超人氣排隊神級伴手禮！酥脆貓舌餅夾著柔滑生巧克力奶油與一整顆乾燥福岡甘王草莓，建議上午或下午早點去買以免完售。",
         mapQuery: "博多阪急",
         imgQuery: "AMANBERRY アマンベリー 博多阪急 パッケージ",
         svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -1579,10 +1625,30 @@
         </svg>`
       },
       {
+        id: "souv-sugar-butter-amaou",
+        name: "Sugar Butter Tree 博多限定「甘王草莓奶油夾心」",
+        jpName: "シュガーバターの木 あまおう苺バター",
+        category: "福岡限定甜點",
+        customsNote: "✅ 手提／託運皆可（博多限定口味）",
+        where: "博多阪急 B1 ／ JR 博多站 MING ／ 福岡機場",
+        packFeature: "清新粉藍與粉紅雙色禮盒，印有大顆紅草莓與經典穀物夾心餅圖案。",
+        desc: "知名砂糖奶油樹專為博多打造的限定款！使用 100% 福岡產甘王草莓果汁製成厚實草莓白巧克力夾心，香脆不膩，連台灣也沒有販售。",
+        mapQuery: "シュガーバターの木 博多阪急",
+        imgQuery: "シュガーバターの木 あまおう苺バター 博多限定 箱",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#EFF6FF"/>
+          <rect x="14" y="15" width="92" height="66" rx="6" fill="#93C5FD" stroke="#3B82F6" stroke-width="1.5"/>
+          <rect x="22" y="23" width="76" height="50" rx="4" fill="#FFF1F2"/>
+          <circle cx="48" cy="43" r="10" fill="#E11D48"/>
+          <rect x="62" y="34" width="24" height="18" rx="3" fill="#FDE68A" stroke="#D97706"/>
+          <text x="60" y="65" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1E3A8A" font-family="sans-serif">博多限定 甘王草莓</text>
+        </svg>`
+      },
+      {
         id: "souv-pbs",
         name: "PRESS BUTTER SAND（福岡限定甘王草莓 ＆ 明太子起司）",
         jpName: "プレスバターサンド（あまおう苺 / 明太チーズ）",
-        category: "甜點餅乾",
+        category: "福岡限定甜點",
         customsNote: "✅ 手提／託運皆可（建議手提防壓碎）",
         where: "JR 博多站內店（MING 商圈旁）／ 福岡機場免稅店",
         packFeature: "簡約幾何硬紙盒＋英文大字 PRESS BUTTER SAND（甘王草莓為粉紅盒、明太子起司為橘紅盒）。",
@@ -1599,14 +1665,34 @@
         </svg>`
       },
       {
+        id: "souv-torimon",
+        name: "明月堂 博多通饅頭（博多通りもん）",
+        jpName: "明月堂 博多通りもん",
+        category: "福岡限定甜點",
+        customsNote: "✅ 手提／託運皆可（堅持僅在福岡近郊販售）",
+        where: "JR 博多站各伴手禮店 ／ 天神百貨 ／ 福岡機場免稅店",
+        packFeature: "黃底紅邊禮盒，封面印有金色獎牌與毛筆字「博多通りもん」。",
+        desc: "連續 24 年榮獲世界品質評鑑金賞、創下金氏世界紀錄的福岡王者伴手禮！奶香外皮包裹入口即化的白豆沙奶油餡，且官方堅持不跨區設櫃，只有來福岡才買得到。",
+        mapQuery: "明月堂 博多駅マイング店",
+        imgQuery: "明月堂 博多通りもん 箱 パッケージ",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#FFFBEB"/>
+          <rect x="14" y="16" width="92" height="64" rx="6" fill="#FDE047" stroke="#DC2626" stroke-width="2.5"/>
+          <circle cx="32" cy="34" r="9" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
+          <text x="32" y="37" text-anchor="middle" font-size="7" font-weight="bold" fill="#FFF">金賞</text>
+          <text x="68" y="48" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991B1B" font-family="serif">博多通りもん</text>
+          <text x="68" y="63" text-anchor="middle" font-size="8" fill="#78350F" font-family="serif">明月堂</text>
+        </svg>`
+      },
+      {
         id: "souv-tsukushi",
         name: "如水庵 筑紫麻糬（筑紫もち）",
         jpName: "如水庵 筑紫もち",
-        category: "甜點餅乾",
+        category: "福岡限定甜點",
         customsNote: "✅ 手提／託運皆可",
         where: "JR 博多站 MING / DEITOS 伴手禮街 ／ 福岡機場",
-        packFeature: "藍底白色博多織紋（獻上柄）和風包裝紙，內附小竹籤與黑糖蜜小瓶。",
-        desc: "福岡經典代表和菓子！軟糯黃豆粉麻糬淋上香濃黑糖蜜，獨立小包裝方便分送親友與長輩配熱茶享用。",
+        packFeature: "藍底白色博多織紋（獻上柄）或粉白風呂敷和風禮盒，內附小竹籤與黑糖蜜小瓶。",
+        desc: "福岡百年老舖如水庵代表和菓子！軟糯黃豆粉麻糬淋上香濃黑糖蜜，開箱儀式感十足，長輩配熱茶享用最對味。",
         mapQuery: "如水庵 博多駅マイング店",
         imgQuery: "如水庵 筑紫もち パッケージ",
         svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -1620,14 +1706,53 @@
         </svg>`
       },
       {
+        id: "souv-tirolian",
+        name: "千鳥屋本家 提洛爾奶油捲心酥（福岡限定甘王草莓）",
+        jpName: "千鳥饅頭総本舗 チロリアン（あまおう苺）",
+        category: "福岡限定甜點",
+        customsNote: "✅ 手提／託運皆可",
+        where: "JR 博多站 MING ／ 博多阪急 ／ 天神百貨 ／ 福岡機場",
+        packFeature: "阿爾卑斯山童話風圓筒鐵罐或彩色小包裝，福岡限定款為草莓紅配色包裝。",
+        desc: "創業於 1630 年的福岡老字號千鳥屋招牌點心！酥脆牛奶捲心酥填入滑順「福岡甘王草莓奶油」或「八女抹茶奶油」，圓筒鐵罐可愛又好帶。",
+        mapQuery: "千鳥饅頭総本舗 博多駅マイング店",
+        imgQuery: "千鳥屋 チロリアン あまおう 缶",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#FFF1F2"/>
+          <rect x="34" y="14" width="52" height="68" rx="8" fill="#F43F5E" stroke="#BE123C" stroke-width="1.5"/>
+          <rect x="34" y="14" width="52" height="10" rx="4" fill="#FDE047"/>
+          <circle cx="60" cy="44" r="13" fill="#FFFBEB"/>
+          <text x="60" y="47" text-anchor="middle" font-size="7" font-weight="bold" fill="#9F1239" font-family="sans-serif">TIROLIAN</text>
+          <text x="60" y="71" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#FFE4E6" font-family="serif">千鳥屋 甘王苺</text>
+        </svg>`
+      },
+      {
+        id: "souv-tsurunoko",
+        name: "石村萬盛堂 鶴乃子（福岡百年棉花糖和菓子）",
+        jpName: "石村萬盛堂 鶴乃子",
+        category: "福岡限定甜點",
+        customsNote: "✅ 手提／託運皆可",
+        where: "JR 博多站 MING ／ 博多阪急 ／ 福岡機場",
+        packFeature: "白底紅鶴吉祥插畫方盒，打開是像水煮蛋般潔白圓潤的獨立小包裝。",
+        desc: "1905 年誕生於博多的百年銘菓！軟綿輕盈的棉花糖外皮包裹細緻黃豆沙內餡，口感入口即化、甜度溫和，鶴的吉祥寓意非常適合送給家中長輩。",
+        mapQuery: "石村萬盛堂 博多駅マイング店",
+        imgQuery: "石村萬盛堂 鶴乃子 箱 パッケージ",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#FEF2F2"/>
+          <rect x="18" y="16" width="84" height="64" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+          <ellipse cx="60" cy="43" rx="16" ry="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+          <ellipse cx="60" cy="43" rx="7" ry="5" fill="#FACC15"/>
+          <text x="60" y="69" text-anchor="middle" font-size="10" font-weight="bold" fill="#B91C1C" font-family="serif">博多銘菓 鶴乃子</text>
+        </svg>`
+      },
+      {
         id: "souv-fukusaya",
         name: "福砂屋 長崎蜂蜜蛋糕（五三燒／小方盒）",
         jpName: "福砂屋 カステラ（フクサヤキューブ）",
-        category: "甜點餅乾",
+        category: "福岡限定甜點",
         customsNote: "✅ 手提／託運皆可",
         where: "JR 博多站 MING ／ 博多阪急 ／ 岩田屋 ／ 福岡機場免稅店",
         packFeature: "招牌「蝙蝠商標」搭配鮮黃色長條紙盒，或繽紛幾何圖案的立方體小方盒（Cube）。",
-        desc: "百年老舖招牌蜂蜜蛋糕，底部保留粗顆粒雙目糖結晶、蛋糕體濕潤綿密，推薦購買彩色可愛的「立方體小方盒」送禮最方便。",
+        desc: "九州百年老舖招牌蜂蜜蛋糕，底部保留粗顆粒雙目糖結晶、蛋糕體濕潤綿密，推薦購買彩色可愛的「立方體小方盒」送禮最方便。",
         mapQuery: "福砂屋 博多駅マイング店",
         imgQuery: "福砂屋 カステラ フクサヤキューブ パッケージ",
         svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -1639,35 +1764,95 @@
           <text x="60" y="68" text-anchor="middle" font-size="7.5" fill="#854D0E" font-family="sans-serif">カステラ</text>
         </svg>`
       },
+
+      // --- 熊本城・柳川・太宰府景點限定 ---
       {
-        id: "souv-torimon",
-        name: "明月堂 博多通饅頭（博多通りもん）",
-        jpName: "明月堂 博多通りもん",
-        category: "甜點餅乾",
-        customsNote: "✅ 手提／託運皆可",
-        where: "JR 博多站各伴手禮店 ／ 天神百貨 ／ 福岡機場免稅店",
-        packFeature: "黃底紅邊禮盒，封面印有金色獎牌與毛筆字「博多通りもん」。",
-        desc: "連續多年榮獲世界食品品質評鑑金獎的福岡國民伴手禮，奶香外皮包裹綿密白豆沙內餡，口感細緻不乾口。",
-        mapQuery: "明月堂 博多駅マイング店",
-        imgQuery: "明月堂 博多通りもん 箱 パッケージ",
+        id: "souv-kumamoto-jindaiko",
+        name: "【Day 2 熊本限定】香梅 譽之陣太鼓 ＆ 武者返夾心派",
+        jpName: "お菓子の香梅 誉の陣太鼓 / 武者がえし",
+        category: "景點限定特產",
+        customsNote: "✅ 手提／託運皆可（Day 2 熊本城彩苑／熊本站必買）",
+        where: "Day 2 櫻之馬場 城彩苑 ／ JR 熊本站「肥後よかモン市場」",
+        packFeature: "陣太鼓為金色圓餅鋁箔獨立包裝（附專用小塑膠刀）；武者返為紫紅和風禮盒。",
+        desc: "熊本最經典的兩大百年和菓子！譽之陣太鼓以北海道大納言紅豆包裹軟糯求肥；武者返則是百層酥皮包滑順紅豆泥，在熊本城彩苑或熊本站購買最齊全。",
+        mapQuery: "桜の馬場 城彩苑",
+        imgQuery: "お菓子の香梅 誉の陣太鼓 武者がえし 箱",
         svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <rect width="120" height="96" rx="12" fill="#FFFBEB"/>
-          <rect x="14" y="16" width="92" height="64" rx="6" fill="#FDE047" stroke="#DC2626" stroke-width="2.5"/>
-          <circle cx="32" cy="34" r="9" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
-          <text x="32" y="37" text-anchor="middle" font-size="7" font-weight="bold" fill="#FFF">金賞</text>
-          <text x="68" y="48" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991B1B" font-family="serif">博多通りもん</text>
-          <text x="68" y="63" text-anchor="middle" font-size="8" fill="#78350F" font-family="serif">明月堂</text>
+          <circle cx="60" cy="43" r="24" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+          <circle cx="60" cy="43" r="18" fill="#FDE047"/>
+          <text x="60" y="46" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#78350F" font-family="serif">誉の陣太鼓</text>
+          <text x="60" y="82" text-anchor="middle" font-size="8" font-weight="bold" fill="#92400E" font-family="sans-serif">熊本城彩苑・熊本站</text>
         </svg>`
       },
       {
+        id: "souv-kumamoto-kurisenri",
+        name: "【Day 2 熊本限定】福田屋 栗千里（熊本和栗蒙布朗小點）",
+        jpName: "福田屋 熊本和栗庵 栗千里",
+        category: "景點限定特產",
+        customsNote: "✅ 手提／託運皆可（日本全國當地點心大賽冠軍）",
+        where: "Day 2 櫻之馬場 城彩苑 ／ JR 熊本站「肥後よかモン市場」",
+        packFeature: "質感深棕與金黃色禮盒，內含栗子造型鬆軟和栗燒菓子。",
+        desc: "嚴選熊本縣產高級和栗製成，口感綿密猶如濃郁蒙布朗蛋糕，曾榮獲日本全國當地點心排行榜第一名，配咖啡或煎茶都絕配。",
+        mapQuery: "肥後よかモン市場",
+        imgQuery: "福田屋 栗千里 熊本 パッケージ",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#FEF3C7"/>
+          <rect x="18" y="16" width="84" height="64" rx="6" fill="#78350F"/>
+          <path d="M60 27 C46 35 43 52 60 55 C77 52 74 35 60 27 Z" fill="#D97706"/>
+          <path d="M48 48 Q60 56 72 48 L69 55 Q60 59 51 55 Z" fill="#FDE68A"/>
+          <text x="60" y="71" text-anchor="middle" font-size="9" font-weight="bold" fill="#FDE68A" font-family="serif">熊本和栗 栗千里</text>
+        </svg>`
+      },
+      {
+        id: "souv-yanagawa-limited",
+        name: "【Day 3 柳川限定】福太郎「蒲燒鰻魚味仙貝」＆ 森山百年木桶醬油",
+        jpName: "めんべい 柳川限定うなぎ味 / 森山醤油",
+        category: "景點限定特產",
+        customsNote: "⚠️ 仙貝手提託運皆可；醬油超過100ml須放行李託運",
+        where: "Day 3 柳川沖端下船處伴手禮店 ／ 北原白秋紀念館對面森山醬油",
+        packFeature: "柳川限定仙貝外盒印有柳川小船與蒲燒鰻魚插畫；森山醬油為復古和紙貼標玻璃瓶。",
+        desc: "只有在水鄉柳川才買得到的特別口味！結合明太子鮮香與柳川名物蒲燒鰻魚甜鹹醬汁的限定仙貝，以及創立於 1899 年的柳川品牌木桶釀造甜醬油。",
+        mapQuery: "森山醤油 柳川",
+        imgQuery: "めんべい 柳川限定 うなぎ味 箱",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#ECFDF5"/>
+          <rect x="16" y="16" width="88" height="64" rx="6" fill="#065F46"/>
+          <rect x="24" y="24" width="72" height="48" rx="4" fill="#FEF3C7"/>
+          <text x="60" y="45" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#78350F" font-family="serif">柳川限定 鰻魚仙貝</text>
+          <text x="60" y="60" text-anchor="middle" font-size="7.5" fill="#065F46" font-family="sans-serif">＆ 百年木桶釀造醬油</text>
+        </svg>`
+      },
+      {
+        id: "souv-umegae",
+        name: "【Day 3 太宰府限定】かさの家 梅枝餅 ＆ 天滿宮合格御守",
+        jpName: "太宰府 かさの家 梅ヶ枝餅 / 学業御守",
+        category: "景點限定特產",
+        customsNote: "✅ 手提／託運皆可（熟製紅豆麻糬）",
+        where: "Day 3 太宰府天滿宮境內 ＆ 表參道「かさの家」",
+        packFeature: "白底梅花圖案包裝紙盒（5個入或10個入），每個麻糬餅皮上皆烙印有太宰府梅花紋章。",
+        desc: "太宰府天滿宮最具代表性的門前銘菓！表參道現場吃熱騰騰現烤款，再帶盒裝回台灣用烤箱或氣炸鍋回烤 3 分鐘即可重現酥脆外皮；亦可為親友求學業／健康御守。",
+        mapQuery: "かさの家 太宰府",
+        imgQuery: "太宰府 かさの家 梅ヶ枝餅 箱",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#FFF1F2"/>
+          <circle cx="60" cy="44" r="24" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+          <circle cx="60" cy="37" r="3" fill="#E11D48"/><circle cx="66" cy="42" r="3" fill="#E11D48"/><circle cx="64" cy="49" r="3" fill="#E11D48"/><circle cx="56" cy="49" r="3" fill="#E11D48"/><circle cx="54" cy="42" r="3" fill="#E11D48"/>
+          <circle cx="60" cy="43" r="2" fill="#FACC15"/>
+          <text x="60" y="82" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#9F1239" font-family="serif">太宰府 梅ヶ枝餅</text>
+        </svg>`
+      },
+
+      // --- 明太子＆博多料理 ---
+      {
         id: "souv-menbei",
         name: "山口油屋福太郎 明太子仙貝（めんべい）",
-        jpName: "福太郎 めんべい",
-        category: "明太子鹹食",
+        jpName: "福太郎 めんべい（原味・美乃滋・蔥香）",
+        category: "明太子・博多料理",
         customsNote: "✅ 手提／託運皆可（常溫餅乾）",
         where: "JR 博多站 DEITOS / MING ／ 福岡機場",
         packFeature: "原味為鮮紅色大紙盒（美乃滋為黃盒、蔥香為綠盒），印有巨大白字「めんべい」。",
-        desc: "將博多明太子與花枝、章魚烤製而成的香脆仙貝，有原味、美乃滋、蔥香與辣味可選，不需冷藏且保存期限長，辦公室分送首選。",
+        desc: "將博多明太子與花枝、章魚烤製而成的香脆仙貝，不需冷藏且保存期限長，獨立小包裝非常適合帶回台灣分送同事親友。",
         mapQuery: "福太郎 博多デイトス店",
         imgQuery: "福太郎 めんべい パッケージ 箱",
         svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -1680,15 +1865,15 @@
       },
       {
         id: "souv-mentaiko-mayo",
-        name: "稚加榮／福太郎 管裝明太子美乃滋 ＆ 明太子拌飯香鬆",
-        jpName: "明太子チューブ / 明太子ふりかけ",
-        category: "明太子鹹食",
-        customsNote: "⚠️ 管裝醬料超過100ml務必放託運；香鬆手提託運皆可",
+        name: "稚加榮／島本／YAMAYA 管裝明太子美乃滋醬",
+        jpName: "明太子チューブ / 島本 明太マヨネーズ",
+        category: "明太子・博多料理",
+        customsNote: "⚠️ 超過100ml膏狀物務必放託運（不可手提上機）",
         where: "JR 博多站 MING 商圈 ／ 博多阪急 B1 ／ 天神百貨地下街",
-        packFeature: "軟管牙膏狀擠壓瓶身（粉紅或紅色管身印有明太子圖案），或夾鏈袋裝香鬆。",
-        desc: "回家擠在吐司、水煮蛋或燙青菜上就超美味！特別提醒：管裝明太子醬屬於膏狀物，請務必放入行李箱託運。",
+        packFeature: "軟管牙膏狀擠壓瓶身（粉紅或紅色管身印有明太子圖案），或玻璃瓶裝明太子蛋黃醬。",
+        desc: "福岡在地人冰箱必備神醬！回家擠在吐司進烤箱烤 2 分鐘、或拌入義大利麵與馬鈴薯沙拉就超美味，務必放行李箱託運。",
         mapQuery: "博多マイング",
-        imgQuery: "福岡 明太子チューブ 稚加榮 福太郎",
+        imgQuery: "福岡 明太子チューブ 稚加榮 島本 YAMAYA",
         svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <rect width="120" height="96" rx="12" fill="#FFF1F2"/>
           <rect x="46" y="14" width="28" height="52" rx="6" fill="#F43F5E"/>
@@ -1698,6 +1883,30 @@
           <text x="60" y="89" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#BE123C" font-family="sans-serif">※務必放行李託運</text>
         </svg>`
       },
+      {
+        id: "souv-ramen-spice",
+        name: "一蘭／ShinShin 拉麵禮盒（純麵條＋湯包）＆ 博多華味鳥萬能調味粉",
+        jpName: "ShinShinラーメン / 博多華味鳥 10種の極みスパイス",
+        category: "明太子・博多料理",
+        customsNote: "✅ 確認包裝「無肉塊／無叉燒」即可安心帶回台灣",
+        where: "JR 博多站 MING / DEITOS ／ 唐吉訶德 ／ 福岡機場",
+        packFeature: "紅白配色拉麵盒裝（認明無肉調理包）；華味鳥調味粉為透明玻璃瓶配白色瓶蓋。",
+        desc: "一蘭與 ShinShin 的快煮拉麵禮盒僅含細麵與濃縮豚骨湯包（無肉塊），可合法帶回台灣重現博多滋味；水炊鍋名店「博多華味鳥」的 10 種香料調味粉撒在煎雞腿或炒飯上更是白飯殺手。",
+        mapQuery: "博多デイトス おみやげ街道",
+        imgQuery: "ShinShin ラーメン お土産 博多華味鳥 スパイス",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#FEF2F2"/>
+          <rect x="20" y="20" width="46" height="56" rx="5" fill="#B91C1C"/>
+          <text x="43" y="45" text-anchor="middle" font-size="8" font-weight="bold" fill="#FFFFFF" font-family="serif">博多拉麵</text>
+          <text x="43" y="57" text-anchor="middle" font-size="6.5" fill="#FECACA" font-family="sans-serif">無肉湯包版</text>
+          <rect x="74" y="26" width="24" height="50" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <rect x="76" y="20" width="20" height="6" rx="2" fill="#FFFFFF" stroke="#9CA3AF"/>
+          <text x="86" y="52" text-anchor="middle" font-size="7" font-weight="bold" fill="#78350F" font-family="serif">華味鳥</text>
+          <text x="86" y="62" text-anchor="middle" font-size="6.5" fill="#92400E" font-family="sans-serif">香料粉</text>
+        </svg>`
+      },
+
+      // --- 宇治抹茶 ---
       {
         id: "souv-saza-matcha",
         name: "Matcha & Tea Utensils: Saza Store（丸久小山園抹茶 ＆ 茶具）",
@@ -1758,32 +1967,15 @@
           <text x="80" y="63" text-anchor="middle" font-size="6.5" font-weight="bold" fill="#065F46" font-family="serif">中村藤吉</text>
         </svg>`
       },
-      {
-        id: "souv-umegae",
-        name: "太宰府 かさの家 冷凍／現烤梅枝餅（外帶禮盒）",
-        jpName: "太宰府 かさの家 梅ヶ枝餅",
-        category: "甜點餅乾",
-        customsNote: "✅ 手提／託運皆可（熟製紅豆麻糬）",
-        where: "太宰府天滿宮表參道「かさの家」",
-        packFeature: "白底梅花圖案包裝紙盒（5個入或10個入），每個麻糬餅皮上皆烙印有太宰府梅花紋章。",
-        desc: "Day 3 參拜太宰府時可買盒裝外帶，回台灣用烤箱或氣炸鍋稍微回烤 3 分鐘，就能重現外酥內軟的幸福滋味。",
-        mapQuery: "かさの家 太宰府",
-        imgQuery: "太宰府 かさの家 梅ヶ枝餅 箱",
-        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <rect width="120" height="96" rx="12" fill="#FFF1F2"/>
-          <circle cx="60" cy="44" r="24" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
-          <circle cx="60" cy="37" r="3" fill="#E11D48"/><circle cx="66" cy="42" r="3" fill="#E11D48"/><circle cx="64" cy="49" r="3" fill="#E11D48"/><circle cx="56" cy="49" r="3" fill="#E11D48"/><circle cx="54" cy="42" r="3" fill="#E11D48"/>
-          <circle cx="60" cy="43" r="2" fill="#FACC15"/>
-          <text x="60" y="82" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#9F1239" font-family="serif">かさの家 梅ヶ枝餅</text>
-        </svg>`
-      },
+
+      // --- 限定雜貨 ---
       {
         id: "souv-xmas-mug",
         name: "2026 福岡聖誕降臨節「博多限定聖誕馬克杯」",
         jpName: "福岡クリスマスアドベント 限定マグカップ",
         category: "限定雜貨",
         customsNote: "✅ 建議放隨身手提行李防摔破",
-        where: "JR 博多站前廣場（光之街・博多聖誕市集）",
+        where: "Day 1 晚上 JR 博多站前廣場（光之街・博多聖誕市集）",
         packFeature: "印有 2026 年份與福岡聖誕樹／彩繪插畫的陶瓷馬克杯，附專屬紙盒。",
         desc: "Day 1 晚上逛博多站前聖誕市集時，點購熱紅酒或熱可可即可加購的年度限定紀念馬克杯，每年圖案不同極具收藏意義。",
         mapQuery: "JR博多駅前広場",
@@ -1798,25 +1990,199 @@
         </svg>`
       },
       {
-        id: "souv-kumamon",
-        name: "熊本熊（Kumamon）限定布偶／文具／陣太鼓點心",
-        jpName: "くまモン グッズ / 誉の陣太鼓",
+        id: "souv-hakata-ori",
+        name: "博多織（はかたおり）傳統工藝零錢包／絲巾／御朱印帳",
+        jpName: "博多織 和雑貨・がま口・献上柄",
         category: "限定雜貨",
-        customsNote: "✅ 手提／託運皆可（紅豆麻糬甜點不含肉）",
-        where: "Day 2 熊本城彩苑 ／ SAKURA MACHI 熊本 ／ JR 熊本站",
-        packFeature: "黑色圓臉紅腮紅的熊本熊（Kumamon）標誌，陣太鼓為金色圓餅形獨立包裝。",
-        desc: "Day 2 前往熊本城一日遊時順路採買！推薦譽之陣太鼓（紅豆包裹麻糬的圓形和菓子）與可愛熊本熊周邊小物。",
-        mapQuery: "桜の馬場 城彩苑",
-        imgQuery: "くまモン お土産 誉の陣太鼓 パッケージ",
+        customsNote: "✅ 福岡 780 年歷史傳統絲織工藝品",
+        where: "JR 博多站 MING 傳統工藝區 ／ 博多阪急 ／ 櫛田神社周邊",
+        packFeature: "經典「獻上柄」細密幾何條紋織布，光澤感細膩且不易退色。",
+        desc: "福岡最具代表性的國家級傳統工藝品，將精美絲織製成輕巧的口金零錢包、眼鏡盒、名片夾或絲巾，耐用又高雅，非常適合送給媽媽或女性長輩。",
+        mapQuery: "博多マイング 伝統工芸",
+        imgQuery: "博多織 献上柄 がま口 小物",
         svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <rect width="120" height="96" rx="12" fill="#F3F4F6"/>
-          <circle cx="40" cy="28" r="8" fill="#111827"/><circle cx="80" cy="28" r="8" fill="#111827"/>
-          <circle cx="60" cy="50" r="26" fill="#111827"/>
-          <circle cx="50" cy="44" r="4" fill="#FFFFFF"/><circle cx="70" cy="44" r="4" fill="#FFFFFF"/>
-          <circle cx="50" cy="44" r="2" fill="#111827"/><circle cx="70" cy="44" r="2" fill="#111827"/>
-          <circle cx="42" cy="55" r="5.5" fill="#EF4444"/><circle cx="78" cy="55" r="5.5" fill="#EF4444"/>
-          <ellipse cx="60" cy="56" rx="7" ry="5" fill="#FFFFFF"/>
-          <circle cx="60" cy="54" r="2.5" fill="#111827"/>
+          <rect width="120" height="96" rx="12" fill="#EEF2FF"/>
+          <path d="M35 42 C35 30 85 30 85 42 L90 72 C90 77 30 77 30 72 Z" fill="#312E81"/>
+          <circle cx="57" cy="27" r="3" fill="#F59E0B"/><circle cx="63" cy="27" r="3" fill="#F59E0B"/>
+          <line x1="45" y1="34" x2="43" y2="75" stroke="#A5B4FC" stroke-width="3"/>
+          <line x1="75" y1="34" x2="77" y2="75" stroke="#A5B4FC" stroke-width="3"/>
+          <text x="60" y="58" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#FEF3C7" font-family="serif">傳統 博多織</text>
+        </svg>`
+      },
+      {
+        id: "souv-kurume-kasuri",
+        name: "久留米絣（くるめかすり）藍染棉麻布包／圍巾／杯墊",
+        jpName: "久留米絣 バッグ・ストール・小物",
+        category: "限定雜貨",
+        customsNote: "✅ 重要無形文化財・耐洗透氣純棉工藝",
+        where: "福岡市赤煉瓦文化館（福岡市工藝品振興協會）／ 博多阪急 ／ 岩田屋",
+        packFeature: "深邃靛藍色底搭配細緻白色幾何十字或水玉織紋，附「久留米絣」傳統工藝證紙。",
+        desc: "擁有超過 200 年歷史的福岡筑後傳統棉織工藝，觸感越洗越柔軟親膚，製成的托特包、手帕、杯墊與圍巾低調耐看，男女長輩使用都非常合適。",
+        mapQuery: "福岡市赤煉瓦文化館",
+        imgQuery: "久留米絣 小物 バッグ 伝統工芸",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#EFF6FF"/>
+          <rect x="28" y="24" width="64" height="52" rx="8" fill="#1E3A8A"/>
+          <path d="M44 24 C44 12 76 12 76 24" fill="none" stroke="#1E40AF" stroke-width="3.5"/>
+          <circle cx="45" cy="40" r="2" fill="#DBEAFE"/><circle cx="60" cy="40" r="2" fill="#DBEAFE"/><circle cx="75" cy="40" r="2" fill="#DBEAFE"/>
+          <circle cx="52" cy="50" r="2" fill="#DBEAFE"/><circle cx="68" cy="50" r="2" fill="#DBEAFE"/>
+          <text x="60" y="67" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#FFFFFF" font-family="serif">久留米絣 藍染</text>
+        </svg>`
+      },
+      {
+        id: "souv-hakata-ningyo",
+        name: "博多人形 掌心招福干支擺飾／福神小人偶",
+        jpName: "博多人形 干支置物・縁起物",
+        category: "限定雜貨",
+        customsNote: "✅ 建議放隨身手提行李防碰撞",
+        where: "JR 博多站 MING ／ はかた伝統工芸館 ／ 福岡市赤煉瓦文化館",
+        packFeature: "附桐木盒或和風紙盒，素燒陶土手工彩繪細膩溫潤，尺寸精巧約掌心大小。",
+        desc: "擁有 400 年歷史的福岡代表工藝！每年 12 月剛好推出隔年「生肖干支（2027 羊年）」與招財貓、福神系列掌心小擺飾，造型可愛討喜，擺在玄關或書桌極具紀念價值。",
+        mapQuery: "はかた伝統工芸館",
+        imgQuery: "博多人形 干支 縁起物 置物",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#FFF7ED"/>
+          <rect x="30" y="68" width="60" height="8" rx="2" fill="#9A3412"/>
+          <ellipse cx="60" cy="52" rx="18" ry="16" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.5"/>
+          <circle cx="60" cy="31" r="11" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1.5"/>
+          <circle cx="56" cy="30" r="1.3" fill="#1C1917"/><circle cx="64" cy="30" r="1.3" fill="#1C1917"/>
+          <path d="M57 34 Q60 36 63 34" fill="none" stroke="#DC2626" stroke-width="1.3"/>
+          <text x="60" y="88" text-anchor="middle" font-size="8" font-weight="bold" fill="#9A3412" font-family="serif">博多人形 招福擺飾</text>
+        </svg>`
+      },
+      {
+        id: "souv-koishiwara-yaki",
+        name: "小石原燒（こいしわらやき）飛鉋紋抹茶碗／手沖咖啡杯",
+        jpName: "小石原焼 飛び鉋 湯呑み・マグカップ",
+        category: "限定雜貨",
+        customsNote: "✅ 建議氣泡紙包妥放隨身行李",
+        where: "博多阪急 7F 和食器區 ／ 天神百貨生活工藝區 ／ 福岡工藝專賣店",
+        packFeature: "陶土表面有一圈圈規律細密的「飛鉋（とびかんな）」刻紋，質樸溫潤。",
+        desc: "福岡東峰村傳承 350 年的民藝陶器！工匠在旋轉陶坯時以刀片彈出獨特幾何刻紋，拿來搭配在福岡買的宇治抹茶粉或手沖咖啡，手感溫厚極具生活美學。",
+        mapQuery: "博多阪急",
+        imgQuery: "小石原焼 飛び鉋 マグカップ 湯呑み",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#FAF5FF"/>
+          <path d="M36 28 H84 L78 66 C77 71 43 71 42 66 Z" fill="#D6C7B2" stroke="#78716C" stroke-width="1.5"/>
+          <path d="M40 38 H80 M41 46 H79 M42 54 H78" stroke="#57534E" stroke-width="1.5" stroke-dasharray="2 3"/>
+          <text x="60" y="84" text-anchor="middle" font-size="8" font-weight="bold" fill="#57534E" font-family="serif">福岡民藝 小石原燒</text>
+        </svg>`
+      },
+      {
+        id: "souv-hakata-magemono",
+        name: "博多曲物（はかたまげもの）天然杉木便當盒／茶托",
+        jpName: "博多曲物 弁当箱・お盆・茶托",
+        category: "限定雜貨",
+        customsNote: "✅ 輕巧耐用・天然檜木與杉木清香",
+        where: "JR 博多站傳統工藝專區 ／ 福岡市赤煉瓦文化館 ／ 天神百貨",
+        packFeature: "原木色圓形或橢圓形薄杉木盒身，側邊以櫻花樹皮縫合，散發淡雅木質香氣。",
+        desc: "以加熱彎曲的九州杉木與檜木製成、完全不用一根鐵釘的 400 年傳統木工藝，兼具透氣與保濕效果，輕巧好攜帶，做為茶托或餐盒都很雅緻。",
+        mapQuery: "福岡市赤煉瓦文化館",
+        imgQuery: "博多曲物 弁当箱 茶托 伝統工芸",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#FEFCE8"/>
+          <ellipse cx="60" cy="40" rx="30" ry="12" fill="#FDE68A" stroke="#B45309" stroke-width="1.5"/>
+          <path d="M30 40 V58 C30 65 90 65 90 58 V40" fill="#FCD34D" stroke="#B45309" stroke-width="1.5"/>
+          <line x1="60" y1="52" x2="60" y2="63" stroke="#92400E" stroke-width="2" stroke-dasharray="2 2"/>
+          <text x="60" y="82" text-anchor="middle" font-size="8" font-weight="bold" fill="#78350F" font-family="serif">天然杉木 博多曲物</text>
+        </svg>`
+      },
+
+      // --- 機場免稅必買（Day 5 福岡機場國際線過安檢後） ---
+      {
+        id: "souv-airport-royce",
+        name: "【機場免稅】ROYCE' 生巧克力（原味牛奶／香檳／宇治抹茶）",
+        jpName: "ロイズ（ROYCE'）生チョコレート オーレ",
+        category: "機場免稅必買",
+        customsNote: "✅ 過安檢後免稅店購買（可加購保冷袋直接提上飛機）",
+        where: "Day 5 福岡機場 國際線航廈 3F 出境後免稅店（Fukuoka Duty Free）",
+        packFeature: "深藍色（牛奶原味）或深綠色（抹茶）長方形紙盒，店內會貼心詢問是否加購銀色保冷袋。",
+        desc: "日本機場免稅店不敗王者！因生巧克力需冷藏保鮮，務必留到最後一天過完海關在機場免稅店買（加購保冷袋＋保冷劑可撐約 5–7 小時，飛回台灣剛好冰進冰箱），免稅價格比台灣專櫃便宜一半以上。",
+        mapQuery: "福岡空港 国際線 免税店",
+        imgQuery: "ROYCE 生チョコレート オーレ パッケージ",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#EFF6FF"/>
+          <rect x="16" y="18" width="88" height="60" rx="6" fill="#1E3A8A" stroke="#1D4ED8" stroke-width="1.5"/>
+          <rect x="24" y="25" width="72" height="46" rx="3" fill="#172554"/>
+          <text x="60" y="47" text-anchor="middle" font-size="13" font-weight="bold" fill="#FDE047" font-family="serif" letter-spacing="1">ROYCE'</text>
+          <text x="60" y="61" text-anchor="middle" font-size="7.5" fill="#DBEAFE" font-family="sans-serif">生チョコレート・加購保冷袋</text>
+        </svg>`
+      },
+      {
+        id: "souv-airport-jagapokkuru",
+        name: "【機場免稅】Calbee 薯條三兄弟（じゃがポックル）",
+        jpName: "カルビー じゃがポックル（オホーツクの塩味）",
+        category: "機場免稅必買",
+        customsNote: "✅ 免稅直接手提上飛機・不佔行李箱重量",
+        where: "Day 5 福岡機場 國際線航廈 3F 出境後免稅店",
+        packFeature: "橘黃與咖啡色相間紙盒，封面印有可愛馬鈴薯三兄弟卡通圖案（10袋入）。",
+        desc: "雖然源自北海道，但福岡機場國際線免稅店貨源超充足！免稅購買省去 10% 消費稅，又不用塞進行李箱佔空間，直接提上飛機最輕鬆。",
+        mapQuery: "福岡空港 国際線 免税店",
+        imgQuery: "じゃがポックル 箱 パッケージ",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#FFF7ED"/>
+          <rect x="16" y="16" width="88" height="64" rx="6" fill="#F97316" stroke="#C2410C" stroke-width="1.5"/>
+          <rect x="24" y="24" width="72" height="48" rx="4" fill="#FEF3C7"/>
+          <circle cx="45" cy="43" r="7" fill="#D97706"/><circle cx="60" cy="40" r="8" fill="#B45309"/><circle cx="75" cy="43" r="7" fill="#D97706"/>
+          <text x="60" y="63" text-anchor="middle" font-size="9" font-weight="bold" fill="#7C2D12" font-family="sans-serif">じゃがポックル</text>
+        </svg>`
+      },
+      {
+        id: "souv-airport-shiroi",
+        name: "【機場免稅】石屋製菓 白色戀人（白巧克力／黑巧克力夾心）",
+        jpName: "石屋製菓 白い恋人（ホワイト＆ブラック）",
+        category: "機場免稅必買",
+        customsNote: "✅ 免稅直接手提上飛機・長輩親友接受度 100%",
+        where: "Day 5 福岡機場 國際線航廈 3F 出境後免稅店",
+        packFeature: "深藍色雪山風景外盒搭配白色「白い恋人」手寫字體（有 12入、18入、24入紙盒及鐵盒）。",
+        desc: "長輩與台灣親友最熟悉、絕對不會出錯的經典伴手禮！福岡機場免稅店備貨齊全，推薦買 24 枚綜合盒（白巧＋黑巧雙口味），過完安檢再買完全不佔托運額度。",
+        mapQuery: "福岡空港 国際線 免税店",
+        imgQuery: "白い恋人 24枚 箱 パッケージ",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#EFF6FF"/>
+          <rect x="16" y="16" width="88" height="64" rx="6" fill="#1E40AF"/>
+          <polygon points="35,54 52,32 68,54" fill="#DBEAFE"/>
+          <polygon points="56,54 72,36 86,54" fill="#93C5FD"/>
+          <text x="60" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF" font-family="serif">白い恋人</text>
+        </svg>`
+      },
+      {
+        id: "souv-airport-tokyobanana",
+        name: "【機場免稅】TOKYO BANANA 東京香蕉（經典原味／水獺咖啡牛奶）",
+        jpName: "東京ばな奈「見ぃつけたっ」",
+        category: "機場免稅必買",
+        customsNote: "✅ 免稅直接手提上飛機・鬆軟海綿蛋糕長輩好入口",
+        where: "Day 5 福岡機場 國際線航廈 3F 出境後免稅店",
+        packFeature: "鵝黃色圓點蝴蝶結香蕉造型外盒（8個入／12個入），鬆軟海綿蛋糕包裹香濃卡士達內餡。",
+        desc: "雖然名為東京香蕉，但在福岡機場國際線出境免稅店同樣是熱銷前三名！蛋糕體極度鬆軟不乾口，特別適合牙口較弱的長輩或小朋友享用。",
+        mapQuery: "福岡空港 国際線 免税店",
+        imgQuery: "東京ばな奈 8個入 箱 パッケージ",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#FEFCE8"/>
+          <rect x="16" y="16" width="88" height="64" rx="6" fill="#FEF08A" stroke="#EAB308" stroke-width="1.5"/>
+          <path d="M38 50 Q60 62 82 36 Q68 46 38 50 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5"/>
+          <circle cx="62" cy="36" r="3" fill="#EC4899"/>
+          <text x="60" y="68" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#854D0E" font-family="sans-serif">東京ばな奈</text>
+        </svg>`
+      },
+      {
+        id: "souv-airport-sake",
+        name: "【機場免稅】獺祭 純米大吟釀 23/39 ／ 九州本格燒酎＆梅酒",
+        jpName: "獺祭 純米大吟醸 / 福岡八女茶梅酒・九州焼酎",
+        category: "機場免稅必買",
+        customsNote: "⚠️ 過安檢後於免稅店購買可手提上機（台灣入境每人免稅酒類限 1 公升）",
+        where: "Day 5 福岡機場 國際線航廈 3F 出境後免稅店酒類專區",
+        packFeature: "獺祭為經典白底毛筆書法貼標玻璃瓶（720ml）；九州梅酒與燒酎附禮盒包裝。",
+        desc: "在市區買酒類必須放行李箱託運且易摔破，留到 Day 5 過完海關在福岡機場免稅店買「獺祭」或「福岡八女茶梅酒」不僅免稅、店員還會妥善防撞包裝並直接提上飛機（留意台灣海關規定年滿 18 歲旅客每人免稅酒類總量上限 1 公升）。",
+        mapQuery: "福岡空港 国際線 免税店",
+        imgQuery: "福岡空港 免税店 獺祭 梅酒",
+        svgArt: `<svg viewBox="0 0 120 96" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="96" rx="12" fill="#F8FAFC"/>
+          <rect x="46" y="14" width="28" height="10" rx="2" fill="#1E293B"/>
+          <path d="M48 24 H72 L76 38 V76 C76 79 44 79 44 76 V38 Z" fill="#0F172A"/>
+          <rect x="48" y="42" width="24" height="28" rx="2" fill="#FFFFFF"/>
+          <text x="60" y="55" text-anchor="middle" font-size="9" font-weight="bold" fill="#0F172A" font-family="serif">獺祭</text>
+          <text x="60" y="65" text-anchor="middle" font-size="6.5" fill="#475569" font-family="sans-serif">空港免稅酒</text>
         </svg>`
       }
     ];
@@ -1841,7 +2207,7 @@
     let currentFoodCategory = '全部';
     let currentSouvenirCategory = '全部';
 
-    const SOUVENIR_STORAGE_KEY = 'fukuoka_2026_bought_souvenirs_v1';
+    const SOUVENIR_STORAGE_KEY = 'fukuoka_2026_bought_souvenirs_v2';
     const CHECKLIST_STORAGE_KEY = 'fukuoka_2026_checklist_v1';
     const FX_RATE_STORAGE_KEY = 'fukuoka_2026_fx_rate_v1';
 
@@ -2025,7 +2391,7 @@
 
     // ==================== 美食精選渲染 ====================
     function renderFoodFilters() {
-      const categories = ['全部', '早餐／早午餐', '壽喜燒／牛腸鍋／燒肉', '海鮮定食', '博多拉麵', '鰻魚飯／甜點'];
+      const categories = ['全部', '機場必吃美食', '早餐／早午餐', '壽喜燒／牛腸鍋／燒肉', '海鮮定食', '博多拉麵', '鰻魚飯／甜點'];
       const container = document.getElementById('food-filters');
       if (!container) return;
 
@@ -2096,7 +2462,7 @@
 
     // ==================== 伴手禮渲染與進度勾選 ====================
     function renderSouvenirFilters() {
-      const categories = ['全部', '甜點餅乾', '明太子鹹食', '宇治抹茶', '限定雜貨'];
+      const categories = ['全部', '機場免稅必買', '福岡限定甜點', '景點限定特產', '明太子・博多料理', '宇治抹茶', '限定雜貨'];
       const container = document.getElementById('souvenir-filters');
       if (!container) return;
 
