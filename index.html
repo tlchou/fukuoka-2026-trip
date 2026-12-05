@@ -389,7 +389,7 @@
         <div class="flex items-center justify-between mb-2">
           <h2 class="font-serif text-lg font-bold text-slateInk dark:text-darkText">福岡必買伴手禮 ＆ 宇治名茶清單</h2>
           <span id="souvenir-progress-badge" class="text-xs px-2.5 py-1 rounded-full bg-sage/15 dark:bg-darkMint/15 text-sage dark:text-darkMint font-bold">
-            已購 0 / 12
+            已購 0 / 13
           </span>
         </div>
         <p class="text-xs text-warmGray dark:text-darkMuted leading-relaxed">
@@ -843,28 +843,47 @@
         elderTip: "首日搭早班機較早起，下午辦理入住後讓長輩在房內小睡片刻；晚上聖誕市集就在飯店旁步行 5–7 分鐘，拍燈飾後即可回大浴場泡湯。",
         events: [
           {
+            time: "06:00",
+            type: "food",
+            title: "早餐：桃園機場第一航廈輕食 ＋ 星宇航空機上餐",
+            desc: "早上提早抵達桃園機場第一航廈辦理報到後，先於航廈簡單墊胃，07:45 搭乘星宇航空 JX842 享用機上熱騰騰早餐，保留胃口到福岡吃午餐。",
+            places: [
+              { name: "桃園國際機場 第一航廈", query: "Taiwan Taoyuan International Airport Terminal 1" }
+            ]
+          },
+          {
             time: "11:00",
             type: "flight",
             title: "抵達福岡機場 (FUK) 國際線航廈",
-            desc: "搭乘星宇航空 JX842（07:45 桃園出發）抵達福岡。通關領取行李後，4人建議直接搭乘計程車前往飯店寄放行李（車程約 15–20 分鐘），中午可於博多站周邊享用簡餐。",
+            desc: "順利抵達福岡！通關領取行李後，4人建議直接搭乘計程車前往飯店寄放行李（車程約 15–20 分鐘）。",
             places: [
               { name: "福岡機場 國際線航廈", query: "Fukuoka Airport International Terminal" },
               { name: "THE BLOSSOM HAKATA Premier", query: "THE BLOSSOM HAKATA Premier" }
             ]
           },
           {
+            time: "12:30",
+            type: "food",
+            title: "午餐與寄放行李：博多站周邊海鮮定食／簡餐",
+            desc: "先至 THE BLOSSOM HAKATA Premier 櫃檯寄放行李，隨後於博多站前或車站地下街享用午餐（推薦 Uoden 海鮮御膳或車站內定食）。",
+            places: [
+              { name: "Uoden Hakata Seafood", tabelog: "3.53", query: "博多シーフード うお田" },
+              { name: "JR博多城 美食街", query: "JR博多シティ" }
+            ]
+          },
+          {
             time: "15:00",
             type: "hotel",
-            title: "THE BLOSSOM HAKATA Premier 辦理入住",
-            desc: "辦理入住手續，進房整理行李並稍作休息，適應日本冬季氣溫與旅途節奏。",
+            title: "THE BLOSSOM HAKATA Premier 辦理入住休息",
+            desc: "辦理正式入住手續，進房整理行李並讓長輩小睡歇腳，適應日本冬季氣溫與旅途節奏。",
             places: [
               { name: "THE BLOSSOM HAKATA Premier", query: "THE BLOSSOM HAKATA Premier" }
             ]
           },
           {
-            time: "16:30",
+            time: "16:00",
             type: "spot",
-            title: "博多運河城 室內散步逛街",
+            title: "下午散步：博多運河城 室內逛街",
             desc: "從飯店步行約 6–8 分鐘即達。全室內購物中心不受冷風影響，動線寬敞且休息座椅充足，適合帶長輩輕鬆逛逛並欣賞水舞秀。",
             elderNote: "商場內各樓層皆有休憩沙發與無障礙洗手間，對長輩十分友善。",
             places: [
@@ -902,13 +921,13 @@
         elderTip: "12月柳川河面吹風較冷，務必為長輩準備毛帽、圍巾與防風外套；短程轉乘直接搭計程車最省力。",
         events: [
           {
-            time: "08:00",
+            time: "07:30",
             type: "food",
-            title: "早餐：博多站前元氣早點",
-            desc: "出發前往柳川前先補充體力！想吃熱米飯與熱湯可選博多一番街牛舌定食；偏愛麵包咖啡則可選 Dacomecca。",
+            title: "早餐：TANYA博多 博多一番街店（熱食定食暖胃）",
+            desc: "早上 07:00 即開始營業！位於博多站地下一番街內，不用吹寒風就能吃到熱騰騰的薄切牛舌定食、麥飯與牛尾熱湯，吃完直接搭地鐵轉西鐵非常順路。",
+            elderNote: "亦有提供館內「Nine Doors」自助早餐作為無須出門的彈性備案。",
             places: [
-              { name: "TANYA博多 博多一番街店 (07:00開)", query: "たんやHAKATA 博多一番街" },
-              { name: "Dacomecca 麵包店 (07:00開)", query: "Dacomecca 博多" }
+              { name: "TANYA博多 博多一番街店 (07:00開)", query: "たんやHAKATA 博多一番街" }
             ]
           },
           {
@@ -991,18 +1010,18 @@
         elderTip: "熊本城園區範圍廣且有坡道與階梯，建議穿防滑健走鞋、放慢腳步，累了就到城彩苑或櫻町商場休息。",
         events: [
           {
-            time: "07:30",
+            time: "07:15",
             type: "food",
-            title: "早餐：博多站周邊早起烘焙/定食",
-            desc: "配合搭乘新幹線時間，選擇 07:00–07:30 即開門的博多站周邊早餐，吃完直接進站搭車最順暢。",
+            title: "早餐：Dacomecca 烘焙 或 BOUL'ANGE（早起快速出發）",
+            desc: "前往熊本需較早出發！Dacomecca（07:00 開）與 BOUL'ANGE（07:30 開）皆在博多站前步行範圍，可現場內用或買上新幹線享用，幫長輩省去排隊等位時間。",
+            elderNote: "建議 07:15 前抵達 Dacomecca 避開人潮，並幫長輩挑選鬆軟的奶油捲或布里歐修麵包。",
             places: [
-              { name: "BOUL'ANGE 博多站前店 (07:30開)", query: "BOUL'ANGE 博多" },
-              { name: "TANYA博多 博多一番街店 (07:00開)", query: "たんやHAKATA 博多一番街" },
-              { name: "Dacomecca 麵包店 (07:00開)", query: "Dacomecca 博多" }
+              { name: "Dacomecca 麵包店 (07:00開)", query: "Dacomecca 博多" },
+              { name: "BOUL'ANGE 博多站前店 (07:30開)", query: "BOUL'ANGE 博多" }
             ]
           },
           {
-            time: "09:00",
+            time: "08:30",
             type: "transit",
             title: "搭乘九州新幹線前往熊本",
             desc: "從博多站搭乘九州新幹線前往「熊本站」（車程僅約 33–40 分鐘，建議劃指定席）。抵達熊本站後，4人可直接轉搭計程車前往熊本城（約 10–15 分鐘）。",
@@ -1022,7 +1041,7 @@
             ]
           },
           {
-            time: "12:00",
+            time: "12:30",
             type: "food",
             title: "午餐：櫻之馬場 城彩苑",
             desc: "緊鄰熊本城山腳下，重現江戶時代城下町風情，匯集熊本拉麵、太平燕（春雨湯麵，口味清爽適合長輩）、芥末蓮藕與熊本熊伴手禮店。",
@@ -1031,10 +1050,10 @@
             ]
           },
           {
-            time: "14:00",
+            time: "14:30",
             type: "spot",
             title: "SAKURA MACHI 櫻町熊本 ＆ 空中花園",
-            desc: "從城彩苑步行約 5–8 分鐘即達大型現代商場。下午可在此喝咖啡、吹暖氣逛街，也能搭電梯登上屋頂 Sakuramachi Garden 眺望熊本城景。",
+            desc: "從城彩苑步行約 5–8 分鐘即達大型現代商場。下午可在此喝咖啡、吹暖氣逛街，也能搭電梯登上屋頂 Sakuramachi Garden 眺望熊本城景，傍晚搭新幹線返博多。",
             places: [
               { name: "SAKURA MACHI 櫻町熊本", query: "SAKURA MACHI Kumamoto" },
               { name: "Sakuramachi Garden", query: "サクラマチガーデン 熊本" }
@@ -1057,18 +1076,17 @@
         day: 4,
         date: "12/18 (週五)",
         title: "大濠公園與福岡塔・天神商圈與抹茶採買",
-        summary: "上午於市區綠洲大濠公園湖畔悠閒散步，中午登福岡塔賞海景，下午轉往全室内的天神地下街與百貨採買伴手禮與抹茶。",
+        summary: "上午於飯店樓下享用人氣早午餐，隨後至大濠公園湖畔散步、登福岡塔賞海景，下午轉往全室內的天神地下街與百貨採買伴手禮與抹茶。",
         elderTip: "今日步調最輕鬆，大濠公園步道平坦好走，下午天神地下街全室內有暖氣，逛累了晚上可回飯店泡大浴場。",
         events: [
           {
-            time: "08:30",
+            time: "08:00",
             type: "food",
-            title: "早餐：飯店旁精品咖啡吐司 或 天神早午餐",
-            desc: "睡飽一點再出門！可直接至飯店同棟的 Bread, Espresso & Hakata 享用招牌吐司與咖啡，或先搭地鐵到天神吃早午餐。",
+            title: "早餐（最推薦時段）：Bread, Espresso & Hakata &&",
+            desc: "就在 THE BLOSSOM HAKATA Premier 樓下同棟一樓（08:00 營業）！今天市區行程不趕車，最推薦讓長輩睡飽後下樓享用招牌鬆軟吐司「Mou」、博多限定明太子吐司套餐或鐵板法式吐司配拿鐵。",
+            elderNote: "「Mou」奶油吐司與法式吐司口感極為蓬鬆綿密，長輩咬起來完全不費力。",
             places: [
-              { name: "Bread, Espresso & Hakata (08:00開)", query: "Bread, Espresso & Hakata" },
-              { name: "NOOICE Tenjin (08:00開)", query: "NOOICE Tenjin" },
-              { name: "藍瓶咖啡 福岡天神店 (08:00開)", query: "ブルーボトルコーヒー 福岡天神カフェ" }
+              { name: "Bread, Espresso & Hakata && (08:00開)", query: "Bread, Espresso & Hakata" }
             ]
           },
           {
@@ -1083,8 +1101,8 @@
           {
             time: "12:30",
             type: "spot",
-            title: "福岡塔 登高眺望博多灣",
-            desc: "從大濠公園搭計程車約 10 分鐘即達。搭乘高速電梯登上 123 公尺展望室，360 度俯瞰福岡市景與博多灣海景。",
+            title: "午餐與登高賞景：福岡塔眺望博多灣",
+            desc: "從大濠公園搭計程車約 10 分鐘即達。於周邊享用午餐後，搭乘高速電梯登上 123 公尺展望室，360 度俯瞰福岡市景與博多灣海景。",
             places: [
               { name: "福岡塔 (Fukuoka Tower)", query: "福岡タワー" }
             ]
@@ -1117,32 +1135,31 @@
         day: 5,
         date: "12/19 (週六)",
         title: "博多最後補貨・搭乘 JX843 返台",
-        summary: "配合 12:10 起飛的星宇航空 JX843，早上輕鬆用早餐與車站伴手禮最後採買，約 09:45 出發前往福岡機場。",
+        summary: "配合 12:10 起飛的星宇航空 JX843，早上快速吃熱湯拉麵或車站咖啡輕食並完成最後伴手禮採買，約 09:30 出發前往福岡機場。",
         elderTip: "早上保留充裕時間整理行李與前往機場，避免趕時間讓長輩緊張。",
         events: [
           {
-            time: "07:45",
+            time: "07:30",
             type: "food",
-            title: "早餐：飯店旁或博多站內快速早點",
-            desc: "選擇離飯店最近或博多站內的早餐店，吃完後回房間做最後行李打包（確認液體/膏狀伴手禮已放進託運行李）。",
+            title: "早餐：24H 博多拉麵 或 博多站內咖啡輕食",
+            desc: "最後一天約 09:30 就要出發去機場，建議快速吃一碗清爽熱湯拉麵（Hakataya 川端店 24 小時營業），或於博多站內星巴克／珈琲館享用三明治咖啡；若不想出門亦可選擇飯店館內「Nine Doors」自助早餐。",
             places: [
-              { name: "Bread, Espresso & Hakata (08:00開)", query: "Bread, Espresso & Hakata" },
-              { name: "BOUL'ANGE 博多站前店 (週末08:00開)", query: "BOUL'ANGE 博多" },
-              { name: "TANYA博多 博多一番街店 (07:00開)", query: "たんやHAKATA 博多一番街" }
+              { name: "Hakata Ramen Hakataya Kawabata (24H)", tabelog: "3.43–3.48", query: "はかたや 川端店" },
+              { name: "JR博多站內咖啡輕食", query: "博多駅 スターバックス" }
             ]
           },
           {
-            time: "08:45",
+            time: "08:30",
             type: "spot",
             title: "博多站周邊最後伴手禮補貨",
-            desc: "可至博多站內銘品藏伴手禮街（08:00 即營業）或博多站築紫口/博多口一帶補齊博多通饅頭、筑紫麻糬、明太子仙貝等可帶回台灣的伴手禮。",
+            desc: "可至博多站內銘品藏伴手禮街（08:00 即營業）或博多站 DEITOS／MING 一帶補齊 PRESS BUTTER SAND、博多通饅頭、筑紫麻糬、明太子仙貝等可帶回台灣的伴手禮。",
             places: [
               { name: "博多銘品藏（博多站內伴手禮）", query: "博多銘品蔵 博多口店" },
               { name: "JR博多城 / 博多阪急", query: "JR博多シティ" }
             ]
           },
           {
-            time: "09:45",
+            time: "09:30",
             type: "transit",
             title: "退房取行李 → 前往福岡機場國際線航廈",
             desc: "從 THE BLOSSOM HAKATA Premier 退房，4人直接搭計程車前往福岡機場國際航廈（車程約 15–20 分鐘），抵達後辦理星宇航空登機報到與免稅店最後採買。",
@@ -1166,168 +1183,25 @@
     // ==================== 美食精選資料庫 ====================
     const foodDatabase = [
       {
-        name: "博多一雙 博多車站東本店",
-        category: "博多拉麵",
-        dayTag: "Day 3 晚餐推薦",
-        area: "博多站東側",
-        tabelog: "3.73",
-        hours: "11:00 – 24:00",
-        desc: "福岡最具代表性的濃厚泡沫系豚骨拉麵名店，湯頭表面帶有細緻「豚骨卡布奇諾」泡沫，香氣極為濃郁。",
-        elderNote: "口味厚重偏鹹且排隊人潮多，若長輩偏好溫和湯頭可改選一幸舍或 ShinShin。",
-        query: "博多一双 博多駅東本店"
-      },
-      {
-        name: "元祖本吉屋 沖端店",
-        category: "柳川鰻魚飯",
-        dayTag: "Day 2 午餐推薦",
-        area: "柳川沖端（下船處）",
-        tabelog: "3.67",
-        hours: "10:30 – 19:30（週一公休）",
-        desc: "創業超過三百年的柳川蒸籠鰻魚飯始祖，獨家醬汁拌飯後與炭烤鰻魚一同放入竹籠蒸熱，熱騰騰上桌。",
-        elderNote: "米飯與鰻魚皆蒸得十分軟嫩入味，保溫效果好，非常適合長輩冬季享用。",
-        query: "元祖本吉屋 沖端店"
-      },
-      {
-        name: "若松屋（柳川蒸籠鰻魚飯）",
-        category: "柳川鰻魚飯",
-        dayTag: "Day 2 午餐備案",
-        area: "柳川沖端（下船處）",
-        tabelog: "3.63",
-        hours: "11:00 – 19:30（週三公休，請留意 12/16 營業公告）",
-        desc: "擁有美麗日式庭園造景的百年鰻魚飯老店，座位寬敞舒適，鰻魚口感細膩不油膩。",
-        elderNote: "若遇週三公休，建議優先前往同在沖端下船處旁的「元祖本吉屋 沖端店」。",
-        query: "若松屋 柳川"
-      },
-      {
-        name: "博多牛雜鍋前田屋 博多店",
-        category: "鍋物燒肉",
-        dayTag: "Day 1 晚餐推薦",
-        area: "博多站築紫口",
-        tabelog: "3.59–3.62",
-        hours: "11:00–14:30 / 17:00–24:00",
-        desc: "博多高人氣牛腸鍋專門店，嚴選國產和牛小腸搭配大量鮮甜高麗菜與韭菜，湯頭醇厚暖身。",
-        elderNote: "牛腸口感較富嚼勁，建議多煮一下讓蔬菜變軟，也可加點豆腐與雜炊粥給長輩。",
-        query: "博多もつ鍋 前田屋 博多店"
-      },
-      {
-        name: "博多拉麵 ShinShin 天神本店",
-        category: "博多拉麵",
-        dayTag: "Day 4 晚餐推薦",
-        area: "天神商圈",
-        tabelog: "3.58",
-        hours: "11:00 – 03:00（週三公休）",
-        desc: "融合豚骨與雞骨高湯熬製，湯頭沒有傳統豚骨的腥味，喝起來溫潤順口、麵條極細。",
-        elderNote: "湯頭接受度在長輩族群中非常高；週三公休，安排在 Day 4 週五晚餐剛好避開公休。",
-        query: "博多らーめん ShinShin 天神本店"
-      },
-      {
-        name: "Uoden Hakata Seafood（博多シーフード うお田）",
-        category: "海鮮定食",
-        dayTag: "市區午餐推薦",
-        area: "博多站前區域",
-        tabelog: "3.53",
-        hours: "11:30–14:30 / 17:00–22:00",
-        desc: "主打視覺吸睛的明太子玉子燒海鮮丼與各式九州鮮魚御膳，離飯店步行距離近。",
-        elderNote: "明太子本身帶有微辣與鹹度，點餐時可依長輩口味選擇鮮魚定食或炙燒海鮮丼。",
-        query: "博多シーフード うお田"
-      },
-      {
-        name: "博多一幸舍 本店",
-        category: "博多拉麵",
-        dayTag: "Day 3 晚餐備案",
-        area: "博多站前",
-        tabelog: "3.49",
-        hours: "11:00 – 23:00",
-        desc: "距離飯店與博多站僅幾分鐘步程的元祖泡系豚骨拉麵名店，叉燒軟嫩、動線非常方便。",
-        elderNote: "離住宿飯店極近，吃完可立刻散步回飯店休息。",
-        query: "博多一幸舎 総本店"
-      },
-      {
-        name: "博多爐端 魚男（フィッシュマン）",
-        category: "海鮮定食",
-        dayTag: "市區午餐／晚餐",
-        area: "今泉／天神南",
-        tabelog: "3.48",
-        hours: "11:00–14:30 / 17:00–23:00",
-        desc: "以澎湃生魚片階段拼盤、爐端燒烤魚與豐盛小菜定食聞名，食材新鮮且具視覺驚喜。",
-        elderNote: "午間定食份量足、有烤魚與熱湯，長輩接受度高。",
-        query: "博多炉端 魚男"
-      },
-      {
-        name: "海鮮居酒屋 海風土",
-        category: "海鮮定食",
-        dayTag: "Day 2 晚餐備案",
-        area: "博多站東側",
-        tabelog: "3.47",
-        hours: "17:00 – 24:00",
-        desc: "主打高 CP 值生魚片拼盤、烤魚、茶泡飯與九州鄉土料理的人氣海鮮居酒屋。",
-        elderNote: "晚間氣氛較熱鬧，建議提早預約一般桌椅座位（テーブル席）。",
-        query: "海鮮居酒屋 海風土 博多"
-      },
-      {
-        name: "Hakata Ramen Hakataya Kawabata（はかたや 川端店）",
-        category: "博多拉麵",
-        dayTag: "彈性簡餐備案",
-        area: "中洲川端商店街",
-        tabelog: "3.43–3.48",
-        hours: "24 小時營業",
-        desc: "平價親民的在地老牌豚骨拉麵店，湯頭清爽不油膩且 24 小時營業，隨時想吃碗熱麵都很方便。",
-        elderNote: "位於有遮雨棚的川端通商店街內，口味比名店清淡許多。",
-        query: "はかたや 川端店"
-      },
-      {
-        name: "博多牛腸鍋 樂天地 博多站前店",
-        category: "鍋物燒肉",
-        dayTag: "Day 1 晚餐備案",
-        area: "博多站前",
-        tabelog: "老字號名店",
-        hours: "17:00 – 24:00",
-        desc: "創立於 1977 年的博多牛腸鍋老舖，堆得像小山一樣高的韭菜與醬油湯底是最大特色。",
-        elderNote: "位置就在博多站前商圈，離飯店步行約 5–7 分鐘。",
-        query: "もつ鍋 楽天地 博多駅前店"
-      },
-      {
-        name: "肉屋肉一 博多店",
-        category: "鍋物燒肉",
-        dayTag: "Day 2 晚餐推薦",
-        area: "博多站南側",
-        tabelog: "燒肉名店",
-        hours: "16:00 – 24:00",
-        desc: "高評價九州產黑毛和牛炭火燒肉店，肉質鮮嫩多汁，可自由單點不同部位與韓式湯品白飯。",
-        elderNote: "建議點選牛五花（カルビ）或橫膈膜等較軟嫩部位，避免太有筋的肉品。",
-        query: "肉屋肉一 博多店"
-      },
-      {
-        name: "TANYA博多 博多一番街店",
+        name: "Bread, Espresso & Hakata &&",
         category: "早餐",
-        dayTag: "Day 2/3/5 早餐",
-        area: "博多站地下一番街",
-        tabelog: "朝食名店",
-        hours: "07:00 – 22:00",
-        desc: "位於博多站地下街內，早上 7 點即提供現烤薄切牛舌早餐定食，附麥飯、牛尾湯與生蛋。",
-        elderNote: "全地下室移動不用吹冷風，一早就能吃到熱白飯與熱湯，長輩很喜歡。",
-        query: "たんやHAKATA 博多一番街"
-      },
-      {
-        name: "Bread, Espresso & Hakata",
-        category: "早餐",
-        dayTag: "Day 4/5 早餐首選",
+        dayTag: "Day 4 早餐首選（08:00開）",
         area: "飯店同棟1樓",
         tabelog: "人氣咖啡烘焙",
-        hours: "08:00 – 20:00",
-        desc: "就在 THE BLOSSOM HAKATA Premier 樓下！招牌鬆軟吐司套餐搭配香醇拿鐵，免出遠門即可悠閒吃早餐。",
-        elderNote: "距離房間最近，適合不想早起吹冷風的早晨。",
+        hours: "08:00 – 18:00",
+        desc: "就在 THE BLOSSOM HAKATA Premier 樓下！必點招牌鬆軟吐司「Mou（ムー）」、博多店限定「明太子吐司套餐」以及外酥內嫩「鐵板法式吐司套餐」配香醇拿鐵。",
+        elderNote: "距離房間最近，最推薦排在 Day 4 早上 08:00 悠閒享用，吐司口感極為蓬鬆綿密，長輩很好入口。",
         query: "Bread, Espresso & Hakata"
       },
       {
         name: "Dacomecca（ダコメッカ）",
         category: "早餐",
-        dayTag: "Day 2/3 早餐",
+        dayTag: "Day 3 早餐首選（07:00開）",
         area: "博多站前步行3分",
         tabelog: "排隊名店",
         hours: "07:00 – 19:00",
-        desc: "福岡超人氣創意烘焙名店，早上 7 點開門即有數十款現烤鹹甜麵包出爐。",
-        elderNote: "可挑選質地較鬆軟的布里歐修或奶油捲給長輩。",
+        desc: "福岡超人氣創意烘焙名店，早上 7 點開門即有數十款現烤鹹甜麵包出爐，適合 Day 3 搭新幹線前買好內用或帶上車享用。",
+        elderNote: "建議 07:15 前抵達避開上班排隊人潮，並挑選質地較鬆軟的布里歐修或奶油捲給長輩。",
         query: "Dacomecca 博多"
       },
       {
@@ -1367,6 +1241,17 @@
 
     // ==================== 必買伴手禮資料庫（全數可帶回台灣） ====================
     const souvenirsDatabase = [
+      {
+        id: "sov-pbs",
+        name: "PRESS BUTTER SAND（福岡限定甘王草莓 ＆ 博多明太子起司）",
+        category: "甜點餅乾",
+        customsBadge: "✅ 可常溫手提/託運帶回台",
+        location: "JR 博多站中央口店 / 博多站 MING / 福岡機場免稅店",
+        bestDay: "Day 4 或 Day 5 博多站/機場",
+        desc: "超人氣焦糖奶油夾心餅乾！必買九州限定「甘王草莓（あまおう苺）」酸甜雙層內餡，以及博多限定「明太子起司」鹹甜口味；門市亦販售現烤出爐款適合現場品嚐。",
+        buyTip: "餅乾與紙盒偏酥脆，建議放隨身手提袋上機避免被行李箱壓碎（賞味期約 10–14 天）。",
+        query: "PRESS BUTTER SAND 博多駅店"
+      },
       {
         id: "sov-1",
         name: "Amanberry 草莓奶油脆餅（アマンベリー）",
@@ -1468,13 +1353,13 @@
       },
       {
         id: "sov-10",
-        name: "ふくや（FUKUYA）罐裝明太子鮪魚罐 / 管裝明太子醬",
+        name: "稚加榮 / ふくや 管裝明太子美乃滋 ＆ 明太子鮪魚罐",
         category: "明太子常溫伴手禮",
         customsBadge: "✈️ 罐頭/管裝醬料須放託運",
-        location: "博多站 DEITOS / MING / 福岡機場",
+        location: "博多站 DEITOS / MING / 福岡機場伴手禮區",
         bestDay: "Day 5 博多站（裝箱託運）",
-        desc: "博多明太子創始老店推出的「明太子鮪魚罐頭（めんツナかんかん）」與管裝明太子美乃滋，拌飯、塗吐司或做義大利麵都超方便。",
-        buyTip: "因屬油漬罐頭與膏狀醬料，購買後請務必放入行李箱「託運」，不可隨身手提上機。",
+        desc: "博多料亭「稚加榮」管裝明太子美乃滋與老舖「ふくや」明太子鮪魚罐頭（めんツナかんかん），回家抹吐司、拌白飯或做義大利麵都超道地。",
+        buyTip: "因屬油漬罐頭與超過 100ml 膏狀醬料，購買後請務必放入行李箱「託運」，不可隨身手提上機。",
         query: "ふくや 博多デイトス店"
       },
       {
@@ -2095,12 +1980,12 @@
 ✈️ 回程：12/19 星宇 JX843 福岡 12:10 → 桃園T1 13:50
 🏨 住宿：THE BLOSSOM HAKATA Premier（博多站前）
 
-📌 每日重點行程：
-• Day 1 (12/15 二)：抵達福岡 → 博多運河城 → 博多牛腸鍋（前田屋/樂天地）→ 必看 JR 博多站前廣場聖誕市集
-• Day 2 (12/16 三)：柳川遊船 → 柳川蒸籠鰻魚飯（本吉屋/若松屋）→ 太宰府天滿宮＆梅枝餅 → 博多晚餐
-• Day 3 (12/17 四)：新幹線前往熊本 → 熊本城 → 櫻之馬場城彩苑 → 櫻町熊本 → 博多拉麵（一雙/一幸舍）
-• Day 4 (12/18 五)：大濠公園散步 → 福岡塔 → 天神地下街＆百貨（順買一保堂/小山園抹茶）→ 晚餐
-• Day 5 (12/19 六)：博多站伴手禮最後補貨（Amanberry/筑紫麻糬/明太子仙貝）→ 09:45 出發前往機場搭 JX843 返台`;
+📌 每日重點行程（含每日早餐）：
+• Day 1 (12/15 二)：桃園機場輕食＆機上餐 → 抵達福岡午餐 → 博多運河城 → 博多牛腸鍋（前田屋/樂天地）→ 必看 JR 博多站前廣場聖誕市集
+• Day 2 (12/16 三)：早餐 TANYA博多牛舌定食 → 柳川遊船 → 柳川蒸籠鰻魚飯（本吉屋/若松屋）→ 太宰府天滿宮＆梅枝餅 → 博多晚餐
+• Day 3 (12/17 四)：早餐 Dacomecca/BOUL'ANGE → 新幹線赴熊本 → 熊本城 → 櫻之馬場城彩苑 → 櫻町熊本 → 博多拉麵（一雙/一幸舍）
+• Day 4 (12/18 五)：早餐飯店樓下 Bread, Espresso & Hakata && → 大濠公園散步 → 福岡塔 → 天神地下街＆百貨（順買一保堂/小山園抹茶）→ 晚餐
+• Day 5 (12/19 六)：早餐 24H 拉麵/站內咖啡 → 博多站伴手禮最後補貨（PRESS BUTTER SAND/Amanberry/筑紫麻糬/明太子仙貝）→ 09:30 出發赴機場搭 JX843 返台`;
       copyText(summary, '已複製五天四夜行程摘要，可直接貼給家人！');
     }
 
