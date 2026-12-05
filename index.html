@@ -55,7 +55,6 @@
       -webkit-tap-highlight-color: transparent;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
-    /* 隱藏水平捲軸但保持滑動功能 */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -63,14 +62,12 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* 卡片微幅過渡動畫 */
     .card-transition {
       transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.25s ease, border-color 0.25s ease;
     }
     .card-transition:active {
       transform: scale(0.99);
     }
-    /* 深色模式輸入框數字調整鈕適配 */
     html.dark input[type="number"] {
       color-scheme: dark;
     }
@@ -97,8 +94,8 @@
           <button onclick="toggleTheme()" id="theme-toggle-btn"
                   class="flex items-center justify-center p-2 rounded-xl bg-sand hover:bg-stone-200/80 dark:bg-darkSurface dark:hover:bg-darkBorder border border-transparent dark:border-darkBorder text-slateInk dark:text-darkAmber transition"
                   title="切換深色／淺色模式" aria-label="切換深色或淺色模式">
-            <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 hidden dark:block"></i>
-            <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4 block dark:hidden text-slateInk"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slateInk"></i>
           </button>
           <!-- 分享摘要按鈕 -->
           <button onclick="copyShareSummary()"
@@ -129,7 +126,7 @@
   <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
     <div class="bg-slateInk dark:bg-darkSurface text-white dark:text-darkText border border-transparent dark:border-darkBorder text-sm px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2">
       <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-      <span id="toast-msg">已複製行程資訊到剪貼簿</span>
+      <span id="toast-msg">已複製資訊到剪貼簿</span>
     </div>
   </div>
 
@@ -146,7 +143,7 @@
           <span>旅程規劃重點</span>
         </div>
         <p class="text-slateInk/90 dark:text-darkText/95 text-base leading-relaxed">
-          本次以交通最便利的 <strong class="text-slateInk dark:text-white">THE BLOSSOM HAKATA Premier</strong> 為四晚連住基地，免去每日搬運行李的辛勞。行程將長途移動（Day 2 柳川太宰府、Day 3 熊本城）安排在體力最佳的中段，前後搭配博多與天神室內商圈，兼顧長輩保暖、歇腳空間與九州經典美食。
+          本次以交通最便利的 <strong class="text-slateInk dark:text-white">THE BLOSSOM HAKATA Premier</strong> 為四晚連住基地，免去每日搬運行李的辛勞。首晚順路欣賞最經典的 <strong class="text-slateInk dark:text-darkAmber">JR 博多站前廣場聖誕市集</strong>，中段安排柳川遊船、太宰府與熊本城，後段則以天神地下街與博多商圈室內採買為主，兼顧長輩保暖、歇腳與美食饗宴。
         </p>
         <div class="mt-3.5 p-3.5 rounded-xl bg-sand/70 dark:bg-darkSurface border border-stone-200/60 dark:border-darkBorder flex items-start gap-3">
           <i data-lucide="thermometer-snowflake" class="w-5 h-5 text-slateInk dark:text-sky-400 shrink-0 mt-0.5"></i>
@@ -340,11 +337,11 @@
       
       <div class="bg-white dark:bg-darkCard rounded-2xl p-4 shadow-sm border border-stone-200/70 dark:border-darkBorder">
         <div class="flex items-center justify-between mb-2">
-          <h2 class="font-serif text-lg font-bold text-slateInk dark:text-darkText">福岡＆柳川精選餐廳庫</h2>
+          <h2 class="font-serif text-lg font-bold text-slateInk dark:text-darkText">福岡＆柳川精選餐廳清單</h2>
           <span class="text-xs px-2 py-0.5 rounded bg-amber-100 dark:bg-darkAmber/20 text-amber-800 dark:text-darkAmber font-medium">含 Tabelog 評分參考</span>
         </div>
         <p class="text-xs text-warmGray dark:text-darkMuted leading-relaxed">
-          日本 Tabelog 評分標準較嚴格（<strong class="text-slateInk dark:text-darkText">3.50 以上</strong>即屬當地高評價名店）。點擊下方分類可快速篩選適合長輩的餐食。
+          日本 Tabelog 評分標準較嚴格（<strong class="text-slateInk dark:text-darkText">3.50 以上</strong>即屬當地高評價名店）。點擊下方分類可快速篩選適合當餐的餐廳與營業時間。
         </p>
 
         <!-- 分類篩選按鈕 -->
@@ -360,7 +357,152 @@
 
     </section>
 
-    <!-- ==================== 分頁 4：匯率計算 ==================== -->
+    <!-- ==================== 分頁 4：必買伴手禮（可帶回台灣） ==================== -->
+    <section id="tab-souvenirs" class="hidden space-y-4">
+
+      <!-- 台灣入境海關與航空攜帶規範重要提醒 -->
+      <div class="bg-white dark:bg-darkCard rounded-2xl p-5 shadow-sm border border-rose-300/70 dark:border-rose-500/40 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-terracotta dark:text-rose-400 font-bold text-sm sm:text-base">
+            <i data-lucide="shield-alert" class="w-5 h-5 shrink-0"></i>
+            <span>台灣入境海關 ＆ 航空攜帶規範提醒</span>
+          </div>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-darkMint/15 text-emerald-800 dark:text-darkMint font-bold shrink-0">
+            本頁均為可帶回台灣清單
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2 text-xs sm:text-sm text-slateInk/90 dark:text-darkText/90 leading-relaxed">
+          <div class="p-3 rounded-xl bg-rose-50/80 dark:bg-rose-950/35 border border-rose-200/80 dark:border-rose-800/50">
+            <strong class="text-terracotta dark:text-rose-400">❌ 嚴禁攜帶任何肉類製品入境台灣：</strong>
+            包含真空包裝肉乾、含肉塊/肉末的泡麵與調理包、肉鬆蛋捲、火腿香腸，以及著名的<strong>「努努雞（冷炸雞）」</strong>（請務必在日本當地吃完，切勿帶上飛機回台，違者重罰 20 萬起）。
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-darkAmber/10 border border-amber-200/80 dark:border-darkAmber/30">
+            <strong class="text-amber-900 dark:text-darkAmber">✈️ 液體／膏狀與生鮮明太子托運規定：</strong>
+            生鮮冷藏明太子、明太子美乃滋管裝、果凍布丁等單件超過 100ml 的膏狀/液體類<strong>必須放進行李箱託運</strong>（不可手提上機）；常溫「明太子仙貝」與餅乾則手提、託運皆可。
+          </div>
+        </div>
+      </div>
+
+      <!-- 採買進度與分類篩選 -->
+      <div class="bg-white dark:bg-darkCard rounded-2xl p-4 shadow-sm border border-stone-200/70 dark:border-darkBorder">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-serif text-lg font-bold text-slateInk dark:text-darkText">福岡必買伴手禮 ＆ 宇治名茶清單</h2>
+          <span id="souvenir-progress-badge" class="text-xs px-2.5 py-1 rounded-full bg-sage/15 dark:bg-darkMint/15 text-sage dark:text-darkMint font-bold">
+            已購 0 / 12
+          </span>
+        </div>
+        <p class="text-xs text-warmGray dark:text-darkMuted leading-relaxed">
+          點擊每張卡片右上角的「<strong class="text-slateInk dark:text-darkText">標記已買</strong>」可自動記錄採買進度；點擊下方按鈕可依類型篩選並直接開啟購買地點導航。
+        </p>
+
+        <!-- 伴手禮分類篩選按鈕 -->
+        <div id="souvenir-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-3 mt-3 border-t border-stone-100 dark:border-darkBorder">
+          <!-- 由 JS 動態生成 -->
+        </div>
+      </div>
+
+      <!-- 宇治四大名茶與 Saza Store / 一保堂採買攻略卡片 -->
+      <div id="matcha-guide-box" class="bg-white dark:bg-darkCard rounded-2xl p-5 shadow-sm border border-emerald-700/30 dark:border-darkMint/30 space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5 text-xs font-bold text-sage dark:text-darkMint tracking-wide mb-0.5">
+              <i data-lucide="leaf" class="w-3.5 h-3.5"></i>
+              <span>MATCHA &amp; TEA UTENSILS GUIDE</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-slateInk dark:text-white">福岡抹茶與茶具採買地圖（可常溫帶回台）</h3>
+          </div>
+          <span class="shrink-0 px-2.5 py-1 rounded-lg bg-sage/15 dark:bg-darkMint/15 text-sage dark:text-darkMint text-xs font-bold">
+            手提／託運皆可
+          </span>
+        </div>
+
+        <!-- 重點採買據點 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- 1. Saza Store -->
+          <div class="p-3.5 rounded-xl bg-cream dark:bg-darkSurface border border-stone-200/80 dark:border-darkBorder flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-darkMint/20 text-emerald-900 dark:text-darkMint text-[11px] font-bold">有販售丸久小山園</span>
+                <span class="text-[11px] text-warmGray dark:text-darkMuted">抹茶粉・茶具專賣</span>
+              </div>
+              <h4 class="font-bold text-slateInk dark:text-white text-sm sm:text-base">Matcha &amp; Tea Utensils: Saza Store</h4>
+              <p class="text-xs text-slateInk/85 dark:text-darkText/90 mt-1 leading-relaxed">
+                專售日本抹茶粉與茶道器具（茶筅、茶碗、茶篩），店內有引進<strong>丸久小山園</strong>抹茶粉，適合一站式添購手刷抹茶粉與茶具帶回台灣。
+              </p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Matcha+%26+Tea+Utensils+Saza+Store+Fukuoka"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-sage hover:bg-sage/90 dark:bg-darkMint/20 dark:hover:bg-darkMint/30 text-white dark:text-darkMint border border-transparent dark:border-darkMint/40 text-xs font-bold transition">
+              <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+              <span>開啟 Google 地圖導航</span>
+            </a>
+          </div>
+
+          <!-- 2. 一保堂茶舖 -->
+          <div class="p-3.5 rounded-xl bg-cream dark:bg-darkSurface border border-stone-200/80 dark:border-darkBorder flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-darkAmber/20 text-amber-900 dark:text-darkAmber text-[11px] font-bold">福岡多處百貨專櫃</span>
+                <span class="text-[11px] text-warmGray dark:text-darkMuted">京都老舖名茶</span>
+              </div>
+              <h4 class="font-bold text-slateInk dark:text-white text-sm sm:text-base">一保堂茶舖（Ippodo Tea Co.）</h4>
+              <p class="text-xs text-slateInk/85 dark:text-darkText/90 mt-1 leading-relaxed">
+                一保堂在福岡市區設有多處百貨專櫃（<strong>大丸福岡天神店 B2、岩田屋本店、博多阪急</strong>等），搭配 Day 4 天神或 Day 5 博多逛街即可順路購買。
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://www.ippodo-tea.co.jp/pages/store"
+                 target="_blank" rel="noopener noreferrer"
+                 class="flex-1 min-w-[115px] inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-slateInk hover:bg-slateInk/90 dark:bg-darkAccent dark:hover:bg-darkAccent/90 text-white text-xs font-bold transition">
+                <i data-lucide="store" class="w-3.5 h-3.5"></i>
+                <span>官方分店連結</span>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E4%BF%9D%E5%A0%82+%E7%A6%8F%E5%B2%A1"
+                 target="_blank" rel="noopener noreferrer"
+                 class="flex-1 min-w-[115px] inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-white hover:bg-sand dark:bg-darkBg dark:hover:bg-darkBorder border border-stone-300 dark:border-darkBorder text-slateInk dark:text-darkText text-xs font-bold transition">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-terracotta dark:text-darkAmber"></i>
+                <span>搜尋福岡分店</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 宇治四大名茶採買筆記 -->
+        <div class="p-3.5 rounded-xl bg-sand/50 dark:bg-darkBg/80 border border-stone-200/70 dark:border-darkBorder space-y-2.5">
+          <div class="text-xs font-bold text-slateInk dark:text-darkAmber flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>宇治四大名茶選購筆記（丸久小山園・山政小山園・一保堂・中村藤吉）</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slateInk/90 dark:text-darkText/90 leading-relaxed">
+            <div class="p-2.5 rounded-lg bg-white/80 dark:bg-darkSurface border border-stone-200/50 dark:border-darkBorder">
+              <strong class="text-slateInk dark:text-white">① 丸久小山園：</strong>
+              經典推薦「五十鈴、青嵐、若竹」。除 <strong>Saza Store</strong> 外可留意百貨銘茶區，熱門罐裝常有限購，建議上午優先購買。
+            </div>
+            <div class="p-2.5 rounded-lg bg-white/80 dark:bg-darkSurface border border-stone-200/50 dark:border-darkBorder">
+              <strong class="text-slateInk dark:text-white">② 山政小山園：</strong>
+              茶香濃厚回甘（推薦四方之薰、小倉山）。在<strong>博多阪急 B1 銘茶區、岩田屋或茶道具專賣店</strong>有機會尋獲。
+            </div>
+            <div class="p-2.5 rounded-lg bg-white/80 dark:bg-darkSurface border border-stone-200/50 dark:border-darkBorder">
+              <strong class="text-slateInk dark:text-white">③ 一保堂茶舖：</strong>
+              口感溫潤清雅不苦澀（推薦雲門之昔、明昔）。<strong>大丸福岡天神店 B2</strong> 等百貨專櫃貨源穩定，禮盒包裝很適合送長輩。
+            </div>
+            <div class="p-2.5 rounded-lg bg-white/80 dark:bg-darkSurface border border-stone-200/50 dark:border-darkBorder">
+              <strong class="text-slateInk dark:text-white">④ 中村藤吉本店：</strong>
+              抹茶粉與抹茶餅乾極受歡迎。常設店主要在京都/關西與東京，福岡可留意<strong>博多阪急 / 岩田屋 B1 期間限定快閃櫃或銘茶精選區</strong>。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 伴手禮卡片列表 -->
+      <div id="souvenir-list" class="space-y-3">
+        <!-- 由 JS 動態生成 -->
+      </div>
+
+    </section>
+
+    <!-- ==================== 分頁 5：匯率計算 ==================== -->
     <section id="tab-currency" class="hidden space-y-4">
       
       <!-- 匯率計算機主卡片 -->
@@ -484,7 +626,7 @@
 
     </section>
 
-    <!-- ==================== 分頁 5：交通與清單 ==================== -->
+    <!-- ==================== 分頁 6：交通與清單 ==================== -->
     <section id="tab-tools" class="hidden space-y-5">
 
       <!-- 交通轉乘與票券小抄 -->
@@ -512,7 +654,7 @@
             </div>
             <p class="text-slateInk/85 dark:text-darkText/90 mt-1.5 leading-relaxed">
               • <strong class="dark:text-white">去程：</strong>博多搭地鐵至「天神」→ 轉<strong class="dark:text-darkAmber">西鐵天神大牟田線特急</strong>至「西鐵柳川站」（約50分）→ 轉計程車至乘船處（約10分）。<br>
-              • <strong class="dark:text-white">中段：</strong>沖端下船處搭計程車回西鐵柳川站 → 搭西鐵至「西鐵二日市」轉太宰府線至「太宰府站」。<br>
+              • <strong class="dark:text-white">中段：</strong>沖端下船處搭計程車回西鐵柳川站 → 搭西鐵列車至「西鐵二日市」轉太宰府線至「太宰府站」。<br>
               • <strong class="dark:text-white">回程：</strong>太宰府站前搭乘<strong class="dark:text-darkAmber">「旅人」直達巴士</strong>回博多巴士總站（約40分，免轉車最輕鬆）。
             </p>
           </div>
@@ -632,28 +774,32 @@
 
   </main>
 
-  <!-- 底部固定分頁導覽列 -->
+  <!-- 底部固定六大分頁導覽列 -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-darkCard/95 backdrop-blur-md border-t border-stone-200 dark:border-darkBorder shadow-[0_-4px_12px_rgba(0,0,0,0.08)] transition-colors">
-    <div class="max-w-2xl mx-auto grid grid-cols-5 h-16">
-      <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn flex flex-col items-center justify-center gap-1 text-terracotta dark:text-darkAccent font-bold transition px-0.5">
-        <i data-lucide="compass" class="w-5 h-5"></i>
-        <span class="text-[11px] sm:text-xs whitespace-nowrap">總覽航班</span>
+    <div class="max-w-2xl mx-auto grid grid-cols-6 h-16">
+      <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-terracotta dark:text-darkAccent font-bold transition px-0.5">
+        <i data-lucide="compass" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span class="text-[10px] sm:text-xs whitespace-nowrap">總覽航班</span>
       </button>
-      <button onclick="switchTab('itinerary')" id="nav-itinerary" class="nav-btn flex flex-col items-center justify-center gap-1 text-warmGray dark:text-darkMuted hover:text-slateInk dark:hover:text-darkText font-medium transition px-0.5">
-        <i data-lucide="calendar-days" class="w-5 h-5"></i>
-        <span class="text-[11px] sm:text-xs whitespace-nowrap">每日行程</span>
+      <button onclick="switchTab('itinerary')" id="nav-itinerary" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-warmGray dark:text-darkMuted hover:text-slateInk dark:hover:text-darkText font-medium transition px-0.5">
+        <i data-lucide="calendar-days" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span class="text-[10px] sm:text-xs whitespace-nowrap">每日行程</span>
       </button>
-      <button onclick="switchTab('food')" id="nav-food" class="nav-btn flex flex-col items-center justify-center gap-1 text-warmGray dark:text-darkMuted hover:text-slateInk dark:hover:text-darkText font-medium transition px-0.5">
-        <i data-lucide="utensils" class="w-5 h-5"></i>
-        <span class="text-[11px] sm:text-xs whitespace-nowrap">美食精選</span>
+      <button onclick="switchTab('food')" id="nav-food" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-warmGray dark:text-darkMuted hover:text-slateInk dark:hover:text-darkText font-medium transition px-0.5">
+        <i data-lucide="utensils" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span class="text-[10px] sm:text-xs whitespace-nowrap">美食精選</span>
       </button>
-      <button onclick="switchTab('currency')" id="nav-currency" class="nav-btn flex flex-col items-center justify-center gap-1 text-warmGray dark:text-darkMuted hover:text-slateInk dark:hover:text-darkText font-medium transition px-0.5">
-        <i data-lucide="calculator" class="w-5 h-5"></i>
-        <span class="text-[11px] sm:text-xs whitespace-nowrap">匯率計算</span>
+      <button onclick="switchTab('souvenirs')" id="nav-souvenirs" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-warmGray dark:text-darkMuted hover:text-slateInk dark:hover:text-darkText font-medium transition px-0.5">
+        <i data-lucide="gift" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span class="text-[10px] sm:text-xs whitespace-nowrap">必買伴手禮</span>
       </button>
-      <button onclick="switchTab('tools')" id="nav-tools" class="nav-btn flex flex-col items-center justify-center gap-1 text-warmGray dark:text-darkMuted hover:text-slateInk dark:hover:text-darkText font-medium transition px-0.5">
-        <i data-lucide="luggage" class="w-5 h-5"></i>
-        <span class="text-[11px] sm:text-xs whitespace-nowrap">交通清單</span>
+      <button onclick="switchTab('currency')" id="nav-currency" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-warmGray dark:text-darkMuted hover:text-slateInk dark:hover:text-darkText font-medium transition px-0.5">
+        <i data-lucide="calculator" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span class="text-[10px] sm:text-xs whitespace-nowrap">匯率計算</span>
+      </button>
+      <button onclick="switchTab('tools')" id="nav-tools" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-warmGray dark:text-darkMuted hover:text-slateInk dark:hover:text-darkText font-medium transition px-0.5">
+        <i data-lucide="luggage" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span class="text-[10px] sm:text-xs whitespace-nowrap">交通清單</span>
       </button>
     </div>
   </nav>
@@ -685,7 +831,6 @@
       lucide.createIcons();
     }
 
-    // 立即套用主題避免閃爍
     initTheme();
 
     // ==================== 完整行程資料庫 ====================
@@ -693,9 +838,9 @@
       {
         day: 1,
         date: "12/15 (週二)",
-        title: "抵達福岡・博多暖身與牛腸鍋",
-        summary: "上午搭乘星宇 JX842 抵達福岡，下午入住飯店休息並輕鬆逛室內商場，晚餐享用暖胃博多牛腸鍋。",
-        elderTip: "首日搭早班機較早起，下午辦理入住後建議讓長輩在房內小睡片刻再出門吃晚餐。",
+        title: "抵達福岡・牛腸鍋與博多聖誕市集",
+        summary: "上午搭乘星宇 JX842 抵達福岡，下午入住飯店休息並逛室內商場，晚餐吃牛腸鍋後順路欣賞必看 JR 博多站前廣場聖誕市集。",
+        elderTip: "首日搭早班機較早起，下午辦理入住後讓長輩在房內小睡片刻；晚上聖誕市集就在飯店旁步行 5–7 分鐘，拍燈飾後即可回大浴場泡湯。",
         events: [
           {
             time: "11:00",
@@ -735,6 +880,16 @@
             places: [
               { name: "博多牛雜鍋前田屋 博多店", tabelog: "3.59–3.62", query: "博多もつ鍋 前田屋 博多店" },
               { name: "博多牛腸鍋 樂天地 博多站前店", query: "もつ鍋 楽天地 博多駅前店" }
+            ]
+          },
+          {
+            time: "20:00",
+            type: "spot",
+            title: "🎄 必看聖誕市集：JR 博多站前廣場（光之街・博多）",
+            desc: "福岡聖誕降臨節規模最大、最具代表性的主會場！擁有巨型主聖誕樹、滿天星斗藍色燈海與歐洲木屋市集，可喝杯熱可可或熱紅酒，並順手收藏博多限定聖誕馬克杯（可常溫帶回台灣）。",
+            elderNote: "距離飯店步行僅約 5–7 分鐘，停留 30–40 分鐘拍照散步後即可直接回飯店大浴場暖身休息，完全不費力。",
+            places: [
+              { name: "JR 博多站前廣場 聖誕市集", query: "JR博多駅前広場" }
             ]
           }
         ]
@@ -800,7 +955,7 @@
             type: "spot",
             title: "太宰府天滿宮參拜 ＆ 表參道散步",
             desc: "沿著平緩的表參道散步至天滿宮參拜祈福。走累了可隨時在參道品嚐現烤梅枝餅，或至特色木造星巴克喝杯熱飲歇腳。",
-            elderNote: "推薦「かさの家」現烤梅枝餅，外皮微酥、紅豆餡溫熱不膩口。",
+            elderNote: "推薦「かさの家」現烤梅枝餅，外皮微酥、紅豆餡溫熱不膩口（可買禮盒常溫帶回台灣）。",
             places: [
               { name: "太宰府天滿宮", query: "太宰府天満宮" },
               { name: "かさの家（梅枝餅）", query: "かさの家 太宰府" },
@@ -870,7 +1025,7 @@
             time: "12:00",
             type: "food",
             title: "午餐：櫻之馬場 城彩苑",
-            desc: "緊鄰熊本城山腳下，重現江戶時代城下町風情，匯集熊本拉麵、太平燕（春雨湯麵，口味清爽適合長輩）、芥末蓮藕與伴手禮店。",
+            desc: "緊鄰熊本城山腳下，重現江戶時代城下町風情，匯集熊本拉麵、太平燕（春雨湯麵，口味清爽適合長輩）、芥末蓮藕與熊本熊伴手禮店。",
             places: [
               { name: "櫻之馬場 城彩苑", query: "桜の馬場 城彩苑" }
             ]
@@ -901,8 +1056,8 @@
       {
         day: 4,
         date: "12/18 (週五)",
-        title: "大濠公園與福岡塔・天神商圈逛街",
-        summary: "上午於市區綠洲大濠公園湖畔悠閒散步，中午登福岡塔賞海景，下午轉往全室内的天神地下街盡情採買。",
+        title: "大濠公園與福岡塔・天神商圈與抹茶採買",
+        summary: "上午於市區綠洲大濠公園湖畔悠閒散步，中午登福岡塔賞海景，下午轉往全室内的天神地下街與百貨採買伴手禮與抹茶。",
         elderTip: "今日步調最輕鬆，大濠公園步道平坦好走，下午天神地下街全室內有暖氣，逛累了晚上可回飯店泡大浴場。",
         events: [
           {
@@ -937,20 +1092,22 @@
           {
             time: "14:30",
             type: "spot",
-            title: "天神商圈 ＆ 天神地下街逛街日",
-            desc: "歐風石板路設計的地下街全長約 600 公尺，連接各大百貨公司（岩田屋、三越、大丸），藥妝、服飾、伴手禮一次買齊，完全不受冬天寒風影響。",
-            elderNote: "地下街每隔一段距離即有休息區與咖啡廳，方便四人分頭逛街或會合。",
+            title: "天神商圈 ＆ 天神地下街逛街（順路買抹茶與伴手禮）",
+            desc: "歐風石板路設計的地下街全長約 600 公尺，連接大丸福岡天神店、岩田屋、三越等百貨，藥妝、服飾與宇治名茶一次買齊，全室內不受寒風影響。",
+            elderNote: "可順路至大丸福岡天神店 B2 / 岩田屋選購一保堂茶舖，或前往 Saza Store 購買丸久小山園抹茶與茶具。",
             places: [
-              { name: "天神地下街", query: "天神地下街" }
+              { name: "天神地下街", query: "天神地下街" },
+              { name: "大丸福岡天神店（一保堂專櫃）", query: "大丸福岡天神店" },
+              { name: "Matcha & Tea Utensils: Saza Store", query: "Matcha & Tea Utensils Saza Store Fukuoka" }
             ]
           },
           {
             time: "18:30",
             type: "food",
-            title: "晚餐：湯頭溫和的博多拉麵 ＆ 飯店大浴場",
-            desc: "ShinShin 拉麵湯頭較為滑順溫和、沒有強烈豬腥味，長輩接受度很高；餐後返回飯店享受大浴場泡湯放鬆。",
+            title: "晚餐：天神溫和系豚骨拉麵 或 百貨餐廳",
+            desc: "天神逛街後可就近品嚐湯頭較清爽順口的 ShinShin 拉麵，或直接在大丸／岩田屋百貨樓上餐廳舒適用餐，早點回飯店泡大浴場。",
             places: [
-              { name: "博多拉麵 ShinShin 天神本店", tabelog: "3.58", query: "博多らーめん Shin-Shin 天神本店" },
+              { name: "博多拉麵 ShinShin 天神本店", tabelog: "3.58", query: "博多らーめん ShinShin 天神本店" },
               { name: "一蘭拉麵 總本店", query: "一蘭 本社総本店" }
             ]
           }
@@ -959,15 +1116,15 @@
       {
         day: 5,
         date: "12/19 (週六)",
-        title: "市區最後補貨・搭乘 JX843 返程",
-        summary: "飯店周邊享用早餐與最後伴手禮採買，09:30–10:00 從容出發前往福岡機場，搭乘星宇 JX843 平安返台。",
-        elderTip: "12:10 起飛的午間航班需預留機場報到與免稅店時間，建議 09:30–10:00 準時從飯店出發。",
+        title: "博多最後補貨・搭乘 JX843 返台",
+        summary: "配合 12:10 起飛的星宇航空 JX843，早上輕鬆用早餐與車站伴手禮最後採買，約 09:45 出發前往福岡機場。",
+        elderTip: "早上保留充裕時間整理行李與前往機場，避免趕時間讓長輩緊張。",
         events: [
           {
-            time: "08:00",
+            time: "07:45",
             type: "food",
-            title: "早餐：飯店旁輕鬆享用早點",
-            desc: "回程日不趕遠路，直接選擇距離飯店步行 1–5 分鐘內的早餐店，優雅吃完回房整理最後行李。",
+            title: "早餐：飯店旁或博多站內快速早點",
+            desc: "選擇離飯店最近或博多站內的早餐店，吃完後回房間做最後行李打包（確認液體/膏狀伴手禮已放進託運行李）。",
             places: [
               { name: "Bread, Espresso & Hakata (08:00開)", query: "Bread, Espresso & Hakata" },
               { name: "BOUL'ANGE 博多站前店 (週末08:00開)", query: "BOUL'ANGE 博多" },
@@ -978,8 +1135,9 @@
             time: "08:45",
             type: "spot",
             title: "博多站周邊最後伴手禮補貨",
-            desc: "可至博多站築紫口/博多口一帶或超商做最後採買（如明太子仙貝、博多通饅頭、一蘭拉麵禮盒等）。",
+            desc: "可至博多站內銘品藏伴手禮街（08:00 即營業）或博多站築紫口/博多口一帶補齊博多通饅頭、筑紫麻糬、明太子仙貝等可帶回台灣的伴手禮。",
             places: [
+              { name: "博多銘品藏（博多站內伴手禮）", query: "博多銘品蔵 博多口店" },
               { name: "JR博多城 / 博多阪急", query: "JR博多シティ" }
             ]
           },
@@ -987,19 +1145,18 @@
             time: "09:45",
             type: "transit",
             title: "退房取行李 → 前往福岡機場國際線航廈",
-            desc: "返回 THE BLOSSOM HAKATA Premier 領取寄放行李，4人建議直接請飯店櫃檯協助叫計程車前往福岡機場國際航廈（車程約 15–20 分鐘）。",
+            desc: "從 THE BLOSSOM HAKATA Premier 退房，4人直接搭計程車前往福岡機場國際航廈（車程約 15–20 分鐘），抵達後辦理星宇航空登機報到與免稅店最後採買。",
             places: [
-              { name: "THE BLOSSOM HAKATA Premier", query: "THE BLOSSOM HAKATA Premier" },
               { name: "福岡機場 國際線航廈", query: "Fukuoka Airport International Terminal" }
             ]
           },
           {
             time: "12:10",
             type: "flight",
-            title: "搭乘星宇航空 JX843 返台",
-            desc: "12:10 福岡機場起飛 → 13:50 平安抵達桃園國際機場第一航廈，結束美好的五天四夜福岡家族之旅！",
+            title: "搭乘星宇航空 JX843 返回台灣",
+            desc: "12:10 由福岡機場（FUK）起飛，預計台灣時間 13:50 抵達桃園機場（TPE）第 1 航廈，平安結束愉快的福岡家族之旅！",
             places: [
-              { name: "桃園國際機場 第一航廈", query: "桃園國際機場第一航廈" }
+              { name: "桃園國際機場 第一航廈", query: "Taiwan Taoyuan International Airport Terminal 1" }
             ]
           }
         ]
@@ -1011,238 +1168,552 @@
       {
         name: "博多一雙 博多車站東本店",
         category: "博多拉麵",
-        dayTag: "Day 3 晚餐",
+        dayTag: "Day 3 晚餐推薦",
         area: "博多站東側",
         tabelog: "3.73",
         hours: "11:00 – 24:00",
-        desc: "福岡超高人氣濃厚泡沫系豚骨拉麵，湯頭醇厚濃郁、細麵吸附滿滿湯汁。",
-        elderNote: "口味偏重且排隊人潮較多，適合喜歡濃郁豚骨風味的旅伴。",
+        desc: "福岡最具代表性的濃厚泡沫系豚骨拉麵名店，湯頭表面帶有細緻「豚骨卡布奇諾」泡沫，香氣極為濃郁。",
+        elderNote: "口味厚重偏鹹且排隊人潮多，若長輩偏好溫和湯頭可改選一幸舍或 ShinShin。",
         query: "博多一双 博多駅東本店"
       },
       {
         name: "元祖本吉屋 沖端店",
-        category: "鰻魚飯甜點",
-        dayTag: "Day 2 午餐",
-        area: "柳川沖端",
+        category: "柳川鰻魚飯",
+        dayTag: "Day 2 午餐推薦",
+        area: "柳川沖端（下船處）",
         tabelog: "3.67",
-        hours: "10:30 – 20:00（週一公休）",
-        desc: "創業三百餘年的柳川蒸籠鰻魚飯老店，米飯拌入秘製醬汁後與蒲燒鰻魚一同蒸熱，香氣撲鼻。",
-        elderNote: "熱騰騰蒸籠保溫極佳，鰻魚軟嫩好入口，非常適合冬季中午享用。",
+        hours: "10:30 – 19:30（週一公休）",
+        desc: "創業超過三百年的柳川蒸籠鰻魚飯始祖，獨家醬汁拌飯後與炭烤鰻魚一同放入竹籠蒸熱，熱騰騰上桌。",
+        elderNote: "米飯與鰻魚皆蒸得十分軟嫩入味，保溫效果好，非常適合長輩冬季享用。",
         query: "元祖本吉屋 沖端店"
       },
       {
-        name: "若松屋 鰻魚飯",
-        category: "鰻魚飯甜點",
-        dayTag: "Day 2 午餐",
-        area: "柳川沖端",
+        name: "若松屋（柳川蒸籠鰻魚飯）",
+        category: "柳川鰻魚飯",
+        dayTag: "Day 2 午餐備案",
+        area: "柳川沖端（下船處）",
         tabelog: "3.63",
         hours: "11:00 – 19:30（週三公休，請留意 12/16 營業公告）",
-        desc: "擁有優雅日式庭園景觀的柳川鰻魚飯名店，環境寬敞舒適，同樣主打招牌蒸籠鰻魚飯。",
-        elderNote: "座位舒適寬敞，若週三遇公休則優先選擇元祖本吉屋沖端店。",
+        desc: "擁有美麗日式庭園造景的百年鰻魚飯老店，座位寬敞舒適，鰻魚口感細膩不油膩。",
+        elderNote: "若遇週三公休，建議優先前往同在沖端下船處旁的「元祖本吉屋 沖端店」。",
         query: "若松屋 柳川"
       },
       {
         name: "博多牛雜鍋前田屋 博多店",
         category: "鍋物燒肉",
-        dayTag: "Day 1 晚餐",
-        area: "博多站前",
+        dayTag: "Day 1 晚餐推薦",
+        area: "博多站築紫口",
         tabelog: "3.59–3.62",
         hours: "11:00–14:30 / 17:00–24:00",
-        desc: "福岡知名牛腸鍋專門店，嚴選國產和牛小腸搭配鮮甜高麗菜與濃郁湯底，冬季圍爐首選。",
-        elderNote: "牛腸較有嚼勁，建議點味噌或醬油鍋，將蔬菜與豆腐煮透給長輩享用。",
+        desc: "博多高人氣牛腸鍋專門店，嚴選國產和牛小腸搭配大量鮮甜高麗菜與韭菜，湯頭醇厚暖身。",
+        elderNote: "牛腸口感較富嚼勁，建議多煮一下讓蔬菜變軟，也可加點豆腐與雜炊粥給長輩。",
         query: "博多もつ鍋 前田屋 博多店"
       },
       {
         name: "博多拉麵 ShinShin 天神本店",
         category: "博多拉麵",
-        dayTag: "Day 4 晚餐",
+        dayTag: "Day 4 晚餐推薦",
         area: "天神商圈",
         tabelog: "3.58",
         hours: "11:00 – 03:00（週三公休）",
-        desc: "主打「博多純情拉麵」，豚骨湯頭加入雞骨與蔬菜熬煮，口感滑順無腥味，在福岡極受歡迎。",
-        elderNote: "相較於一雙，ShinShin 湯頭較清爽溫和，是帶長輩體驗博多拉麵的首選。",
-        query: "博多らーめん Shin-Shin 天神本店"
+        desc: "融合豚骨與雞骨高湯熬製，湯頭沒有傳統豚骨的腥味，喝起來溫潤順口、麵條極細。",
+        elderNote: "湯頭接受度在長輩族群中非常高；週三公休，安排在 Day 4 週五晚餐剛好避開公休。",
+        query: "博多らーめん ShinShin 天神本店"
       },
       {
-        name: "Uoden Hakata Seafood（博多うお田）",
+        name: "Uoden Hakata Seafood（博多シーフード うお田）",
         category: "海鮮定食",
-        dayTag: "市區備案",
-        area: "博多站前",
+        dayTag: "市區午餐推薦",
+        area: "博多站前區域",
         tabelog: "3.53",
-        hours: "11:30–14:30 / 17:00–23:00",
-        desc: "主打鋪滿整條明太子與玉子燒的豪華海鮮御膳，視覺與味覺兼具。",
-        elderNote: "明太子帶有微辣與鹹度，點餐時可請店家將明太子醬汁分開放。",
-        query: "博多うお田"
+        hours: "11:30–14:30 / 17:00–22:00",
+        desc: "主打視覺吸睛的明太子玉子燒海鮮丼與各式九州鮮魚御膳，離飯店步行距離近。",
+        elderNote: "明太子本身帶有微辣與鹹度，點餐時可依長輩口味選擇鮮魚定食或炙燒海鮮丼。",
+        query: "博多シーフード うお田"
       },
       {
         name: "博多一幸舍 本店",
         category: "博多拉麵",
-        dayTag: "Day 3 晚餐",
+        dayTag: "Day 3 晚餐備案",
         area: "博多站前",
         tabelog: "3.49",
-        hours: "11:00 – 23:30",
-        desc: "距離博多站步行可達的元祖泡沫系豚骨拉麵，湯頭香濃、叉燒軟嫩。",
-        elderNote: "位於博多站前附近，吃完走回飯店非常輕鬆。",
+        hours: "11:00 – 23:00",
+        desc: "距離飯店與博多站僅幾分鐘步程的元祖泡系豚骨拉麵名店，叉燒軟嫩、動線非常方便。",
+        elderNote: "離住宿飯店極近，吃完可立刻散步回飯店休息。",
         query: "博多一幸舎 総本店"
       },
       {
-        name: "博多爐端 魚男（FISHMAN）",
+        name: "博多爐端 魚男（フィッシュマン）",
         category: "海鮮定食",
-        dayTag: "市區備案",
-        area: "天神今泉",
+        dayTag: "市區午餐／晚餐",
+        area: "今泉／天神南",
         tabelog: "3.48",
-        hours: "11:00–15:00 / 17:00–23:00",
-        desc: "以浮誇豐盛的階梯生魚片拼盤與九州新鮮漁獲定食聞名，食材新鮮度高。",
-        elderNote: "提供熟食烤魚與海鮮定食選項，不吃生食的長輩也能吃得很滿足。",
+        hours: "11:00–14:30 / 17:00–23:00",
+        desc: "以澎湃生魚片階段拼盤、爐端燒烤魚與豐盛小菜定食聞名，食材新鮮且具視覺驚喜。",
+        elderNote: "午間定食份量足、有烤魚與熱湯，長輩接受度高。",
         query: "博多炉端 魚男"
       },
       {
         name: "海鮮居酒屋 海風土",
         category: "海鮮定食",
-        dayTag: "Day 2 晚餐",
+        dayTag: "Day 2 晚餐備案",
         area: "博多站東側",
         tabelog: "3.47",
         hours: "17:00 – 24:00",
-        desc: "博多站東側人氣海鮮居酒屋，招牌 500 日圓生魚片拼盤 CP 值極高，各式熟食海產料理豐富。",
-        elderNote: "居酒屋氣氛較熱鬧，建議提早於 17:30–18:00 入座並指定一般桌椅座位。",
+        desc: "主打高 CP 值生魚片拼盤、烤魚、茶泡飯與九州鄉土料理的人氣海鮮居酒屋。",
+        elderNote: "晚間氣氛較熱鬧，建議提早預約一般桌椅座位（テーブル席）。",
         query: "海鮮居酒屋 海風土 博多"
+      },
+      {
+        name: "Hakata Ramen Hakataya Kawabata（はかたや 川端店）",
+        category: "博多拉麵",
+        dayTag: "彈性簡餐備案",
+        area: "中洲川端商店街",
+        tabelog: "3.43–3.48",
+        hours: "24 小時營業",
+        desc: "平價親民的在地老牌豚骨拉麵店，湯頭清爽不油膩且 24 小時營業，隨時想吃碗熱麵都很方便。",
+        elderNote: "位於有遮雨棚的川端通商店街內，口味比名店清淡許多。",
+        query: "はかたや 川端店"
       },
       {
         name: "博多牛腸鍋 樂天地 博多站前店",
         category: "鍋物燒肉",
-        dayTag: "Day 1 晚餐",
+        dayTag: "Day 1 晚餐備案",
         area: "博多站前",
-        tabelog: "名店推薦",
+        tabelog: "老字號名店",
         hours: "17:00 – 24:00",
-        desc: "創業超過 40 年的元祖牛腸鍋老店，堆成小山般的韭菜視覺震撼，醬油湯底清爽回甘。",
-        elderNote: "距離飯店步行圈內，吃完散步回飯店很順路。",
+        desc: "創立於 1977 年的博多牛腸鍋老舖，堆得像小山一樣高的韭菜與醬油湯底是最大特色。",
+        elderNote: "位置就在博多站前商圈，離飯店步行約 5–7 分鐘。",
         query: "もつ鍋 楽天地 博多駅前店"
       },
       {
         name: "肉屋肉一 博多店",
         category: "鍋物燒肉",
-        dayTag: "Day 2 晚餐",
+        dayTag: "Day 2 晚餐推薦",
         area: "博多站南側",
-        tabelog: "名店推薦",
+        tabelog: "燒肉名店",
         hours: "16:00 – 24:00",
-        desc: "高人氣九州黑毛和牛炭火燒肉店，肉質油花細緻，價格親民。",
-        elderNote: "建議為長輩挑選菲力、橫膈膜或薄切牛舌等軟嫩好咬的部位。",
+        desc: "高評價九州產黑毛和牛炭火燒肉店，肉質鮮嫩多汁，可自由單點不同部位與韓式湯品白飯。",
+        elderNote: "建議點選牛五花（カルビ）或橫膈膜等較軟嫩部位，避免太有筋的肉品。",
         query: "肉屋肉一 博多店"
       },
       {
-        name: "Bread, Espresso & Hakata",
-        category: "早餐烘焙",
-        dayTag: "Day 4 / 5 早餐",
-        area: "博多站前（飯店旁）",
-        tabelog: "名店推薦",
-        hours: "08:00 – 19:00",
-        desc: "就在 THE BLOSSOM HAKATA Premier 飯店同棟周邊！招牌法式吐司與「Mou」生吐司鬆軟香濃。",
-        elderNote: "下樓即達免吹風走路，吐司質地鬆軟不硬，長輩吃起來很輕鬆。",
-        query: "Bread, Espresso & Hakata"
-      },
-      {
         name: "TANYA博多 博多一番街店",
-        category: "早餐烘焙",
-        dayTag: "Day 2 / 3 / 5 早餐",
+        category: "早餐",
+        dayTag: "Day 2/3/5 早餐",
         area: "博多站地下一番街",
-        tabelog: "名店推薦",
+        tabelog: "朝食名店",
         hours: "07:00 – 22:00",
-        desc: "位於博多站地下一番街，早晨 07:00 即提供現烤牛舌早餐定食，附白飯、牛尾清湯與生蛋/山藥泥。",
-        elderNote: "全地下街動線暖和免吹風，早上習慣吃熱飯熱湯的長輩會很喜歡。",
+        desc: "位於博多站地下街內，早上 7 點即提供現烤薄切牛舌早餐定食，附麥飯、牛尾湯與生蛋。",
+        elderNote: "全地下室移動不用吹冷風，一早就能吃到熱白飯與熱湯，長輩很喜歡。",
         query: "たんやHAKATA 博多一番街"
       },
       {
-        name: "Dacomecca 麵包店",
-        category: "早餐烘焙",
-        dayTag: "Day 2 / 3 早餐",
-        area: "博多站前",
-        tabelog: "名店推薦",
+        name: "Bread, Espresso & Hakata",
+        category: "早餐",
+        dayTag: "Day 4/5 早餐首選",
+        area: "飯店同棟1樓",
+        tabelog: "人氣咖啡烘焙",
+        hours: "08:00 – 20:00",
+        desc: "就在 THE BLOSSOM HAKATA Premier 樓下！招牌鬆軟吐司套餐搭配香醇拿鐵，免出遠門即可悠閒吃早餐。",
+        elderNote: "距離房間最近，適合不想早起吹冷風的早晨。",
+        query: "Bread, Espresso & Hakata"
+      },
+      {
+        name: "Dacomecca（ダコメッカ）",
+        category: "早餐",
+        dayTag: "Day 2/3 早餐",
+        area: "博多站前步行3分",
+        tabelog: "排隊名店",
         hours: "07:00 – 19:00",
-        desc: "福岡超人氣排隊烘焙名店，炭火現烤香腸麵包與各式甜鹹麵包品項極為豐富。",
-        elderNote: "建議挑選布里歐或軟法類鬆軟麵包給長輩，避免過硬的歐式脆皮麵包。",
+        desc: "福岡超人氣創意烘焙名店，早上 7 點開門即有數十款現烤鹹甜麵包出爐。",
+        elderNote: "可挑選質地較鬆軟的布里歐修或奶油捲給長輩。",
         query: "Dacomecca 博多"
       },
       {
         name: "BOUL'ANGE 博多站前店",
-        category: "早餐烘焙",
-        dayTag: "Day 3 / 5 早餐",
+        category: "早餐",
+        dayTag: "Day 3/5 早餐",
         area: "博多站前",
-        tabelog: "名店推薦",
-        hours: "平日 07:30–20:00 / 週末 08:00–20:00",
-        desc: "來自東京的人氣可頌與烘焙坊，就在博多站前，外帶或內用都很方便。",
-        elderNote: "適合趕早班新幹線或返程搭機前的快速輕食。",
+        tabelog: "精品烘焙",
+        hours: "平日 07:30 / 週末 08:00 開",
+        desc: "以酥脆可頌與歐式麵包聞名的連鎖烘焙咖啡廳，位於博多站前交通樞紐，出餐迅速。",
+        elderNote: "適合趕搭新幹線或前往機場前的快速早餐。",
         query: "BOUL'ANGE 博多"
       },
       {
-        name: "NOOICE Tenjin ＆ 藍瓶咖啡 福岡天神店",
-        category: "早餐烘焙",
-        dayTag: "Day 4 早餐",
-        area: "天神警固神社周邊",
-        tabelog: "名店推薦",
-        hours: "08:00 – 20:00",
-        desc: "位於天神商圈與警固神社旁的人氣咖啡館，環境現代明亮，適合悠閒喝咖啡配早午餐。",
-        elderNote: "距離大濠公園或天神地下街順路，適合步調悠閒的早晨。",
-        query: "ブルーボトルコーヒー 福岡天神カフェ"
+        name: "NOOICE Hakata / NOOICE Tenjin",
+        category: "早餐",
+        dayTag: "Day 4 早午餐",
+        area: "博多站前・天神今泉",
+        tabelog: "澳式早午餐",
+        hours: "08:00 營業",
+        desc: "主打澳式早午餐、鬆餅與精品咖啡的現代感咖啡館，座位舒適有質感。",
+        elderNote: "適合想換換西式口味、坐下來慢慢聊天喝咖啡的早晨。",
+        query: "NOOICE Tenjin"
       },
       {
-        name: "かさの家（太宰府梅枝餅）",
-        category: "鰻魚飯甜點",
-        dayTag: "Day 2 下午茶",
-        area: "太宰府表參道",
-        tabelog: "名店推薦",
-        hours: "09:00 – 18:00",
-        desc: "太宰府表參道最著名的梅枝餅老店，現烤出爐的糯米外皮微脆，包裹溫熱香甜的紅豆餡。",
-        elderNote: "店內後方設有日式茶屋座位區，可點一組梅枝餅配抹茶坐下來歇腳。",
-        query: "かさの家 太宰府"
+        name: "藍瓶咖啡 福岡天神店",
+        category: "早餐",
+        dayTag: "Day 4 天神咖啡",
+        area: "天神警固神社旁",
+        tabelog: "精品手沖咖啡",
+        hours: "08:00 – 20:00",
+        desc: "結合木質溫潤設計與警固神社綠意的精品咖啡店，手沖咖啡與華夫餅表現穩定。",
+        elderNote: "喝完咖啡即可直接銜接天神地下街與百貨逛街。",
+        query: "ブルーボトルコーヒー 福岡天神カフェ"
+      }
+    ];
+
+    // ==================== 必買伴手禮資料庫（全數可帶回台灣） ====================
+    const souvenirsDatabase = [
+      {
+        id: "sov-1",
+        name: "Amanberry 草莓奶油脆餅（アマンベリー）",
+        category: "甜點餅乾",
+        customsBadge: "✅ 可常溫手提/託運帶回台",
+        location: "博多阪急 B1 食品街（全日本唯一常設專櫃）",
+        bestDay: "Day 4 / Day 5 上午",
+        desc: "福岡限定超人氣排隊伴手禮！酥脆薄餅包裹香濃生奶油巧克力與整顆酸甜福岡甘王草莓乾，外盒精緻體面。",
+        buyTip: "每日限量常在中午過後售完，建議趁百貨 10:00 開門時段前往購買。",
+        query: "博多阪急"
+      },
+      {
+        id: "sov-2",
+        name: "如水庵 筑紫麻糬（筑紫もち）",
+        category: "甜點餅乾",
+        customsBadge: "✅ 可常溫手提/託運帶回台",
+        location: "博多站 MING 商店街 / DEITOS / 福岡機場免稅店",
+        bestDay: "Day 5 博多站或機場",
+        desc: "福岡百年和菓子老舖代表作，軟糯麻糬裹滿香氣濃郁的黃豆粉，再淋上黑糖蜜享用，甜而不膩、口感軟滑，是長輩最喜愛的傳統點心。",
+        buyTip: "單顆獨立小包裝（附小黑糖蜜與竹籤），非常適合分送親友與長輩。",
+        query: "如水庵 博多駅マイング店"
+      },
+      {
+        id: "sov-3",
+        name: "福砂屋 九州蜂蜜蛋糕（カステラ）",
+        category: "甜點餅乾",
+        customsBadge: "✅ 可常溫手提/託運帶回台",
+        location: "博多站 MING / 岩田屋 / 福岡機場免稅店",
+        bestDay: "Day 4 天神或 Day 5 機場",
+        desc: "創業於 1624 年的九州長崎蛋糕名店，蛋香濃郁濕潤、底部帶有獨特的雙目糖顆粒口感，另有可愛的彩色五三燒小方盒包裝。",
+        buyTip: "蛋糕體較怕重壓，建議放隨身手提袋上機或置於行李箱上層。",
+        query: "福砂屋 博多駅マイング店"
+      },
+      {
+        id: "sov-4",
+        name: "明月堂 博多通饅頭（博多とおりもん）",
+        category: "甜點餅乾",
+        customsBadge: "✅ 可常溫手提/託運帶回台",
+        location: "博多站 銘品藏 / MING / 福岡機場免稅店",
+        bestDay: "Day 5 博多站或機場",
+        desc: "連續多年蟬聯日本伴手禮大賞冠軍！融合西洋奶油香氣與日式白豆沙內餡，外皮柔軟細緻，配茶或咖啡都絕配。",
+        buyTip: "保存期限約 3–4 週，機場免稅店貨源充足，可留到最後在機場免稅買省行李重量。",
+        query: "博多銘品蔵 博多口店"
+      },
+      {
+        id: "sov-5",
+        name: "伊都きんぐ 壓扁草莓餅乾（博多あまび）",
+        category: "甜點餅乾",
+        customsBadge: "✅ 可常溫手提/託運帶回台",
+        location: "博多站 DEITOS 1F / 福岡機場",
+        bestDay: "Day 5 博多站",
+        desc: "使用福岡特產「甘王（あまおう）草莓」製成的薄脆草莓夾心餅乾，草莓果香酸甜自然，包裝輕巧不佔行李空間。",
+        buyTip: "常溫餅乾禮盒可直接帶回台灣；注意同店販售的「生銅鑼燒」需冷藏且效期短，建議當地享用即可。",
+        query: "伊都きんぐ 博多デイトス店"
+      },
+      {
+        id: "sov-6",
+        name: "Matcha & Tea Utensils: Saza Store（丸久小山園抹茶・茶具）",
+        category: "宇治抹茶與茶具",
+        customsBadge: "✅ 茶粉/茶具可手提或託運",
+        location: "福岡市區（Matcha & Tea Utensils: Saza Store）",
+        bestDay: "Day 4 天神逛街順路",
+        desc: "專售日本抹茶粉與茶道器具（竹製茶筅、茶碗、茶篩）的專門店，店內販售丸久小山園抹茶粉，買回家就能自己手刷道地宇治抹茶。",
+        buyTip: "丸久小山園熱門小罐裝常有限購規定，建議白天較早時段前往選購。",
+        query: "Matcha & Tea Utensils Saza Store Fukuoka"
+      },
+      {
+        id: "sov-7",
+        name: "一保堂茶舖（宇治抹茶・玉露・煎茶禮盒）",
+        category: "宇治抹茶與茶具",
+        customsBadge: "✅ 茶葉/抹茶粉可帶回台",
+        location: "大丸福岡天神店 B2 / 岩田屋本店 / 博多阪急",
+        bestDay: "Day 4 天神或 Day 5 博多",
+        desc: "京都百年日本茶老舖，茶湯甘醇溫潤不苦澀（推薦雲門之昔、明昔抹茶，以及極上煎茶/焙茶），鐵罐與木盒包裝典雅大器。",
+        buyTip: "福岡有多處百貨專櫃，可點擊上方「官方分店連結」或地圖搜尋就近採買。",
+        query: "一保堂 福岡"
+      },
+      {
+        id: "sov-8",
+        name: "山政小山園 ＆ 中村藤吉（百貨銘茶區尋寶）",
+        category: "宇治抹茶與茶具",
+        customsBadge: "✅ 抹茶粉/茶包可帶回台",
+        location: "博多阪急 B1 銘茶區 / 岩田屋百貨 B1 食品街",
+        bestDay: "Day 4 天神或 Day 5 博多",
+        desc: "山政小山園（四方之薰、小倉山）茶香濃厚、性價比極高；中村藤吉則可留意福岡百貨 B1 期間限定快閃櫃或精選日本銘茶專區。",
+        buyTip: "日本各百貨銘茶專櫃對小山園系列常有「每人限購 1–2 罐」規定，4人同行剛好可各自選購。",
+        query: "岩田屋本店"
+      },
+      {
+        id: "sov-9",
+        name: "山口油屋福太郎 明太子仙貝（めんべい）",
+        category: "明太子常溫伴手禮",
+        customsBadge: "✅ 常溫仙貝無檢疫風險",
+        location: "博多站 MING / DEITOS / 福岡機場免稅店",
+        bestDay: "Day 5 博多站或機場",
+        desc: "將博多明太子、花枝與章魚揉入麵糰烤製的香脆仙貝，鹹香微辣越嚼越香，有原味、美乃滋、蔥香、洋蔥等多種口味。",
+        buyTip: "完全常溫保存、不含肉類成分，帶回台灣最安心，大盒裝分送辦公室同事首選！",
+        query: "福太郎 博多デイトス店"
+      },
+      {
+        id: "sov-10",
+        name: "ふくや（FUKUYA）罐裝明太子鮪魚罐 / 管裝明太子醬",
+        category: "明太子常溫伴手禮",
+        customsBadge: "✈️ 罐頭/管裝醬料須放託運",
+        location: "博多站 DEITOS / MING / 福岡機場",
+        bestDay: "Day 5 博多站（裝箱託運）",
+        desc: "博多明太子創始老店推出的「明太子鮪魚罐頭（めんツナかんかん）」與管裝明太子美乃滋，拌飯、塗吐司或做義大利麵都超方便。",
+        buyTip: "因屬油漬罐頭與膏狀醬料，購買後請務必放入行李箱「託運」，不可隨身手提上機。",
+        query: "ふくや 博多デイトス店"
+      },
+      {
+        id: "sov-11",
+        name: "JR 博多站「光之街・博多」限定聖誕馬克杯",
+        category: "福岡限定雜貨",
+        customsBadge: "✅ 陶瓷杯可手提/託運帶回台",
+        location: "JR 博多站前廣場 聖誕市集小屋（Day 1 晚上）",
+        bestDay: "Day 1 晚上 20:00",
+        desc: "福岡聖誕降臨節每年推出不同插畫設計的限定陶瓷馬克杯，印有當年年份與博多聖誕元素，喝完熱飲洗淨即可帶回台灣作紀念。",
+        buyTip: "建議攜帶氣泡紙或用厚衣物包裹放入行李箱避免碰撞破損。",
+        query: "JR博多駅前広場"
+      },
+      {
+        id: "sov-12",
+        name: "太宰府天滿宮御守 ＆ 熊本熊限定周邊",
+        category: "福岡限定雜貨",
+        customsBadge: "✅ 雜貨紀念品可安心帶回台",
+        location: "太宰府天滿宮社務所（Day 2）/ 熊本城彩苑（Day 3）",
+        bestDay: "Day 2 太宰府 / Day 3 熊本",
+        desc: "太宰府天滿宮的學業御守、健康長壽御守與梅花造型吊飾；以及熊本城彩苑／櫻町熊本限定的熊本熊（Kumamon）文具、手帕與點心禮盒。",
+        buyTip: "幫家中晚輩或長輩求一個健康、學業御守，輕巧又有滿滿心意。",
+        query: "太宰府天満宮"
       }
     ];
 
     // ==================== 預設檢查清單資料庫 ====================
     const defaultChecklist = [
-      { id: 'c1', text: '四人護照正本（確認效期 6 個月以上）', checked: false },
-      { id: 'c2', text: 'Visit Japan Web 線上入境與海關申報（截圖 QR Code）', checked: false },
-      { id: 'c3', text: '星宇航空 JX842 / JX843 電子機票與訂位代號', checked: false },
-      { id: 'c4', text: 'THE BLOSSOM HAKATA Premier 訂房確認單', checked: false },
-      { id: 'c5', text: '海外旅遊平安險＋突發疾病醫療險保單（含長輩投保）', checked: false },
-      { id: 'c6', text: '日本上網 SIM 卡 / eSIM / 漫遊開通確認', checked: false },
-      { id: 'c7', text: '日幣現金（含千元鈔與硬幣）＋ 西瓜卡 Suica / ICOCA ＋ 海外回饋信用卡', checked: false },
-      { id: 'c8', text: '長輩每日慢性病處方藥、常備胃腸藥、感冒藥與酸痛貼布', checked: false },
-      { id: 'c9', text: '洋蔥式保暖衣物：發熱衣、防風羽絨外套、毛帽、圍巾、手套', checked: false },
-      { id: 'c10', text: '防滑好走的健走鞋（熊本城坡道與大濠公園散步必備）', checked: false },
-      { id: 'c11', text: '保溫瓶（方便長輩隨時喝溫熱開水）與摺疊雨傘', checked: false },
-      { id: 'c12', text: '行動電源（須隨身攜帶上飛機，不可託運）與充電線', checked: false }
+      { id: 'chk-1', text: '實體護照正本（確認效期 6 個月以上，退稅必備）', done: false },
+      { id: 'chk-2', text: '星宇航空 JX842 / JX843 電子機票與訂位代號', done: false },
+      { id: 'chk-3', text: 'THE BLOSSOM HAKATA Premier 訂房確認單', done: false },
+      { id: 'chk-4', text: '填寫 Visit Japan Web（入境審查與海關申報 QR Code）', done: false },
+      { id: 'chk-5', text: '日圓現金（分裝保管）＋ 海外高回饋信用卡（2張以上）', done: false },
+      { id: 'chk-6', text: '日本上網卡 / eSIM / 漫遊開通（4人各自保持聯繫）', done: false },
+      { id: 'chk-7', text: '長輩冬季洋蔥式保暖衣物（防風外套、圍巾、毛帽、手套）', done: false },
+      { id: 'chk-8', text: '防滑好走的健走鞋（熊本城坡道與公園散步必備）', done: false },
+      { id: 'chk-9', text: '長輩每日固定處方藥、腸胃藥、暈車藥與暖暖包', done: false },
+      { id: 'chk-10', text: '折疊購物袋與行李秤（裝伴手禮與防超重）', done: false }
     ];
 
+    // ==================== 狀態管理 ====================
     let currentDay = 1;
     let currentFoodCategory = '全部';
-    let checklistItems = [];
+    let currentSouvenirCategory = '全部';
+    const CHECKLIST_STORAGE_KEY = 'fukuoka_2026_checklist_v1';
+    const SOUVENIR_STORAGE_KEY = 'fukuoka_2026_souvenirs_v1';
+    const FX_RATE_STORAGE_KEY = 'fukuoka_2026_fx_rate_v1';
+    const DEFAULT_FX_RATE = 0.2057;
 
-    // ==================== 初始化頁面 ====================
-    document.addEventListener('DOMContentLoaded', () => {
-      loadChecklist();
-      initCurrencyCalculator();
-      renderDayPills();
-      renderDayContent(1);
-      renderFoodFilters();
-      renderFoodList('全部');
-      lucide.createIcons();
-    });
+    function loadChecklist() {
+      try {
+        const saved = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+        return saved ? JSON.parse(saved) : [...defaultChecklist];
+      } catch (e) {
+        return [...defaultChecklist];
+      }
+    }
 
-    // ==================== 切換主分頁 ====================
+    function saveChecklist(items) {
+      try {
+        localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function loadBoughtSouvenirs() {
+      try {
+        const saved = localStorage.getItem(SOUVENIR_STORAGE_KEY);
+        return saved ? JSON.parse(saved) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveBoughtSouvenirs(ids) {
+      try {
+        localStorage.setItem(SOUVENIR_STORAGE_KEY, JSON.stringify(ids));
+      } catch (e) {}
+    }
+
+    // ==================== 匯率計算機邏輯 ====================
+    function initCurrencyCalculator() {
+      let savedRate = DEFAULT_FX_RATE;
+      try {
+        const raw = localStorage.getItem(FX_RATE_STORAGE_KEY);
+        if (raw && !isNaN(parseFloat(raw)) && parseFloat(raw) > 0) {
+          savedRate = parseFloat(raw);
+        }
+      } catch (e) {}
+
+      const rateInput = document.getElementById('fx-rate-input');
+      if (rateInput) {
+        rateInput.value = savedRate;
+      }
+
+      const quickAmounts = [500, 1000, 3000, 5000, 10000, 30000, 50000];
+      const quickContainer = document.getElementById('fx-quick-buttons');
+      if (quickContainer) {
+        quickContainer.innerHTML = quickAmounts.map(amt => `
+          <button onclick="setQuickJpy(${amt})"
+                  class="py-2 px-1.5 rounded-xl bg-cream hover:bg-sand dark:bg-darkSurface dark:hover:bg-darkBorder border border-stone-200 dark:border-darkBorder text-xs font-bold text-slateInk dark:text-darkText transition font-mono">
+            ¥${amt.toLocaleString()}
+          </button>
+        `).join('');
+      }
+
+      updateInverseRateDisplay();
+      handleJpyInput();
+    }
+
+    function getActiveFxRate() {
+      const rateVal = parseFloat(document.getElementById('fx-rate-input').value);
+      return (!isNaN(rateVal) && rateVal > 0) ? rateVal : DEFAULT_FX_RATE;
+    }
+
+    function updateInverseRateDisplay() {
+      const rate = getActiveFxRate();
+      const inverseEl = document.getElementById('fx-inverse-rate');
+      if (inverseEl) {
+        inverseEl.textContent = (1 / rate).toFixed(4);
+      }
+    }
+
+    function handleRateChange() {
+      const rateVal = parseFloat(document.getElementById('fx-rate-input').value);
+      if (!isNaN(rateVal) && rateVal > 0) {
+        try {
+          localStorage.setItem(FX_RATE_STORAGE_KEY, rateVal.toString());
+        } catch (e) {}
+      }
+      updateInverseRateDisplay();
+      handleJpyInput();
+    }
+
+    function resetFxRate() {
+      document.getElementById('fx-rate-input').value = DEFAULT_FX_RATE;
+      try {
+        localStorage.setItem(FX_RATE_STORAGE_KEY, DEFAULT_FX_RATE.toString());
+      } catch (e) {}
+      updateInverseRateDisplay();
+      handleJpyInput();
+      showToast('已重設為預設匯率 0.2057');
+    }
+
+    function handleJpyInput() {
+      const jpyRaw = parseFloat(document.getElementById('fx-jpy-input').value);
+      const twdInput = document.getElementById('fx-twd-input');
+      const isTaxIncluded = document.getElementById('fx-tax-toggle').checked;
+      const detailEl = document.getElementById('fx-tax-calc-detail');
+      const rate = getActiveFxRate();
+
+      if (isNaN(jpyRaw) || jpyRaw < 0) {
+        twdInput.value = '';
+        detailEl.textContent = '';
+        return;
+      }
+
+      const effectiveJpy = isTaxIncluded ? (jpyRaw * 1.1) : jpyRaw;
+      const twdResult = effectiveJpy * rate;
+      twdInput.value = Math.round(twdResult);
+
+      if (isTaxIncluded && jpyRaw > 0) {
+        detailEl.textContent = `含稅約 ¥${Math.round(effectiveJpy).toLocaleString()}`;
+      } else {
+        detailEl.textContent = '';
+      }
+    }
+
+    function handleTwdInput() {
+      const twdRaw = parseFloat(document.getElementById('fx-twd-input').value);
+      const jpyInput = document.getElementById('fx-jpy-input');
+      const isTaxIncluded = document.getElementById('fx-tax-toggle').checked;
+      const detailEl = document.getElementById('fx-tax-calc-detail');
+      const rate = getActiveFxRate();
+
+      if (isNaN(twdRaw) || twdRaw < 0) {
+        jpyInput.value = '';
+        detailEl.textContent = '';
+        return;
+      }
+
+      const totalJpy = twdRaw / rate;
+      const baseJpy = isTaxIncluded ? (totalJpy / 1.1) : totalJpy;
+      jpyInput.value = Math.round(baseJpy);
+
+      if (isTaxIncluded && twdRaw > 0) {
+        detailEl.textContent = `含稅約 ¥${Math.round(totalJpy).toLocaleString()}`;
+      } else {
+        detailEl.textContent = '';
+      }
+    }
+
+    function handleTaxToggle() {
+      const isTaxIncluded = document.getElementById('fx-tax-toggle').checked;
+      const badge = document.getElementById('fx-tax-badge');
+      if (isTaxIncluded) {
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+      handleJpyInput();
+    }
+
+    function setQuickJpy(amount) {
+      document.getElementById('fx-jpy-input').value = amount;
+      handleJpyInput();
+    }
+
+    function clearFxInputs() {
+      document.getElementById('fx-jpy-input').value = '';
+      document.getElementById('fx-twd-input').value = '';
+      document.getElementById('fx-tax-calc-detail').textContent = '';
+    }
+
+    function copyCurrencyResult() {
+      const jpy = document.getElementById('fx-jpy-input').value || '0';
+      const twd = document.getElementById('fx-twd-input').value || '0';
+      const rate = getActiveFxRate();
+      const isTaxIncluded = document.getElementById('fx-tax-toggle').checked;
+      const taxText = isTaxIncluded ? '（含10%消費稅）' : '';
+      const text = `日圓換算${taxText}：¥${Number(jpy).toLocaleString()} JPY ≈ NT$${Number(twd).toLocaleString()} TWD（匯率 ${rate}）`;
+      copyText(text, '已複製匯率換算結果');
+    }
+
+    // ==================== 分頁切換控制 ====================
     function switchTab(tabName) {
-      const tabs = ['overview', 'itinerary', 'food', 'currency', 'tools'];
+      const tabs = ['overview', 'itinerary', 'food', 'souvenirs', 'currency', 'tools'];
       tabs.forEach(t => {
-        document.getElementById(`tab-${t}`).classList.add('hidden');
-        const btn = document.getElementById(`nav-${t}`);
-        btn.classList.remove('text-terracotta', 'dark:text-darkAccent', 'font-bold');
-        btn.classList.add('text-warmGray', 'dark:text-darkMuted', 'font-medium');
+        const section = document.getElementById(`tab-${t}`);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          section.classList.remove('hidden');
+          navBtn.classList.remove('text-warmGray', 'dark:text-darkMuted', 'font-medium');
+          navBtn.classList.add('text-terracotta', 'dark:text-darkAccent', 'font-bold');
+        } else {
+          section.classList.add('hidden');
+          navBtn.classList.remove('text-terracotta', 'dark:text-darkAccent', 'font-bold');
+          navBtn.classList.add('text-warmGray', 'dark:text-darkMuted', 'font-medium');
+        }
       });
-
-      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-      const activeBtn = document.getElementById(`nav-${tabName}`);
-      activeBtn.classList.remove('text-warmGray', 'dark:text-darkMuted', 'font-medium');
-      activeBtn.classList.add('text-terracotta', 'dark:text-darkAccent', 'font-bold');
-
       window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
     }
@@ -1250,102 +1721,99 @@
     // ==================== 渲染每日行程 ====================
     function renderDayPills() {
       const container = document.getElementById('day-pills');
-      container.innerHTML = itineraryData.map(d => {
-        const isActive = d.day === currentDay;
+      container.innerHTML = itineraryData.map(item => {
+        const isActive = item.day === currentDay;
         return `
-          <button onclick="selectDay(${d.day})"
-            class="shrink-0 px-4 py-2 rounded-full text-sm font-bold transition ${
+          <button onclick="selectDay(${item.day})"
+            class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
               isActive
                 ? 'bg-terracotta dark:bg-darkAccent text-white shadow-sm'
-                : 'bg-white dark:bg-darkCard text-slateInk dark:text-darkText border border-stone-200 dark:border-darkBorder hover:bg-sand dark:hover:bg-darkSurface'
+                : 'bg-white dark:bg-darkCard text-slateInk dark:text-darkText border border-stone-200/80 dark:border-darkBorder hover:bg-sand/70 dark:hover:bg-darkSurface'
             }">
-            Day ${d.day} <span class="text-xs font-normal opacity-90">${d.date.split(' ')[0]}</span>
+            Day ${item.day} <span class="opacity-85 font-normal ml-0.5">${item.date.split(' ')[0]}</span>
           </button>
         `;
       }).join('');
     }
 
-    function selectDay(day) {
-      currentDay = day;
+    function selectDay(dayNum) {
+      currentDay = dayNum;
       renderDayPills();
-      renderDayContent(day);
+      renderDayContent(dayNum);
       lucide.createIcons();
     }
 
-    function renderDayContent(day) {
-      const data = itineraryData.find(d => d.day === day);
+    function getTypeBadge(type) {
+      const map = {
+        flight: { label: '航班', bg: 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300', icon: 'plane' },
+        hotel: { label: '住宿', bg: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300', icon: 'bed-double' },
+        spot: { label: '景點', bg: 'bg-emerald-100 text-emerald-800 dark:bg-darkMint/15 dark:text-darkMint', icon: 'map-pin' },
+        food: { label: '餐食', bg: 'bg-amber-100 text-amber-800 dark:bg-darkAmber/20 dark:text-darkAmber', icon: 'utensils' },
+        transit: { label: '交通', bg: 'bg-stone-200 text-slateInk dark:bg-darkSurface dark:text-darkText dark:border dark:border-darkBorder', icon: 'train-front' }
+      };
+      const item = map[type] || map.spot;
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold ${item.bg}">
+        <i data-lucide="${item.icon}" class="w-3 h-3"></i> ${item.label}
+      </span>`;
+    }
+
+    function renderDayContent(dayNum) {
+      const data = itineraryData.find(d => d.day === dayNum);
       if (!data) return;
 
-      // 當日標頭卡片
       document.getElementById('day-header-card').innerHTML = `
-        <div class="flex items-center justify-between text-xs text-stone-300 dark:text-darkMuted mb-1">
-          <span class="font-bold text-amber-300 dark:text-darkAmber tracking-wider">DAY ${data.day} • ${data.date}</span>
-          <span>福岡家族手冊</span>
+        <div class="flex items-center justify-between text-xs text-stone-300 dark:text-darkAmber mb-1">
+          <span class="font-semibold tracking-wider">DAY ${data.day} • ${data.date}</span>
+          <span class="px-2 py-0.5 rounded bg-white/10 dark:bg-darkSurface text-white dark:text-darkText">4人長輩同行版</span>
         </div>
-        <h2 class="font-serif text-xl font-bold tracking-tight text-white dark:text-darkText">${data.title}</h2>
-        <p class="text-sm text-stone-200 dark:text-darkText/90 mt-1.5 leading-relaxed">${data.summary}</p>
+        <h2 class="font-serif text-xl font-bold text-white mt-0.5">${data.title}</h2>
+        <p class="text-sm text-stone-200 dark:text-darkText/85 mt-2 leading-relaxed">${data.summary}</p>
         <div class="mt-3 pt-3 border-t border-white/15 dark:border-darkBorder flex items-start gap-2 text-xs text-amber-200 dark:text-darkAmber">
           <i data-lucide="heart-handshake" class="w-4 h-4 shrink-0 mt-0.5"></i>
           <span><strong>長輩貼心提醒：</strong>${data.elderTip}</span>
         </div>
       `;
 
-      // 時間軸卡片
-      const typeConfig = {
-        flight: { label: '航班', bg: 'bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300', icon: 'plane' },
-        hotel: { label: '住宿', bg: 'bg-sage/20 text-sage dark:bg-darkMint/20 dark:text-darkMint', icon: 'building-2' },
-        spot: { label: '景點', bg: 'bg-amber-100 text-amber-800 dark:bg-darkAmber/20 dark:text-darkAmber', icon: 'map-pin' },
-        food: { label: '餐食', bg: 'bg-terracotta/15 text-terracotta dark:bg-darkAccent/20 dark:text-darkAccent', icon: 'utensils' },
-        transit: { label: '交通', bg: 'bg-slate-200 text-slateInk dark:bg-darkSurface dark:text-darkText dark:border dark:border-darkBorder', icon: 'train-front' }
-      };
-
-      document.getElementById('day-timeline').innerHTML = data.events.map(ev => {
-        const cfg = typeConfig[ev.type] || typeConfig.spot;
-        const placesHtml = ev.places && ev.places.length > 0 ? `
-          <div class="mt-3.5 pt-3 border-t border-stone-100 dark:border-darkBorder flex flex-wrap gap-2">
-            ${ev.places.map(p => `
-              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.query)}"
-                 target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream hover:bg-sand dark:bg-darkSurface dark:hover:bg-darkBorder border border-stone-200/80 dark:border-darkBorder text-xs font-semibold text-slateInk dark:text-darkText transition">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-terracotta dark:text-darkAccent"></i>
-                <span>${p.name}</span>
-                ${p.tabelog ? `<span class="px-1.5 py-0.2 rounded bg-amber-100 dark:bg-darkAmber/20 text-amber-800 dark:text-darkAmber font-bold text-[11px]">★ ${p.tabelog}</span>` : ''}
-                <i data-lucide="external-link" class="w-3 h-3 text-warmGray dark:text-darkMuted"></i>
-              </a>
-            `).join('')}
-          </div>
-        ` : '';
-
-        const elderNoteHtml = ev.elderNote ? `
-          <div class="mt-2.5 p-2.5 rounded-xl bg-sand/60 dark:bg-darkSurface/90 border border-transparent dark:border-darkBorder/80 text-xs text-slateInk/90 dark:text-darkText/90 flex items-start gap-2">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-terracotta dark:text-darkAmber shrink-0 mt-0.5"></i>
-            <span>${ev.elderNote}</span>
-          </div>
-        ` : '';
-
-        return `
-          <div class="bg-white dark:bg-darkCard rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200/70 dark:border-darkBorder card-transition">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <div class="flex items-center gap-2">
-                <span class="text-base font-bold text-terracotta dark:text-darkAmber font-mono">${ev.time}</span>
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold ${cfg.bg}">
-                  <i data-lucide="${cfg.icon}" class="w-3 h-3"></i>
-                  ${cfg.label}
-                </span>
-              </div>
+      document.getElementById('day-timeline').innerHTML = data.events.map(ev => `
+        <div class="bg-white dark:bg-darkCard rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200/70 dark:border-darkBorder card-transition">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-base font-bold text-terracotta dark:text-darkAmber font-mono">${ev.time}</span>
+              ${getTypeBadge(ev.type)}
             </div>
-            <h3 class="text-base sm:text-lg font-bold text-slateInk dark:text-white leading-snug">${ev.title}</h3>
-            <p class="text-sm text-slateInk/85 dark:text-darkText/90 mt-1.5 leading-relaxed">${ev.desc}</p>
-            ${elderNoteHtml}
-            ${placesHtml}
           </div>
-        `;
-      }).join('');
+
+          <h3 class="text-base sm:text-lg font-bold text-slateInk dark:text-white">${ev.title}</h3>
+          <p class="text-sm text-slateInk/85 dark:text-darkText/90 mt-1.5 leading-relaxed">${ev.desc}</p>
+
+          ${ev.elderNote ? `
+            <div class="mt-2.5 px-3 py-2 rounded-xl bg-sand/70 dark:bg-darkSurface border border-stone-200/60 dark:border-darkBorder text-xs text-slateInk dark:text-darkText/90 flex items-start gap-2">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-terracotta dark:text-darkAmber shrink-0 mt-0.5"></i>
+              <span>${ev.elderNote}</span>
+            </div>
+          ` : ''}
+
+          ${ev.places && ev.places.length > 0 ? `
+            <div class="mt-3 pt-3 border-t border-stone-100 dark:border-darkBorder flex flex-wrap gap-2">
+              ${ev.places.map(p => `
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.query)}"
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream hover:bg-sand dark:bg-darkSurface dark:hover:bg-darkBorder border border-stone-200 dark:border-darkBorder text-xs font-medium text-slateInk dark:text-darkText transition">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-terracotta dark:text-darkAccent shrink-0"></i>
+                  <span>${p.name}</span>
+                  ${p.tabelog ? `<span class="px-1.5 py-0.2 rounded bg-amber-100 dark:bg-darkAmber/20 text-amber-800 dark:text-darkAmber font-bold text-[10px]">Tabelog ${p.tabelog}</span>` : ''}
+                  <i data-lucide="external-link" class="w-3 h-3 text-warmGray dark:text-darkMuted"></i>
+                </a>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
     }
 
     // ==================== 渲染美食精選 ====================
     function renderFoodFilters() {
-      const categories = ['全部', '早餐烘焙', '鍋物燒肉', '海鮮定食', '博多拉麵', '鰻魚飯甜點'];
+      const categories = ['全部', '早餐', '鍋物燒肉', '海鮮定食', '博多拉麵', '柳川鰻魚飯'];
       const container = document.getElementById('food-filters');
       container.innerHTML = categories.map(cat => {
         const isActive = cat === currentFoodCategory;
@@ -1374,282 +1842,237 @@
         ? foodDatabase
         : foodDatabase.filter(f => f.category === category);
 
-      document.getElementById('food-list').innerHTML = filtered.map(f => `
-        <div class="bg-white dark:bg-darkCard rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200/70 dark:border-darkBorder">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sand dark:bg-darkSurface text-slateInk dark:text-darkText">${f.category}</span>
-                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-sage/15 dark:bg-darkMint/15 text-sage dark:text-darkMint">${f.dayTag}</span>
-                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-stone-100 dark:bg-darkBg text-warmGray dark:text-darkMuted">${f.area}</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-slateInk dark:text-white">${f.name}</h3>
+      document.getElementById('food-list').innerHTML = filtered.map(item => `
+        <div class="bg-white dark:bg-darkCard rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200/70 dark:border-darkBorder card-transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-sand dark:bg-darkSurface dark:border dark:border-darkBorder text-slateInk dark:text-darkText text-xs font-semibold">${item.category}</span>
+              <span class="text-xs text-sage dark:text-darkMint font-medium">${item.dayTag}</span>
             </div>
-            <span class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-darkAmber/15 border border-amber-200 dark:border-darkAmber/40 text-amber-900 dark:text-darkAmber text-xs font-bold">
-              Tabelog ${f.tabelog}
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-darkAmber/20 text-amber-900 dark:text-darkAmber text-xs font-bold">
+              Tabelog ${item.tabelog}
             </span>
           </div>
 
-          <div class="text-xs text-warmGray dark:text-darkMuted mt-1 flex items-center gap-1">
-            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-            <span>營業時間參考：${f.hours}</span>
+          <h3 class="text-base sm:text-lg font-bold text-slateInk dark:text-white">${item.name}</h3>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-warmGray dark:text-darkMuted mt-1">
+            <span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${item.area}</span>
+            <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> ${item.hours}</span>
           </div>
 
-          <p class="text-sm text-slateInk/90 dark:text-darkText/90 mt-2.5 leading-relaxed">${f.desc}</p>
+          <p class="text-sm text-slateInk/85 dark:text-darkText/90 mt-2.5 leading-relaxed">${item.desc}</p>
 
-          <div class="mt-2.5 p-2.5 rounded-xl bg-cream dark:bg-darkSurface border border-stone-200/60 dark:border-darkBorder text-xs text-slateInk/90 dark:text-darkText/90 flex items-start gap-2">
+          <div class="mt-2.5 px-3 py-2 rounded-xl bg-cream dark:bg-darkSurface border border-stone-200/60 dark:border-darkBorder text-xs text-slateInk dark:text-darkText/90 flex items-start gap-2">
             <i data-lucide="heart-handshake" class="w-3.5 h-3.5 text-terracotta dark:text-darkAccent shrink-0 mt-0.5"></i>
-            <span><strong class="dark:text-white">長輩考量：</strong>${f.elderNote}</span>
+            <span><strong>長輩考量：</strong>${item.elderNote}</span>
           </div>
 
-          <div class="mt-3.5 flex justify-end">
-            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.query)}"
+          <div class="mt-3 pt-2.5 border-t border-stone-100 dark:border-darkBorder flex justify-end">
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query)}"
                target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slateInk hover:bg-slateInk/90 dark:bg-darkSurface dark:hover:bg-darkBorder dark:border dark:border-darkBorder text-white dark:text-darkText text-xs font-semibold transition">
-              <i data-lucide="navigation" class="w-3.5 h-3.5 dark:text-darkAccent"></i>
-              <span>開啟 Google 地圖導航</span>
+               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slateInk hover:bg-slateInk/90 dark:bg-darkSurface dark:hover:bg-darkBorder dark:border dark:border-darkBorder text-white dark:text-darkText text-xs font-medium transition">
+              <i data-lucide="navigation" class="w-3.5 h-3.5 text-white dark:text-darkAccent"></i>
+              <span>Google 地圖導航</span>
             </a>
           </div>
         </div>
       `).join('');
     }
 
-    // ==================== 互動式檢查清單 (localStorage) ====================
-    const STORAGE_KEY = 'fukuoka_2026_family_checklist_v1';
+    // ==================== 渲染必買伴手禮 ====================
+    function renderSouvenirFilters() {
+      const categories = ['全部', '甜點餅乾', '宇治抹茶與茶具', '明太子常溫伴手禮', '福岡限定雜貨'];
+      const container = document.getElementById('souvenir-filters');
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat === currentSouvenirCategory;
+        return `
+          <button onclick="filterSouvenirs('${cat}')"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+              isActive
+                ? 'bg-slateInk dark:bg-darkAccent text-white'
+                : 'bg-cream dark:bg-darkSurface text-slateInk dark:text-darkText border border-stone-200 dark:border-darkBorder hover:bg-sand dark:hover:bg-darkBorder'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
 
-    function loadChecklist() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        checklistItems = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultChecklist));
-      } catch (e) {
-        checklistItems = JSON.parse(JSON.stringify(defaultChecklist));
+    function filterSouvenirs(category) {
+      currentSouvenirCategory = category;
+      renderSouvenirFilters();
+      renderSouvenirsList(category);
+      lucide.createIcons();
+    }
+
+    function toggleSouvenirBought(id) {
+      let boughtList = loadBoughtSouvenirs();
+      if (boughtList.includes(id)) {
+        boughtList = boughtList.filter(item => item !== id);
+        showToast('已取消購買標記');
+      } else {
+        boughtList.push(id);
+        showToast('已標記為購入伴手禮！');
       }
-      renderChecklist();
+      saveBoughtSouvenirs(boughtList);
+      renderSouvenirsList(currentSouvenirCategory);
+      lucide.createIcons();
     }
 
-    function saveChecklist() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(checklistItems));
-      } catch (e) {}
+    function renderSouvenirsList(category) {
+      const boughtList = loadBoughtSouvenirs();
+      const progressBadge = document.getElementById('souvenir-progress-badge');
+      if (progressBadge) {
+        progressBadge.textContent = `已購 ${boughtList.length} / ${souvenirsDatabase.length}`;
+      }
+
+      const guideBox = document.getElementById('matcha-guide-box');
+      if (guideBox) {
+        if (category === '全部' || category === '宇治抹茶與茶具') {
+          guideBox.classList.remove('hidden');
+        } else {
+          guideBox.classList.add('hidden');
+        }
+      }
+
+      const filtered = category === '全部'
+        ? souvenirsDatabase
+        : souvenirsDatabase.filter(s => s.category === category);
+
+      document.getElementById('souvenir-list').innerHTML = filtered.map(item => {
+        const isBought = boughtList.includes(item.id);
+        return `
+          <div class="bg-white dark:bg-darkCard rounded-2xl p-4 sm:p-5 shadow-sm border ${
+            isBought ? 'border-emerald-500/60 dark:border-darkMint/60' : 'border-stone-200/70 dark:border-darkBorder'
+          } card-transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-sand dark:bg-darkSurface dark:border dark:border-darkBorder text-slateInk dark:text-darkText text-xs font-semibold">${item.category}</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100/90 dark:bg-darkMint/15 text-emerald-900 dark:text-darkMint text-[11px] font-bold">${item.customsBadge}</span>
+              </div>
+              <button onclick="toggleSouvenirBought('${item.id}')"
+                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold transition ${
+                        isBought
+                          ? 'bg-sage dark:bg-darkMint text-white dark:text-darkBg'
+                          : 'bg-cream hover:bg-sand dark:bg-darkSurface dark:hover:bg-darkBorder text-slateInk dark:text-darkText border border-stone-200 dark:border-darkBorder'
+                      }">
+                <i data-lucide="${isBought ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i>
+                <span>${isBought ? '已購買' : '標記已買'}</span>
+              </button>
+            </div>
+
+            <h3 class="text-base sm:text-lg font-bold ${isBought ? 'line-through text-warmGray dark:text-darkMuted' : 'text-slateInk dark:text-white'}">${item.name}</h3>
+
+            <div class="mt-2 p-2.5 rounded-xl bg-amber-50/70 dark:bg-darkAmber/10 border border-amber-200/70 dark:border-darkAmber/25 text-xs text-slateInk dark:text-darkText flex flex-wrap items-center justify-between gap-1">
+              <span class="inline-flex items-center gap-1.5 font-semibold text-amber-950 dark:text-darkAmber">
+                <i data-lucide="store" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>購買地點：${item.location}</span>
+              </span>
+              <span class="text-[11px] text-warmGray dark:text-darkMuted">建議時段：${item.bestDay}</span>
+            </div>
+
+            <p class="text-sm text-slateInk/85 dark:text-darkText/90 mt-2.5 leading-relaxed">${item.desc}</p>
+
+            <div class="mt-2.5 px-3 py-2 rounded-xl bg-cream dark:bg-darkSurface border border-stone-200/60 dark:border-darkBorder text-xs text-slateInk dark:text-darkText/90 flex items-start gap-2">
+              <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-terracotta dark:text-darkAmber shrink-0 mt-0.5"></i>
+              <span><strong>採買小撇步：</strong>${item.buyTip}</span>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-stone-100 dark:border-darkBorder flex justify-end">
+              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query)}"
+                 target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slateInk hover:bg-slateInk/90 dark:bg-darkSurface dark:hover:bg-darkBorder dark:border dark:border-darkBorder text-white dark:text-darkText text-xs font-medium transition">
+                <i data-lucide="navigation" class="w-3.5 h-3.5 text-white dark:text-darkAccent"></i>
+                <span>導航前往購買地點</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
+    // ==================== 渲染行前檢查清單 ====================
     function renderChecklist() {
+      const items = loadChecklist();
+      const completedCount = items.filter(i => i.done).length;
+      const totalCount = items.length;
+      const percent = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
+
+      document.getElementById('checklist-progress-text').textContent = `${completedCount} / ${totalCount} (${percent}%)`;
+      document.getElementById('checklist-progress-bar').style.width = `${percent}%`;
+
       const container = document.getElementById('checklist-container');
-      const total = checklistItems.length;
-      const done = checklistItems.filter(i => i.checked).length;
-      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-
-      document.getElementById('checklist-progress-text').textContent = `${done} / ${total} (${pct}%)`;
-      document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
-
-      container.innerHTML = checklistItems.map(item => `
+      container.innerHTML = items.map(item => `
         <div class="flex items-center justify-between gap-2 p-3 rounded-xl border transition ${
-          item.checked
-            ? 'bg-stone-100/80 dark:bg-darkBg/60 border-stone-200/50 dark:border-darkBorder/50'
-            : 'bg-cream dark:bg-darkSurface border-stone-200/80 dark:border-darkBorder'
+          item.done
+            ? 'bg-sand/50 dark:bg-darkSurface/60 border-stone-200/60 dark:border-darkBorder/60 text-warmGray dark:text-darkMuted'
+            : 'bg-cream dark:bg-darkSurface border-stone-200 dark:border-darkBorder text-slateInk dark:text-darkText'
         }">
           <label class="flex items-center gap-3 flex-1 cursor-pointer select-none">
-            <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')"
-              class="w-5 h-5 rounded accent-sage dark:accent-darkMint cursor-pointer shrink-0">
-            <span class="text-sm leading-snug ${item.checked ? 'line-through text-warmGray dark:text-darkMuted' : 'text-slateInk dark:text-darkText font-medium'}">
-              ${item.text}
-            </span>
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklist('${item.id}')"
+                   class="w-4 h-4 rounded accent-sage dark:accent-darkMint cursor-pointer shrink-0">
+            <span class="text-sm ${item.done ? 'line-through' : 'font-medium'}">${item.text}</span>
           </label>
-          <button onclick="deleteChecklistItem('${item.id}')" class="p-1.5 text-stone-400 dark:text-darkMuted hover:text-terracotta dark:hover:text-darkAccent transition" title="刪除項目">
+          <button onclick="deleteChecklist('${item.id}')" class="text-stone-400 dark:text-darkMuted hover:text-terracotta dark:hover:text-rose-400 p-1" title="刪除項目">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
           </button>
         </div>
       `).join('');
-
-      lucide.createIcons();
     }
 
-    function toggleChecklistItem(id) {
-      const item = checklistItems.find(i => i.id === id);
-      if (item) {
-        item.checked = !item.checked;
-        saveChecklist();
-        renderChecklist();
-      }
+    function toggleChecklist(id) {
+      const items = loadChecklist().map(item =>
+        item.id === id ? { ...item, done: !item.done } : item
+      );
+      saveChecklist(items);
+      renderChecklist();
+      lucide.createIcons();
     }
 
     function addChecklistItem(e) {
       e.preventDefault();
       const input = document.getElementById('new-checklist-input');
-      const val = input.value.trim();
-      if (!val) return;
-      checklistItems.unshift({
-        id: 'custom_' + Date.now(),
-        text: val,
-        checked: false
-      });
+      const text = input.value.trim();
+      if (!text) return;
+
+      const items = loadChecklist();
+      items.unshift({ id: 'chk-' + Date.now(), text, done: false });
+      saveChecklist(items);
       input.value = '';
-      saveChecklist();
       renderChecklist();
-      showToast('已新增至檢查清單');
+      lucide.createIcons();
+      showToast('已新增至出發檢查清單');
     }
 
-    function deleteChecklistItem(id) {
-      checklistItems = checklistItems.filter(i => i.id !== id);
-      saveChecklist();
+    function deleteChecklist(id) {
+      const items = loadChecklist().filter(item => item.id !== id);
+      saveChecklist(items);
       renderChecklist();
+      lucide.createIcons();
     }
 
     function resetChecklist() {
-      checklistItems = JSON.parse(JSON.stringify(defaultChecklist));
-      saveChecklist();
+      saveChecklist([...defaultChecklist]);
       renderChecklist();
-      showToast('已恢復預設檢查清單');
-    }
-
-    // ==================== 即時匯率計算機 ====================
-    const FX_RATE_STORAGE_KEY = 'fukuoka_2026_fx_rate_v1';
-    const DEFAULT_FX_RATE = 0.2057;
-    const quickJpyPresets = [500, 1000, 3000, 5000, 10000, 30000, 50000];
-    let lastEditedCurrency = 'JPY';
-
-    function initCurrencyCalculator() {
-      try {
-        const savedRate = parseFloat(localStorage.getItem(FX_RATE_STORAGE_KEY));
-        if (!isNaN(savedRate) && savedRate > 0) {
-          document.getElementById('fx-rate-input').value = savedRate;
-        }
-      } catch (e) {}
-
-      // 渲染快捷日圓面額按鈕
-      const btnContainer = document.getElementById('fx-quick-buttons');
-      btnContainer.innerHTML = quickJpyPresets.map(amt => `
-        <button type="button" onclick="setQuickJpy(${amt})"
-          class="px-2 py-2.5 rounded-xl bg-cream hover:bg-sand dark:bg-darkSurface dark:hover:bg-darkBorder active:bg-terracotta dark:active:bg-darkAccent active:text-white border border-stone-200/90 dark:border-darkBorder text-xs font-bold text-slateInk dark:text-darkText font-mono transition">
-          ¥${amt.toLocaleString()}
-        </button>
-      `).join('');
-
-      updateInverseRateDisplay();
-      handleJpyInput();
-    }
-
-    function getCurrentRate() {
-      const rateVal = parseFloat(document.getElementById('fx-rate-input').value);
-      return (!isNaN(rateVal) && rateVal > 0) ? rateVal : DEFAULT_FX_RATE;
-    }
-
-    function updateInverseRateDisplay() {
-      const rate = getCurrentRate();
-      const inv = (1 / rate).toFixed(4);
-      document.getElementById('fx-inverse-rate').textContent = inv;
-    }
-
-    function handleRateChange() {
-      const rateVal = parseFloat(document.getElementById('fx-rate-input').value);
-      if (!isNaN(rateVal) && rateVal > 0) {
-        try {
-          localStorage.setItem(FX_RATE_STORAGE_KEY, rateVal.toString());
-        } catch (e) {}
-      }
-      updateInverseRateDisplay();
-      if (lastEditedCurrency === 'TWD') {
-        handleTwdInput();
-      } else {
-        handleJpyInput();
-      }
-    }
-
-    function resetFxRate() {
-      document.getElementById('fx-rate-input').value = DEFAULT_FX_RATE;
-      try {
-        localStorage.removeItem(FX_RATE_STORAGE_KEY);
-      } catch (e) {}
-      updateInverseRateDisplay();
-      handleJpyInput();
-      showToast('已重設為預設參考匯率 0.2057');
-    }
-
-    function handleTaxToggle() {
-      const isTaxIncluded = document.getElementById('fx-tax-toggle').checked;
-      const badge = document.getElementById('fx-tax-badge');
-      if (isTaxIncluded) {
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-      handleJpyInput();
-    }
-
-    function handleJpyInput() {
-      lastEditedCurrency = 'JPY';
-      const jpyRaw = parseFloat(document.getElementById('fx-jpy-input').value);
-      const twdInput = document.getElementById('fx-twd-input');
-      const detailEl = document.getElementById('fx-tax-calc-detail');
-      const isTaxIncluded = document.getElementById('fx-tax-toggle').checked;
-      const rate = getCurrentRate();
-
-      if (isNaN(jpyRaw) || jpyRaw < 0) {
-        twdInput.value = '';
-        detailEl.textContent = '';
-        return;
-      }
-
-      const effectiveJpy = isTaxIncluded ? jpyRaw * 1.1 : jpyRaw;
-      const twdResult = effectiveJpy * rate;
-      twdInput.value = Math.round(twdResult * 10) / 10;
-
-      if (isTaxIncluded) {
-        detailEl.textContent = `含稅約 ¥${Math.round(effectiveJpy).toLocaleString()}`;
-      } else {
-        detailEl.textContent = '';
-      }
-    }
-
-    function handleTwdInput() {
-      lastEditedCurrency = 'TWD';
-      const twdRaw = parseFloat(document.getElementById('fx-twd-input').value);
-      const jpyInput = document.getElementById('fx-jpy-input');
-      const detailEl = document.getElementById('fx-tax-calc-detail');
-      const isTaxIncluded = document.getElementById('fx-tax-toggle').checked;
-      const rate = getCurrentRate();
-
-      if (isNaN(twdRaw) || twdRaw < 0) {
-        jpyInput.value = '';
-        detailEl.textContent = '';
-        return;
-      }
-
-      const totalJpy = twdRaw / rate;
-      const baseJpy = isTaxIncluded ? (totalJpy / 1.1) : totalJpy;
-      jpyInput.value = Math.round(baseJpy);
-
-      if (isTaxIncluded) {
-        detailEl.textContent = `含稅約 ¥${Math.round(totalJpy).toLocaleString()}`;
-      } else {
-        detailEl.textContent = '';
-      }
-    }
-
-    function setQuickJpy(amount) {
-      document.getElementById('fx-jpy-input').value = amount;
-      handleJpyInput();
-    }
-
-    function clearFxInputs() {
-      document.getElementById('fx-jpy-input').value = '';
-      document.getElementById('fx-twd-input').value = '';
-      document.getElementById('fx-tax-calc-detail').textContent = '';
-      document.getElementById('fx-jpy-input').focus();
-    }
-
-    function copyCurrencyResult() {
-      const jpy = document.getElementById('fx-jpy-input').value || '0';
-      const twd = document.getElementById('fx-twd-input').value || '0';
-      const rate = getCurrentRate();
-      const isTax = document.getElementById('fx-tax-toggle').checked;
-      const taxNote = isTax ? '（含 10% 消費稅試算）' : '';
-      const text = `【福岡旅遊匯率試算】¥${Number(jpy).toLocaleString()} JPY${taxNote} ≈ NT$${Number(twd).toLocaleString()} TWD（匯率 ${rate}）`;
-      copyText(text, '已複製匯率換算結果！');
+      lucide.createIcons();
+      showToast('已重置預設檢查清單');
     }
 
     // ==================== 剪貼簿複製與 Toast 提示 ====================
-    function copyText(text, message) {
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function copyText(text, successMessage) {
       const textarea = document.createElement('textarea');
       textarea.value = text;
       textarea.style.position = 'fixed';
@@ -1658,38 +2081,41 @@
       textarea.select();
       try {
         document.execCommand('copy');
-        showToast(message || '已複製到剪貼簿');
+        showToast(successMessage || '已複製到剪貼簿');
       } catch (err) {
-        showToast('無法自動複製，請手動選取文字');
+        showToast('複製失敗，請手動選取文字複製');
       }
       document.body.removeChild(textarea);
     }
 
     function copyShareSummary() {
-      const summary = `【2026 福岡五天四夜家族旅遊手冊】
-📅 日期：2026/12/15 (二) – 12/19 (六)（4人同行）
-✈️ 去程：12/15 星宇 JX842 桃園 07:45 → 福岡 11:00
-✈️ 回程：12/19 星宇 JX843 福岡 12:10 → 桃園 13:50
+      const summary = `【2026 福岡五天四夜家族旅遊手冊｜4人同行】
+📅 日期：2026/12/15 (二) – 12/19 (六)
+✈️ 去程：12/15 星宇 JX842 桃園T1 07:45 → 福岡 11:00
+✈️ 回程：12/19 星宇 JX843 福岡 12:10 → 桃園T1 13:50
 🏨 住宿：THE BLOSSOM HAKATA Premier（博多站前）
-📍 行程亮點：
-• Day 1：博多運河城、博多牛腸鍋（前田屋/樂天地）
-• Day 2：柳川遊船、蒸籠鰻魚飯（本吉屋）、太宰府天滿宮
-• Day 3：九州新幹線熊本城、城彩苑、櫻町熊本、博多拉麵
-• Day 4：大濠公園、福岡塔、天神地下街、ShinShin拉麵
-• Day 5：博多站最後採買、搭機返台`;
-      copyText(summary, '已複製五天四夜行程總覽，可直接貼至家庭 LINE 群組！');
+
+📌 每日重點行程：
+• Day 1 (12/15 二)：抵達福岡 → 博多運河城 → 博多牛腸鍋（前田屋/樂天地）→ 必看 JR 博多站前廣場聖誕市集
+• Day 2 (12/16 三)：柳川遊船 → 柳川蒸籠鰻魚飯（本吉屋/若松屋）→ 太宰府天滿宮＆梅枝餅 → 博多晚餐
+• Day 3 (12/17 四)：新幹線前往熊本 → 熊本城 → 櫻之馬場城彩苑 → 櫻町熊本 → 博多拉麵（一雙/一幸舍）
+• Day 4 (12/18 五)：大濠公園散步 → 福岡塔 → 天神地下街＆百貨（順買一保堂/小山園抹茶）→ 晚餐
+• Day 5 (12/19 六)：博多站伴手禮最後補貨（Amanberry/筑紫麻糬/明太子仙貝）→ 09:45 出發前往機場搭 JX843 返台`;
+      copyText(summary, '已複製五天四夜行程摘要，可直接貼給家人！');
     }
 
-    let toastTimer;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      toast.classList.remove('opacity-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0');
-      }, 2600);
-    }
+    // ==================== 頁面初始化 ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDayPills();
+      renderDayContent(1);
+      renderFoodFilters();
+      renderFoodList('全部');
+      renderSouvenirFilters();
+      renderSouvenirsList('全部');
+      initCurrencyCalculator();
+      renderChecklist();
+      lucide.createIcons();
+    });
   </script>
 </body>
 </html>
