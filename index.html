@@ -327,7 +327,131 @@
 
     </section>
 
-    <!-- ==================== 分頁 4：交通與清單 ==================== -->
+    <!-- ==================== 分頁 4：匯率計算 ==================== -->
+    <section id="tab-currency" class="hidden space-y-4">
+      
+      <!-- 匯率計算機主卡片 -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/70 space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5 text-xs font-semibold text-terracotta mb-0.5">
+              <i data-lucide="coins" class="w-3.5 h-3.5"></i>
+              <span>JPY ⇄ TWD 雙向即時換算</span>
+            </div>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-slateInk">日圓旅遊匯率計算機</h2>
+          </div>
+          <button onclick="copyCurrencyResult()" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sand hover:bg-stone-200/80 text-slateInk text-xs font-semibold transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-terracotta"></i>
+            <span>複製結果</span>
+          </button>
+        </div>
+
+        <!-- 匯率設定列 -->
+        <div class="p-3.5 rounded-xl bg-cream border border-stone-200/80 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="fx-rate-input" class="text-xs font-bold text-slateInk flex items-center gap-1.5">
+              <span>目前採用匯率（1 JPY =）</span>
+            </label>
+            <button onclick="resetFxRate()" class="text-xs text-terracotta hover:underline font-medium">
+              重設為 0.2057
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <input type="number" id="fx-rate-input" step="0.0001" min="0.01" value="0.2057" oninput="handleRateChange()"
+                     class="w-full px-3.5 py-2.5 pr-12 rounded-xl bg-white border border-stone-300 text-base font-bold text-slateInk focus:outline-none focus:border-terracotta">
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-warmGray">TWD</span>
+            </div>
+            <div class="px-3 py-2.5 rounded-xl bg-sand/80 text-xs font-medium text-slateInk shrink-0">
+              1 TWD ≈ <span id="fx-inverse-rate" class="font-bold">4.8614</span> JPY
+            </div>
+          </div>
+          <p class="text-[11px] text-warmGray">
+            預設為市場參考中間價 0.2057（已自動儲存您微調的匯率，可依實際換匯或刷卡匯率修改）。
+          </p>
+        </div>
+
+        <!-- 雙向金額輸入框 -->
+        <div class="space-y-3">
+          <!-- 日圓輸入 -->
+          <div class="p-4 rounded-2xl bg-sand/50 border border-stone-200/80">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="fx-jpy-input" class="text-xs font-bold text-slateInk flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-slateInk text-white text-[10px]">JPY</span>
+                <span>日圓金額（¥）</span>
+              </label>
+              <button onclick="clearFxInputs()" class="text-xs text-warmGray hover:text-terracotta">清除歸零</button>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg font-bold text-warmGray">¥</span>
+              <input type="number" id="fx-jpy-input" inputmode="decimal" min="0" value="10000" oninput="handleJpyInput()"
+                     placeholder="輸入日圓金額"
+                     class="w-full pl-9 pr-4 py-3 rounded-xl bg-white border border-stone-300 text-2xl font-bold text-slateInk font-mono focus:outline-none focus:border-terracotta">
+            </div>
+          </div>
+
+          <!-- 日本 10% 消費稅試算開關 -->
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80">
+            <label for="fx-tax-toggle" class="flex items-center gap-2.5 cursor-pointer select-none flex-1">
+              <input type="checkbox" id="fx-tax-toggle" onchange="handleTaxToggle()"
+                     class="w-5 h-5 rounded accent-terracotta cursor-pointer shrink-0">
+              <div>
+                <div class="text-sm font-bold text-slateInk">未稅價加計 10% 消費稅</div>
+                <div class="text-xs text-warmGray">藥妝店／百貨標示「税抜」時，自動乘以 1.1 試算含稅價</div>
+              </div>
+            </label>
+            <span id="fx-tax-badge" class="hidden shrink-0 px-2 py-1 rounded-lg bg-terracotta text-white text-xs font-bold">
+              +10% 含稅中
+            </span>
+          </div>
+
+          <!-- 新台幣結果與雙向輸入 -->
+          <div class="p-4 rounded-2xl bg-terracotta/10 border border-terracotta/30">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="fx-twd-input" class="text-xs font-bold text-terracotta flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-terracotta text-white text-[10px]">TWD</span>
+                <span>新台幣金額（NT$）</span>
+              </label>
+              <span id="fx-tax-calc-detail" class="text-xs font-semibold text-terracotta"></span>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base font-bold text-terracotta">NT$</span>
+              <input type="number" id="fx-twd-input" inputmode="decimal" min="0" value="2057" oninput="handleTwdInput()"
+                     placeholder="輸入台幣金額"
+                     class="w-full pl-14 pr-4 py-3 rounded-xl bg-white border border-terracotta/40 text-2xl font-bold text-terracotta font-mono focus:outline-none focus:border-terracotta">
+            </div>
+          </div>
+        </div>
+
+        <!-- 常用日本消費面額快捷按鈕 -->
+        <div class="pt-1">
+          <div class="text-xs font-bold text-slateInk mb-2 flex items-center gap-1.5">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-terracotta"></i>
+            <span>常用日圓消費面額（點擊快速帶入）</span>
+          </div>
+          <div id="fx-quick-buttons" class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+            <!-- 由 JS 動態生成 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 日本購物退稅與刷卡小提醒 -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/70 space-y-2.5 text-sm text-slateInk/90">
+        <h3 class="font-serif text-base font-bold text-slateInk flex items-center gap-2">
+          <i data-lucide="badge-percent" class="w-4 h-4 text-sage"></i>
+          <span>日本購物退稅與刷卡省錢小撇步</span>
+        </h3>
+        <p class="leading-relaxed text-xs sm:text-sm">
+          • <strong>滿 5,000 日圓（未稅）可退稅：</strong>在藥妝店、百貨公司或電器行單日同店消費滿未稅 5,000 日圓（含稅 5,500 日圓），記得攜帶<strong>實體護照正本</strong>辦理免稅（約省 8%～10%）。
+        </p>
+        <p class="leading-relaxed text-xs sm:text-sm">
+          • <strong>刷卡一律選「日圓（JPY）」結帳：</strong>在店面刷卡若機器跳出選擇「日圓」或「新台幣」，務必選<strong>日圓</strong>，避免被店家動態貨幣轉換（DCC）收取較高匯差。
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ==================== 分頁 5：交通與清單 ==================== -->
     <section id="tab-tools" class="hidden space-y-5">
 
       <!-- 交通轉乘與票券小抄 -->
@@ -477,22 +601,26 @@
 
   <!-- 底部固定分頁導覽列 -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
-    <div class="max-w-2xl mx-auto grid grid-cols-4 h-16">
-      <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn flex flex-col items-center justify-center gap-1 text-terracotta font-bold transition">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 h-16">
+      <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn flex flex-col items-center justify-center gap-1 text-terracotta font-bold transition px-0.5">
         <i data-lucide="compass" class="w-5 h-5"></i>
-        <span class="text-xs">總覽與航班</span>
+        <span class="text-[11px] sm:text-xs whitespace-nowrap">總覽航班</span>
       </button>
-      <button onclick="switchTab('itinerary')" id="nav-itinerary" class="nav-btn flex flex-col items-center justify-center gap-1 text-warmGray hover:text-slateInk font-medium transition">
+      <button onclick="switchTab('itinerary')" id="nav-itinerary" class="nav-btn flex flex-col items-center justify-center gap-1 text-warmGray hover:text-slateInk font-medium transition px-0.5">
         <i data-lucide="calendar-days" class="w-5 h-5"></i>
-        <span class="text-xs">每日行程</span>
+        <span class="text-[11px] sm:text-xs whitespace-nowrap">每日行程</span>
       </button>
-      <button onclick="switchTab('food')" id="nav-food" class="nav-btn flex flex-col items-center justify-center gap-1 text-warmGray hover:text-slateInk font-medium transition">
+      <button onclick="switchTab('food')" id="nav-food" class="nav-btn flex flex-col items-center justify-center gap-1 text-warmGray hover:text-slateInk font-medium transition px-0.5">
         <i data-lucide="utensils" class="w-5 h-5"></i>
-        <span class="text-xs">美食精選</span>
+        <span class="text-[11px] sm:text-xs whitespace-nowrap">美食精選</span>
       </button>
-      <button onclick="switchTab('tools')" id="nav-tools" class="nav-btn flex flex-col items-center justify-center gap-1 text-warmGray hover:text-slateInk font-medium transition">
+      <button onclick="switchTab('currency')" id="nav-currency" class="nav-btn flex flex-col items-center justify-center gap-1 text-warmGray hover:text-slateInk font-medium transition px-0.5">
+        <i data-lucide="calculator" class="w-5 h-5"></i>
+        <span class="text-[11px] sm:text-xs whitespace-nowrap">匯率計算</span>
+      </button>
+      <button onclick="switchTab('tools')" id="nav-tools" class="nav-btn flex flex-col items-center justify-center gap-1 text-warmGray hover:text-slateInk font-medium transition px-0.5">
         <i data-lucide="luggage" class="w-5 h-5"></i>
-        <span class="text-xs">交通與清單</span>
+        <span class="text-[11px] sm:text-xs whitespace-nowrap">交通清單</span>
       </button>
     </div>
   </nav>
@@ -1003,6 +1131,7 @@
     // ==================== 初始化頁面 ====================
     document.addEventListener('DOMContentLoaded', () => {
       loadChecklist();
+      initCurrencyCalculator();
       renderDayPills();
       renderDayContent(1);
       renderFoodFilters();
@@ -1012,7 +1141,7 @@
 
     // ==================== 切換主分頁 ====================
     function switchTab(tabName) {
-      const tabs = ['overview', 'itinerary', 'food', 'tools'];
+      const tabs = ['overview', 'itinerary', 'food', 'currency', 'tools'];
       tabs.forEach(t => {
         document.getElementById(`tab-${t}`).classList.add('hidden');
         const btn = document.getElementById(`nav-${t}`);
@@ -1281,6 +1410,153 @@
       saveChecklist();
       renderChecklist();
       showToast('已恢復預設檢查清單');
+    }
+
+    // ==================== 即時匯率計算機 ====================
+    const FX_RATE_STORAGE_KEY = 'fukuoka_2026_fx_rate_v1';
+    const DEFAULT_FX_RATE = 0.2057;
+    const quickJpyPresets = [500, 1000, 3000, 5000, 10000, 30000, 50000];
+    let lastEditedCurrency = 'JPY';
+
+    function initCurrencyCalculator() {
+      // 載入儲存的自訂匯率
+      try {
+        const savedRate = parseFloat(localStorage.getItem(FX_RATE_STORAGE_KEY));
+        if (!isNaN(savedRate) && savedRate > 0) {
+          document.getElementById('fx-rate-input').value = savedRate;
+        }
+      } catch (e) {}
+
+      // 渲染快捷日圓面額按鈕
+      const btnContainer = document.getElementById('fx-quick-buttons');
+      btnContainer.innerHTML = quickJpyPresets.map(amt => `
+        <button type="button" onclick="setQuickJpy(${amt})"
+          class="px-2 py-2.5 rounded-xl bg-cream hover:bg-sand active:bg-terracotta active:text-white border border-stone-200/90 text-xs font-bold text-slateInk font-mono transition">
+          ¥${amt.toLocaleString()}
+        </button>
+      `).join('');
+
+      updateInverseRateDisplay();
+      handleJpyInput();
+    }
+
+    function getCurrentRate() {
+      const rateVal = parseFloat(document.getElementById('fx-rate-input').value);
+      return (!isNaN(rateVal) && rateVal > 0) ? rateVal : DEFAULT_FX_RATE;
+    }
+
+    function updateInverseRateDisplay() {
+      const rate = getCurrentRate();
+      const inv = (1 / rate).toFixed(4);
+      document.getElementById('fx-inverse-rate').textContent = inv;
+    }
+
+    function handleRateChange() {
+      const rateVal = parseFloat(document.getElementById('fx-rate-input').value);
+      if (!isNaN(rateVal) && rateVal > 0) {
+        try {
+          localStorage.setItem(FX_RATE_STORAGE_KEY, rateVal.toString());
+        } catch (e) {}
+      }
+      updateInverseRateDisplay();
+      if (lastEditedCurrency === 'TWD') {
+        handleTwdInput();
+      } else {
+        handleJpyInput();
+      }
+    }
+
+    function resetFxRate() {
+      document.getElementById('fx-rate-input').value = DEFAULT_FX_RATE;
+      try {
+        localStorage.removeItem(FX_RATE_STORAGE_KEY);
+      } catch (e) {}
+      updateInverseRateDisplay();
+      handleJpyInput();
+      showToast('已重設為預設參考匯率 0.2057');
+    }
+
+    function handleTaxToggle() {
+      const isTaxIncluded = document.getElementById('fx-tax-toggle').checked;
+      const badge = document.getElementById('fx-tax-badge');
+      if (isTaxIncluded) {
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+      handleJpyInput();
+    }
+
+    function handleJpyInput() {
+      lastEditedCurrency = 'JPY';
+      const jpyRaw = parseFloat(document.getElementById('fx-jpy-input').value);
+      const twdInput = document.getElementById('fx-twd-input');
+      const detailEl = document.getElementById('fx-tax-calc-detail');
+      const isTaxIncluded = document.getElementById('fx-tax-toggle').checked;
+      const rate = getCurrentRate();
+
+      if (isNaN(jpyRaw) || jpyRaw < 0) {
+        twdInput.value = '';
+        detailEl.textContent = '';
+        return;
+      }
+
+      const effectiveJpy = isTaxIncluded ? jpyRaw * 1.1 : jpyRaw;
+      const twdResult = effectiveJpy * rate;
+      twdInput.value = Math.round(twdResult * 10) / 10;
+
+      if (isTaxIncluded) {
+        detailEl.textContent = `含稅約 ¥${Math.round(effectiveJpy).toLocaleString()}`;
+      } else {
+        detailEl.textContent = '';
+      }
+    }
+
+    function handleTwdInput() {
+      lastEditedCurrency = 'TWD';
+      const twdRaw = parseFloat(document.getElementById('fx-twd-input').value);
+      const jpyInput = document.getElementById('fx-jpy-input');
+      const detailEl = document.getElementById('fx-tax-calc-detail');
+      const isTaxIncluded = document.getElementById('fx-tax-toggle').checked;
+      const rate = getCurrentRate();
+
+      if (isNaN(twdRaw) || twdRaw < 0) {
+        jpyInput.value = '';
+        detailEl.textContent = '';
+        return;
+      }
+
+      const totalJpy = twdRaw / rate;
+      const baseJpy = isTaxIncluded ? (totalJpy / 1.1) : totalJpy;
+      jpyInput.value = Math.round(baseJpy);
+
+      if (isTaxIncluded) {
+        detailEl.textContent = `含稅約 ¥${Math.round(totalJpy).toLocaleString()}`;
+      } else {
+        detailEl.textContent = '';
+      }
+    }
+
+    function setQuickJpy(amount) {
+      document.getElementById('fx-jpy-input').value = amount;
+      handleJpyInput();
+    }
+
+    function clearFxInputs() {
+      document.getElementById('fx-jpy-input').value = '';
+      document.getElementById('fx-twd-input').value = '';
+      document.getElementById('fx-tax-calc-detail').textContent = '';
+      document.getElementById('fx-jpy-input').focus();
+    }
+
+    function copyCurrencyResult() {
+      const jpy = document.getElementById('fx-jpy-input').value || '0';
+      const twd = document.getElementById('fx-twd-input').value || '0';
+      const rate = getCurrentRate();
+      const isTax = document.getElementById('fx-tax-toggle').checked;
+      const taxNote = isTax ? '（含 10% 消費稅試算）' : '';
+      const text = `【福岡旅遊匯率試算】¥${Number(jpy).toLocaleString()} JPY${taxNote} ≈ NT$${Number(twd).toLocaleString()} TWD（匯率 ${rate}）`;
+      copyText(text, '已複製匯率換算結果！');
     }
 
     // ==================== 剪貼簿複製與 Toast 提示 ====================
