@@ -151,16 +151,50 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 text-slateInk dark:text-sky-300 font-bold text-sm">
               <i data-lucide="cloud-sun-rain" class="w-4 h-4 text-terracotta dark:text-sky-400 shrink-0"></i>
-              <span>12/15 – 12/19 福岡冬季氣候與穿搭防雨指南</span>
+              <span>12/15 – 12/19 當地最新氣象預報與穿搭防雨指南</span>
             </div>
             <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-900 dark:text-sky-300 text-xs font-bold">
-              白天 12–14°C ／ 早晚 5–7°C
+              白天 11–16°C ／ 早晚 4–12°C
             </span>
           </div>
 
           <p class="text-xs sm:text-sm text-slateInk/90 dark:text-darkText/90 leading-relaxed">
-            依據日本氣象廳 12 月中旬平年氣候統計，福岡白天平均高溫約 <strong class="dark:text-white">12.6°C</strong>、早晚低溫約 <strong class="dark:text-white">5.8°C</strong>，晴天多雲機率約 70%，單日短暫陣雨機率約 <strong class="dark:text-darkAmber">20%–25%</strong> 且靠海風勢較明顯。建議出發前 3–5 天點擊下方官方連結核對最新逐日預報：
+            依日本氣象協會（tenki.jp）最新 2 週間預報（12/8 更新），五天行程中 <strong class="dark:text-white">Day 1 午後轉晴、Day 2 熊本白天晴到多雲、Day 4 多雲時晴</strong>皆適合戶外走動；唯獨 <strong class="dark:text-rose-400">Day 3（12/17 週四）柳川・太宰府降雨機率達 90%（雨勢較明顯）</strong>，Day 5 返台日亦有 70% 局部陣雨機率。以下各日行程已按當天當地預報同步更新：
           </p>
+
+          <!-- 五日當地天氣速覽表 -->
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-white/90 dark:bg-darkBg border border-stone-200/80 dark:border-darkBorder">
+              <div class="font-bold text-slateInk dark:text-darkAmber">Day 1 · 12/15(二)</div>
+              <div class="text-[11px] text-warmGray dark:text-darkMuted">福岡市（博多）</div>
+              <div class="font-bold text-slateInk dark:text-white mt-1">陰轉晴 8–11°C</div>
+              <div class="text-[11px] text-sky-700 dark:text-sky-300 font-semibold">午後降雨 10–20%</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/90 dark:bg-darkBg border border-stone-200/80 dark:border-darkBorder">
+              <div class="font-bold text-slateInk dark:text-darkAmber">Day 2 · 12/16(三)</div>
+              <div class="text-[11px] text-warmGray dark:text-darkMuted">熊本市（熊本城）</div>
+              <div class="font-bold text-slateInk dark:text-white mt-1">晴轉多雲 4–16°C</div>
+              <div class="text-[11px] text-sky-700 dark:text-sky-300 font-semibold">白天降雨 30–40%</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-rose-50/90 dark:bg-rose-950/35 border border-rose-300/80 dark:border-rose-700/60">
+              <div class="font-bold text-terracotta dark:text-rose-400">Day 3 · 12/17(四)</div>
+              <div class="text-[11px] text-warmGray dark:text-darkMuted">柳川・太宰府</div>
+              <div class="font-bold text-slateInk dark:text-white mt-1">雨時多雲 9–16°C</div>
+              <div class="text-[11px] text-terracotta dark:text-rose-400 font-bold">⚠️ 降雨機率 90%</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/90 dark:bg-darkBg border border-stone-200/80 dark:border-darkBorder">
+              <div class="font-bold text-slateInk dark:text-darkAmber">Day 4 · 12/18(五)</div>
+              <div class="text-[11px] text-warmGray dark:text-darkMuted">福岡市（大濠/天神）</div>
+              <div class="font-bold text-slateInk dark:text-white mt-1">多雲時晴 12–16°C</div>
+              <div class="text-[11px] text-sky-700 dark:text-sky-300 font-semibold">日間降雨 20–30%</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/90 dark:bg-darkBg border border-stone-200/80 dark:border-darkBorder">
+              <div class="font-bold text-slateInk dark:text-darkAmber">Day 5 · 12/19(六)</div>
+              <div class="text-[11px] text-warmGray dark:text-darkMuted">福岡市（博多/機場）</div>
+              <div class="font-bold text-slateInk dark:text-white mt-1">陰時有雨 11–15°C</div>
+              <div class="text-[11px] text-amber-700 dark:text-darkAmber font-semibold">降雨機率 70%</div>
+            </div>
+          </div>
 
           <!-- 即時氣象查詢連結按鈕 -->
           <div class="flex flex-wrap gap-2">
@@ -175,14 +209,14 @@
                target="_blank" rel="noopener noreferrer"
                class="flex-1 min-w-[145px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-sand dark:bg-darkBg dark:hover:bg-darkBorder border border-stone-300 dark:border-darkBorder text-slateInk dark:text-darkText text-xs font-bold transition">
               <i data-lucide="calendar-range" class="w-3.5 h-3.5 text-terracotta dark:text-darkAmber shrink-0"></i>
-              <span>tenki.jp 福岡 10 日預報</span>
+              <span>tenki.jp 福岡 2 週間預報</span>
               <i data-lucide="external-link" class="w-3 h-3 text-warmGray dark:text-darkMuted"></i>
             </a>
           </div>
 
           <div class="pt-2 border-t border-stone-200/70 dark:border-darkBorder grid grid-cols-1 gap-1.5 text-xs text-slateInk/90 dark:text-darkText/90 leading-relaxed">
-            <div>• <strong class="dark:text-white">洋蔥式保暖與帶傘原則：</strong>建議發熱衣＋保暖中層＋防風外套（百貨室內暖氣強方便穿脫），並隨身攜帶<strong class="dark:text-darkAmber">輕量抗風折疊傘</strong>與圍巾毛帽。</div>
-            <div>• <strong class="dark:text-white">雨天室內備案：</strong>若遇明顯降雨，可隨時調整為全室內連通的<strong class="dark:text-darkMint">天神地下街、大丸／岩田屋百貨</strong>或<strong class="dark:text-darkMint">JR 博多城／博多阪急</strong>逛街用餐。</div>
+            <div>• <strong class="dark:text-white">Day 1–2 乾冷抗風重點：</strong>12/15 福岡白天僅 11°C 且東北風明顯（體感偏冷）、12/16 熊本清晨低溫下探 4°C，請為長輩備妥發熱衣、防風外套、圍巾與貼式暖暖包。</div>
+            <div>• <strong class="dark:text-rose-400">Day 3（12/17 週四）雨天防滑與雨具提醒：</strong>柳川與太宰府預報全天降雨機率高達 80%–90%，務必攜帶<strong>抗風折疊傘、防水防滑鞋</strong>；若雨勢過大可彈性調整遊船時間並多利用太宰府表參道商店避雨。</div>
           </div>
         </div>
       </div>
@@ -1024,11 +1058,11 @@
         date: "12/15 (二)",
         title: "抵達福岡・牛腸鍋與博多聖誕市集",
         weather: {
-          temp: "6 – 13°C",
-          rainProb: "20%",
-          sky: "晴時多雲・入夜海風偏冷",
-          umbrella: "建議隨身帶折疊傘",
-          advice: "預估降雨機率約 20%（偶有短暫冬雨）；晚上逛 JR 博多站前聖誕市集空曠吹風，務必為長輩戴上圍巾、毛帽與防風保暖外套。"
+          temp: "8 – 11°C（福岡市・博多）",
+          rainProb: "全天 40%（午後轉晴 10–20%）",
+          sky: "上午陰天、12:00 後轉晴・東北風 6–7m/s 偏冷",
+          umbrella: "輕便折疊傘備用",
+          advice: "福岡市預報上午多雲、中午抵達後轉為晴朗好天氣（午後降雨機率僅 10–20%），但氣溫僅 8–11°C 且東北風較強，晚上逛 JR 博多站前聖誕市集體感偏冷，務必戴圍巾與防風外套。"
         },
         summary: "上午搭乘星宇 JX842 抵達福岡，下午入住飯店休息並逛室內商場，晚餐吃牛腸鍋後順路欣賞必看 JR 博多站前廣場聖誕市集。",
         elderTip: "第一天清晨搭機較早，下午先回飯店休息或泡湯，晚上逛聖誕市集約 30–40 分鐘即可，避免第一天就走太多路。",
@@ -1105,11 +1139,11 @@
         date: "12/16 (三)",
         title: "熊本城一日遊・城彩苑與櫻町商圈",
         weather: {
-          temp: "4 – 13°C",
-          rainProb: "20%",
-          sky: "晴到多雲・熊本內陸早晚更冷",
+          temp: "4 – 16°C（熊本市・熊本城）",
+          rainProb: "40%（上午 30% / 午後 40%）",
+          sky: "晴轉多雲・日夜溫差達 12°C",
           umbrella: "隨身攜帶折疊傘",
-          advice: "預估降雨機率約 20%；熊本內陸清晨氣溫更低且天守閣廣場空曠風大，長輩請採洋蔥式穿法、備妥貼式暖暖包與防滑健走鞋。"
+          advice: "熊本市當地預報白天晴轉多雲、午後高溫可達 16°C，但清晨低溫僅 4°C 溫差極大！建議採洋蔥式穿法方便中午穿脫，14:15 後轉入全室內暖氣的櫻町購物中心剛好避開傍晚變天。"
         },
         summary: "搭乘九州新幹線約 35 分鐘直達熊本，參觀壯麗的熊本城天守閣，中午於城彩苑品嚐熊本鄉土料理，傍晚返博多享用豚骨拉麵。",
         elderTip: "熊本城園區範圍較大，建議在熊本站直接搭計程車到「櫻之馬場 城彩苑」入口，搭乘免費接駁車上天守閣，大幅減少爬坡步行。",
@@ -1200,11 +1234,11 @@
         date: "12/17 (四)",
         title: "柳川遊船 ＋ 太宰府天滿宮一日遊",
         weather: {
-          temp: "5 – 12°C",
-          rainProb: "30%",
-          sky: "多雲偶陣雨・河面水氣偏涼",
-          umbrella: "⚠️ 重點帶傘提醒",
-          advice: "預估降雨機率約 30%；柳川遊船全程無遮蔽且河面吹風寒涼，務必每人隨身攜帶輕量抗風折疊傘（雨天船家亦備有暖桌與雨具），並戴毛帽手套防風。"
+          temp: "9 – 16°C（柳川市・太宰府市）",
+          rainProb: "90%（柳川 90% / 太宰府 90%）",
+          sky: "陰有雨・中午至午後雨勢較明顯（約 9–18mm）",
+          umbrella: "🚨 必帶抗風雨傘＆防水防滑鞋",
+          advice: "柳川與太宰府當地預報全天有雨（中午 12 時前後降雨機率達 90%）。柳川暖桌船雨天通常加裝透明雨棚或提供雨衣（船上禁止撐傘以免遮擋視線）；太宰府表參道石板路遇雨易滑，請提醒長輩放慢腳步、穿防滑鞋並備好替換襪。"
         },
         summary: "上午搭乘傳統搖櫓暖桌船悠遊水鄉柳川、品嚐蒸籠鰻魚飯，下午前往太宰府天滿宮參拜與吃現烤梅枝餅。",
         elderTip: "12 月柳川遊船會貼心設置「冬季暖桌（こたつ船）」，雙腳伸進被爐裡非常溫暖，但上半身與頭部仍會吹風，務必戴毛帽與圍巾。",
@@ -1279,14 +1313,14 @@
         date: "12/18 (五)",
         title: "大濠公園與福岡塔・天神商圈與抹茶採買",
         weather: {
-          temp: "6 – 13°C",
-          rainProb: "25%",
-          sky: "多雲時晴・午後防短暫雨",
+          temp: "12 – 16°C（福岡市・大濠公園/天神）",
+          rainProb: "40%（日間 20–30%）",
+          sky: "多雲時晴・氣溫回暖舒適",
           umbrella: "隨身攜帶折疊傘",
-          advice: "預估降雨機率約 25%；早上大濠公園湖畔與海邊福岡塔風勢較強，下午進入天神地下街與百貨暖氣充足，建議穿易穿脫外套並帶傘備午後陣雨。"
+          advice: "福岡市當地預報日間為多雲時晴好天氣（06–18 時降雨機率僅 20–30%），高溫回升至 16°C 相當舒適！上午適合大濠公園與福岡塔散步，下午轉入全室內的天神地下街與百貨採買。"
         },
-        summary: "上午於飯店樓下享用人氣早午餐，隨後至大濠公園湖畔散步、登福岡塔賞海景，下午轉往全室內的天神地下街與百貨採買伴手禮與抹茶。",
-        elderTip: "大濠公園步道極為平坦寬敞，沿途有許多長椅與湖畔咖啡廳；下午轉入全室內暖氣的天神地下街，完全不受冬風影響。",
+        summary: "上午於飯店樓下享用人氣早午餐，隨後至大濠公園湖畔散步、登福岡塔賞海景，下午轉往全室內的天神地下街與百貨採買伴手禮與抹茶，晚餐順路品嚐超人氣「黒毛和牛 博多牛まぶし 武蔵 天神店」。",
+        elderTip: "大濠公園步道極為平坦寬敞，沿途有許多長椅與湖畔咖啡廳；下午轉入全室內暖氣的天神地下街，晚上就近在天神南享用黑毛和牛三吃（可淋高湯變茶泡飯），不用再拉車趕回博多排隊。",
         events: [
           {
             time: "08:00 – 09:15",
@@ -1325,7 +1359,7 @@
             mapQuery: "博多炉端 魚男"
           },
           {
-            time: "14:30 – 18:00",
+            time: "14:30 – 17:15",
             title: "天神地下街 ＆ 大丸／岩田屋百貨採買（終極抹茶地圖與伴手禮）",
             subtitle: "全室內暖氣連通｜大丸B2(原口園/一保堂/福壽園)、天神地下街福壽園、八女本舖、Saza Store 小山園",
             tag: "購物・抹茶",
@@ -1334,13 +1368,13 @@
             mapQuery: "天神地下街"
           },
           {
-            time: "18:30 – 20:15",
-            title: "晚餐：天神或博多燒肉／居酒屋慶功晚餐",
-            subtitle: "推薦：肉屋肉一 博多店 (Tabelog 3.52) / 海鮮居酒屋 海風土 (Tabelog 3.47)",
-            tag: "晚餐・聚餐",
+            time: "17:30 – 19:15",
+            title: "晚餐：黒毛和牛 博多牛まぶし 武蔵 天神店",
+            subtitle: "地鐵天神南站步行 3 分鐘（渡辺通5-24-30）｜晚間 17:00 開門，比博多本店更好排！",
+            tag: "晚餐・和牛三吃",
             tagColor: "terracotta",
-            desc: "旅程最後一晚，可搭乘地鐵或計程車返回博多站周邊享用軟嫩九州黑毛和牛燒肉（需提前訂位），或至「海風土」品嚐豐盛海鮮玉手箱與熟食料理。",
-            mapQuery: "薬院焼肉NIKUICHI 博多店"
+            desc: "就在天神逛街商圈旁（近大丸天神與八女本舖），晚間營業時間為 17:00–21:00（L.O. 20:30，週二公休、週五正常營業），建議 17:15–17:30 提早抵達避開晚餐尖峰排隊！主打炭火現烤黑毛和牛蓋飯「一飯三吃」：①先品嚐原味和牛炭香 → ②拌入蔥花、山葵與溫泉蛋 → ③淋上熱騰騰牛骨高湯享用和牛茶泡飯，長輩吃起來溫潤順口不費牙力。",
+            mapQuery: "黒毛和牛 博多牛まぶし 武蔵 天神店"
           }
         ]
       },
@@ -1349,11 +1383,11 @@
         date: "12/19 (六)",
         title: "博多最後伴手禮採買 ➔ 福岡機場返台",
         weather: {
-          temp: "6 – 12°C",
-          rainProb: "20%",
-          sky: "晴時多雲・返程行李輕便",
+          temp: "11 – 15°C（福岡市・博多/福岡機場）",
+          rainProb: "70%",
+          sky: "陰時有陣雨・返程皆在室內與計程車移動",
           umbrella: "隨身背包備折疊傘",
-          advice: "預估降雨機率約 20%；上午僅需在飯店附近與機場室內移動，建議將折疊傘與薄外套放隨身背包，方便上機與抵台後使用。"
+          advice: "福岡市預報週六陰時有短暫陣雨（降雨機率 70%），因 4 人從飯店搭計程車直達福岡機場國際線航廈門口，全程幾乎都在室內，僅需將折疊傘放隨身背包備用即可。"
         },
         summary: "上午於飯店附近享用早餐並在 JR 博多站完成最後伴手禮採買，09:30 出發前往福岡機場搭乘星宇 JX843 平安返台。",
         elderTip: "回程班機為 12:10 起飛，09:30 從飯店搭計程車赴機場最從容，還能預留時間在國際線免稅店補齊伴手禮。",
@@ -1398,7 +1432,7 @@
       }
     ];
 
-    // ==================== 精選餐廳資料庫 (32間完整收錄) ====================
+    // ==================== 精選餐廳資料庫 (33間完整收錄) ====================
     const foodData = [
       {
         name: "Bread, Espresso & Hakata &&",
@@ -1471,6 +1505,15 @@
         hours: "06:30 – 10:00",
         note: "提供九州在地食材和洋自助早餐（明太子、筑前煮、現做蛋料理），若遇下雨或長輩想在飯店多休息可直接加購。",
         mapQuery: "THE BLOSSOM HAKATA Premier"
+      },
+      {
+        name: "黒毛和牛 博多牛まぶし 武蔵 天神店",
+        category: "壽喜燒／牛腸鍋／燒肉",
+        tabelog: "3.54",
+        area: "天神南（渡辺通5-24-30，天神南站步行 3 分鐘）",
+        hours: "11:30 – 15:00 / 17:00 – 21:00（週二公休）",
+        note: "排隊名店「博多牛まぶし武藏」天神分店！比博多站本店排隊人潮少許多，且緊鄰天神地下街與大丸百貨（Day 4 晚上首選）。招牌炭火黑毛和牛蓋飯可享「原味 → 拌蔥花山葵與溫泉蛋 → 淋高湯變茶泡飯」一飯三吃，長輩吃熱湯茶泡飯也非常暖胃順口。",
+        mapQuery: "黒毛和牛 博多牛まぶし 武蔵 天神店"
       },
       {
         name: "人形町今半 JR博多CITY店",
@@ -1690,7 +1733,7 @@
       }
     ];
 
-    // ==================== 可帶回台灣之必買伴手禮資料庫 (29項完整收錄) ====================
+    // ==================== 可帶回台灣之必買伴手禮資料庫 (32項完整收錄) ====================
     const souvenirData = [
       // --- 福岡限定甜點 ---
       {
@@ -2512,171 +2555,139 @@
       document.getElementById('day-header-card').innerHTML = `
         <div class="flex items-center justify-between text-xs text-stone-300 dark:text-darkAmber mb-1">
           <span class="font-semibold tracking-wider">DAY ${data.day} • ${data.date}</span>
-          <span class="px-2 py-0.5 rounded bg-white/10 dark:bg-darkSurface text-white dark:text-darkText">4人長輩同行版</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-white/15 dark:bg-darkSurface text-white dark:text-darkText font-medium">
+            ${data.weather.temp}
+          </span>
         </div>
-        <h2 class="font-serif text-xl font-bold text-white mt-0.5">${data.title}</h2>
-        <p class="text-sm text-stone-200 dark:text-darkText/85 mt-2 leading-relaxed">${data.summary}</p>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-white mb-2">${data.title}</h2>
+        <p class="text-xs sm:text-sm text-stone-200 dark:text-darkText/90 leading-relaxed mb-3.5">${data.summary}</p>
 
-        <!-- 今日行程完成進度條 -->
-        <div class="mt-3.5 p-3 rounded-xl bg-white/10 dark:bg-darkSurface/90 border border-white/15 dark:border-darkBorder">
+        <!-- 今日完成進度條 -->
+        <div class="p-3 rounded-xl bg-white/10 dark:bg-darkSurface/90 border border-white/10 dark:border-darkBorder mb-3">
           <div class="flex items-center justify-between text-xs mb-1.5">
-            <span class="font-bold text-emerald-200 dark:text-darkMint flex items-center gap-1.5">
-              <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
-              <span>今日行程進度：已完成 ${doneCount} / ${totalCount} 項（${progressPct}%）</span>
+            <span class="font-semibold text-stone-200 dark:text-darkText flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 dark:text-darkMint"></i>
+              <span>今日行程進度（點擊卡片左側方塊即可打勾）</span>
             </span>
-            ${doneCount > 0 ? `
-              <button type="button" onclick="resetDayDone(${dayNum})" class="text-[11px] text-stone-300 hover:text-white underline">
-                清除打勾
-              </button>
-            ` : '<span class="text-[11px] text-stone-300 dark:text-darkMuted">點擊卡片左側方框打勾</span>'}
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-emerald-300 dark:text-darkMint">${doneCount} / ${totalCount} 項</span>
+              ${doneCount > 0 ? `<button onclick="resetDayDone(${dayNum})" class="text-[11px] text-stone-300 hover:text-white underline">清除</button>` : ''}
+            </div>
           </div>
           <div class="w-full h-2 bg-black/25 dark:bg-darkBg rounded-full overflow-hidden">
             <div class="h-full bg-emerald-400 dark:bg-darkMint transition-all duration-300" style="width: ${progressPct}%"></div>
           </div>
         </div>
 
-        ${data.weather ? `
-          <div class="mt-3.5 p-3.5 rounded-xl bg-white/10 dark:bg-darkSurface border border-white/15 dark:border-sky-500/30 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-200 dark:text-sky-300">
-                  <i data-lucide="cloud-sun-rain" class="w-4 h-4 shrink-0"></i>
-                  <span>氣溫 ${data.weather.temp}</span>
-                </span>
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-400/25 text-sky-100 dark:bg-sky-500/25 dark:text-sky-200 text-xs font-bold">
-                  <i data-lucide="droplets" class="w-3.5 h-3.5"></i>
-                  <span>降雨機率 ${data.weather.rainProb}</span>
-                </span>
-              </div>
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/25 text-amber-200 dark:bg-darkAmber/20 dark:text-darkAmber text-[11px] font-bold">
-                <i data-lucide="umbrella" class="w-3 h-3"></i>
-                <span>${data.weather.umbrella}</span>
-              </span>
-            </div>
-            <div class="text-xs font-medium text-stone-200 dark:text-darkMuted">
-              天候概況：${data.weather.sky}
-            </div>
-            <p class="text-xs text-stone-100 dark:text-darkText/90 leading-relaxed">
-              <strong>帶傘與保暖提醒：</strong>${data.weather.advice}
-            </p>
-            <div class="pt-1.5 border-t border-white/10 dark:border-darkBorder/80 flex flex-wrap items-center gap-2 text-[11px]">
-              <span class="text-stone-300 dark:text-darkMuted">即時氣象核對：</span>
-              <a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=400000"
-                 target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 dark:bg-darkBg dark:hover:bg-darkBorder text-sky-200 dark:text-sky-300 font-semibold transition">
-                <span>日本氣象廳 JMA</span>
-                <i data-lucide="external-link" class="w-3 h-3"></i>
-              </a>
-              <a href="https://tenki.jp/forecast/9/43/8210/40130/10days.html"
-                 target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 dark:bg-darkBg dark:hover:bg-darkBorder text-amber-200 dark:text-darkAmber font-semibold transition">
-                <span>tenki.jp 10日預報</span>
-                <i data-lucide="external-link" class="w-3 h-3"></i>
-              </a>
-            </div>
+        <!-- 當日當地氣象與雨具提醒 -->
+        <div class="p-3 rounded-xl bg-sky-950/50 dark:bg-darkBg/90 border border-sky-400/25 dark:border-darkBorder text-xs space-y-1.5 mb-3">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="font-bold text-sky-300 flex items-center gap-1.5">
+              <i data-lucide="cloud-sun-rain" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>當地預報：${data.weather.sky}</span>
+            </span>
+            <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-200 font-bold">
+              降雨機率 ${data.weather.rainProb}
+            </span>
           </div>
-        ` : ''}
+          <div class="text-stone-200 dark:text-darkText/85 leading-relaxed">
+            <strong>雨具與穿搭：</strong>${data.weather.umbrella}。${data.weather.advice}
+          </div>
+        </div>
 
-        <div class="mt-3 pt-3 border-t border-white/15 dark:border-darkBorder flex items-start gap-2 text-xs text-amber-200 dark:text-darkAmber">
-          <i data-lucide="heart-handshake" class="w-4 h-4 shrink-0 mt-0.5"></i>
-          <span><strong>長輩貼心提醒：</strong>${data.elderTip}</span>
+        <!-- 長輩同行提醒 -->
+        <div class="p-3 rounded-xl bg-amber-500/15 dark:bg-darkAmber/10 border border-amber-400/30 dark:border-darkAmber/30 text-xs text-amber-100 dark:text-darkText flex items-start gap-2 leading-relaxed">
+          <i data-lucide="heart-handshake" class="w-4 h-4 text-amber-300 dark:text-darkAmber shrink-0 mt-0.5"></i>
+          <span><strong class="text-amber-200 dark:text-darkAmber">長輩同行貼心叮嚀：</strong>${data.elderTip}</span>
         </div>
       `;
 
-      const tagColorMap = {
+      const tagStyles = {
+        amber: 'bg-amber-100 dark:bg-darkAmber/20 text-amber-800 dark:text-darkAmber',
         terracotta: 'bg-terracotta/15 dark:bg-darkAccent/20 text-terracotta dark:text-darkAccent',
         sage: 'bg-sage/15 dark:bg-darkMint/15 text-sage dark:text-darkMint',
-        amber: 'bg-amber-100 dark:bg-darkAmber/20 text-amber-800 dark:text-darkAmber',
-        slate: 'bg-slateInk/10 dark:bg-darkSurface text-slateInk dark:text-darkText border border-transparent dark:border-darkBorder'
+        slate: 'bg-slate-200 dark:bg-darkSurface text-slateInk dark:text-darkText border border-transparent dark:border-darkBorder'
       };
 
-      const timelineEl = document.getElementById('day-timeline');
-      timelineEl.innerHTML = data.events.map((ev, evIdx) => {
-        const evKey = `d${dayNum}-ev${evIdx}`;
-        const isEvDone = completedItineraryEvents.includes(evKey);
-        const badgeStyle = tagColorMap[ev.tagColor] || tagColorMap.slate;
-        const subPanelId = `day-${dayNum}-ev-${evIdx}-sub`;
-        const isSubExpanded = !!expandedSubPanels[subPanelId];
-        const cardDoneClass = isEvDone
-          ? 'bg-emerald-50/40 dark:bg-darkCard/75 border-emerald-400/60 dark:border-darkMint/40 opacity-80'
-          : 'bg-white dark:bg-darkCard border-stone-200/70 dark:border-darkBorder';
+      document.getElementById('day-timeline').innerHTML = data.events.map((ev, idx) => {
+        const evKey = `d${dayNum}-ev${idx}`;
+        const isDone = completedItineraryEvents.includes(evKey);
+        const badgeClass = tagStyles[ev.tagColor] || tagStyles.slate;
+        const mapBtn = ev.mapQuery
+          ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapQuery)}"
+                target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sand hover:bg-stone-200 dark:bg-darkSurface dark:hover:bg-darkBorder border border-stone-200/80 dark:border-darkBorder text-slateInk dark:text-darkText text-xs font-semibold transition">
+               <i data-lucide="navigation" class="w-3.5 h-3.5 text-terracotta dark:text-darkAccent"></i>
+               <span>Google 地圖導航</span>
+             </a>`
+          : '';
 
-        const subItemsHtml = (ev.subItems && ev.subItems.length > 0) ? `
-          <div class="mt-3.5 ml-1 sm:ml-2 pl-3 sm:pl-4 border-l-2 border-sage/60 dark:border-darkMint/50">
-            <button type="button"
-                    onclick="toggleSubItems('${subPanelId}')"
-                    aria-expanded="${isSubExpanded ? 'true' : 'false'}"
-                    aria-controls="${subPanelId}"
-                    class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cream hover:bg-sand/80 dark:bg-darkSurface dark:hover:bg-darkBorder/80 border border-stone-200/80 dark:border-darkBorder text-xs font-bold text-sage dark:text-darkMint transition">
-              <span class="flex items-center gap-1.5 text-left">
-                <i data-lucide="corner-down-right" class="w-3.5 h-3.5 shrink-0"></i>
-                <span>${ev.subListTitle || `逛街樓層與歇腳重點（共 ${ev.subItems.length} 項）`}</span>
-              </span>
-              <span class="inline-flex items-center gap-1 text-[11px] font-medium text-warmGray dark:text-darkMuted shrink-0">
-                <span id="${subPanelId}-label">${isSubExpanded ? '點擊收合' : '點擊展開'}</span>
-                <i data-lucide="chevron-down" id="${subPanelId}-icon" style="transform: ${isSubExpanded ? 'rotate(180deg)' : 'rotate(0deg)'}" class="w-4 h-4 transition-transform duration-200"></i>
-              </span>
-            </button>
-            <div id="${subPanelId}" class="${isSubExpanded ? '' : 'hidden'} mt-2 space-y-2">
-              ${ev.subItems.map((sub, subIdx) => {
-                const subKey = `${evKey}-sub${subIdx}`;
-                const isSubDone = completedItineraryEvents.includes(subKey);
-                return `
-                  <div onclick="event.stopPropagation(); toggleItineraryDone('${subKey}')"
-                       class="p-2.5 sm:p-3 rounded-xl bg-cream/90 hover:bg-sand/70 dark:bg-darkSurface/90 dark:hover:bg-darkBorder/60 border ${isSubDone ? 'border-emerald-400/60 dark:border-darkMint/40 opacity-75' : 'border-stone-200/70 dark:border-darkBorder/90'} text-xs sm:text-[13px] leading-relaxed cursor-pointer transition">
-                    <div class="font-bold text-slateInk dark:text-white flex items-center gap-2">
-                      <span class="w-4 h-4 rounded flex items-center justify-center border ${isSubDone ? 'bg-sage dark:bg-darkMint border-sage dark:border-darkMint text-white dark:text-darkBg' : 'border-stone-400 dark:border-darkMuted bg-white dark:bg-darkBg'} shrink-0">
-                        ${isSubDone ? '<i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>' : ''}
-                      </span>
-                      <span class="${isSubDone ? 'line-through text-warmGray dark:text-darkMuted' : ''}">${sub.label}</span>
+        let subItemsHtml = '';
+        if (ev.subItems && ev.subItems.length > 0) {
+          const panelId = `subpanel-d${dayNum}-ev${idx}`;
+          const isExpanded = !!expandedSubPanels[panelId];
+          const subTitle = ev.subListTitle || `詳細重點清單（共 ${ev.subItems.length} 項）`;
+          subItemsHtml = `
+            <div class="mt-3 pt-2.5 border-t border-stone-100 dark:border-darkBorder">
+              <button type="button" onclick="toggleSubItems('${panelId}')"
+                      class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-sand/70 hover:bg-sand dark:bg-darkSurface dark:hover:bg-darkBorder/80 border border-stone-200/80 dark:border-darkBorder text-xs font-bold text-slateInk dark:text-darkAmber transition">
+                <span class="flex items-center gap-1.5 text-left">
+                  <i data-lucide="list-checks" class="w-3.5 h-3.5 text-terracotta dark:text-darkAmber shrink-0"></i>
+                  <span>${subTitle}｜${isExpanded ? '點擊收合' : '點擊展開'}</span>
+                </span>
+                <i id="${panelId}-icon" data-lucide="chevron-down" class="w-4 h-4 shrink-0 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}"></i>
+              </button>
+              <div id="${panelId}" class="${isExpanded ? '' : 'hidden'} mt-2.5 pl-2.5 sm:pl-3.5 border-l-2 border-terracotta/40 dark:border-darkAmber/50 space-y-2">
+                ${ev.subItems.map((sub, sIdx) => {
+                  const subKey = `d${dayNum}-ev${idx}-sub${sIdx}`;
+                  const subDone = completedItineraryEvents.includes(subKey);
+                  return `
+                    <div onclick="toggleItineraryDone('${subKey}')"
+                         class="p-2.5 rounded-xl border transition cursor-pointer flex items-start gap-2.5 ${subDone ? 'bg-emerald-50/60 dark:bg-darkMint/10 border-emerald-200 dark:border-darkMint/30 opacity-75' : 'bg-cream/90 dark:bg-darkBg/80 border-stone-200/70 dark:border-darkBorder hover:border-terracotta/40 dark:hover:border-darkAmber/50'}">
+                      <button type="button" aria-label="標記子項目完成"
+                              class="mt-0.5 w-4 h-4 rounded flex items-center justify-center shrink-0 border transition ${subDone ? 'bg-sage dark:bg-darkMint border-sage dark:border-darkMint text-white dark:text-darkBg' : 'bg-white dark:bg-darkSurface border-stone-300 dark:border-darkBorder'}">
+                        ${subDone ? '<i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>' : ''}
+                      </button>
+                      <div class="flex-1 min-w-0">
+                        <div class="text-xs font-bold ${subDone ? 'line-through text-warmGray dark:text-darkMuted' : 'text-slateInk dark:text-white'}">${sub.label}</div>
+                        <div class="text-[11px] sm:text-xs text-slateInk/80 dark:text-darkText/80 mt-0.5 leading-relaxed">${sub.detail}</div>
+                      </div>
                     </div>
-                    <p class="text-slateInk/85 dark:text-darkText/85 mt-1 pl-6 ${isSubDone ? 'line-through opacity-75' : ''}">${sub.detail}</p>
-                  </div>
-                `;
-              }).join('')}
+                  `;
+                }).join('')}
+              </div>
             </div>
-          </div>
-        ` : '';
-
-        const mapBtn = ev.mapQuery ? `
-          <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapQuery)}"
-             target="_blank" rel="noopener noreferrer"
-             class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sand hover:bg-stone-200/80 dark:bg-darkSurface dark:hover:bg-darkBorder border border-transparent dark:border-darkBorder text-slateInk dark:text-darkText text-xs font-semibold transition">
-            <i data-lucide="navigation" class="w-3.5 h-3.5 text-terracotta dark:text-darkAmber"></i>
-            <span>Google 地圖導航</span>
-          </a>
-        ` : '';
+          `;
+        }
 
         return `
-          <div class="${cardDoneClass} rounded-2xl p-4 sm:p-5 shadow-sm border card-transition">
+          <div class="card-transition rounded-2xl p-4 sm:p-5 shadow-sm border transition ${isDone ? 'bg-emerald-50/40 dark:bg-darkCard/70 border-emerald-300/70 dark:border-darkMint/35' : 'bg-white dark:bg-darkCard border-stone-200/70 dark:border-darkBorder'}">
             <div class="flex items-start gap-3">
-              <!-- 做完就打勾核取方塊按鈕 -->
-              <button type="button"
-                      onclick="toggleItineraryDone('${evKey}')"
-                      aria-label="標記此行程完成或未完成"
-                      title="${isEvDone ? '已完成（點擊取消打勾）' : '做完就打勾'}"
-                      class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${isEvDone ? 'bg-sage dark:bg-darkMint border-sage dark:border-darkMint text-white dark:text-darkBg shadow-sm' : 'border-stone-300 dark:border-darkMuted/70 hover:border-sage dark:hover:border-darkMint bg-cream dark:bg-darkSurface'}">
-                ${isEvDone ? '<i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>' : ''}
+              <!-- 左側打勾框 -->
+              <button type="button" onclick="toggleItineraryDone('${evKey}')"
+                      aria-label="標記此行程完成"
+                      class="mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border-2 transition ${isDone ? 'bg-sage dark:bg-darkMint border-sage dark:border-darkMint text-white dark:text-darkBg shadow-sm' : 'bg-cream dark:bg-darkSurface border-stone-300 dark:border-darkBorder hover:border-terracotta dark:hover:border-darkAmber'}">
+                ${isDone ? '<i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>' : ''}
               </button>
 
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                  <span class="font-mono text-xs sm:text-sm font-bold text-terracotta dark:text-darkAmber flex items-center gap-1.5">
-                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                    <span>${ev.time}</span>
-                  </span>
-                  <div class="flex items-center gap-1.5">
-                    ${isEvDone ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sage/15 dark:bg-darkMint/20 text-sage dark:text-darkMint">✓ 已完成</span>' : ''}
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeStyle}">
-                      ${ev.tag}
-                    </span>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs sm:text-sm font-bold text-terracotta dark:text-darkAmber">${ev.time}</span>
+                    ${isDone ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-darkMint/20 text-emerald-800 dark:text-darkMint text-[11px] font-bold">✓ 已完成</span>' : ''}
                   </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">${ev.tag}</span>
                 </div>
-                <h3 class="font-bold text-slateInk dark:text-white text-base sm:text-lg leading-snug ${isEvDone ? 'line-through decoration-2 text-warmGray dark:text-darkMuted' : ''}">${ev.title}</h3>
-                <p class="text-xs sm:text-sm font-medium text-sage dark:text-darkMint mt-1">${ev.subtitle}</p>
-                <p class="text-xs sm:text-sm text-slateInk/85 dark:text-darkText/85 mt-2 leading-relaxed">${ev.desc}</p>
+
+                <h3 class="text-base sm:text-lg font-bold leading-snug ${isDone ? 'line-through text-warmGray dark:text-darkMuted' : 'text-slateInk dark:text-white'}">
+                  ${ev.title}
+                </h3>
+                <p class="text-xs font-medium text-sage dark:text-darkMint mt-0.5">${ev.subtitle}</p>
+                <p class="text-xs sm:text-sm text-slateInk/85 dark:text-darkText/90 mt-2 leading-relaxed">${ev.desc}</p>
+
                 ${subItemsHtml}
-                ${mapBtn}
+
+                ${mapBtn ? `<div class="mt-3 pt-2.5 border-t border-stone-100 dark:border-darkBorder flex items-center justify-end">${mapBtn}</div>` : ''}
               </div>
             </div>
           </div>
@@ -2684,52 +2695,43 @@
       }).join('');
     }
 
-    // ==================== 內縮排子項目展開／收合切換 ====================
     function toggleSubItems(panelId) {
       const panel = document.getElementById(panelId);
-      const label = document.getElementById(`${panelId}-label`);
       const icon = document.getElementById(`${panelId}-icon`);
       if (!panel) return;
-      const isHidden = panel.classList.contains('hidden');
-      const triggerBtn = panel.previousElementSibling;
-      if (isHidden) {
-        expandedSubPanels[panelId] = true;
+      const willOpen = panel.classList.contains('hidden');
+      if (willOpen) {
         panel.classList.remove('hidden');
-        if (label) label.textContent = '點擊收合';
-        if (icon) icon.style.transform = 'rotate(180deg)';
-        if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'true');
+        expandedSubPanels[panelId] = true;
+        if (icon) icon.classList.add('rotate-180');
       } else {
-        delete expandedSubPanels[panelId];
         panel.classList.add('hidden');
-        if (label) label.textContent = '點擊展開';
-        if (icon) icon.style.transform = 'rotate(0deg)';
-        if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'false');
+        expandedSubPanels[panelId] = false;
+        if (icon) icon.classList.remove('rotate-180');
       }
-      lucide.createIcons();
     }
 
-    // ==================== 美食精選篩選與列表渲染 ====================
+    // ==================== 美食精選渲染 ====================
     function renderFoodFilters() {
-      const categories = ['全部', '壽喜燒／牛腸鍋／燒肉', '早餐／早午餐', '海鮮定食', '博多拉麵', '鰻魚飯／甜點', '機場必吃美食'];
+      const categories = ['全部', '早餐／早午餐', '壽喜燒／牛腸鍋／燒肉', '海鮮定食', '博多拉麵', '鰻魚飯／甜點', '機場必吃美食'];
       const container = document.getElementById('food-filters');
       if (!container) return;
-
       container.innerHTML = categories.map(cat => {
         const isActive = cat === currentFoodCategory;
-        const btnClass = isActive
-          ? 'bg-terracotta dark:bg-darkAccent text-white font-bold'
-          : 'bg-cream dark:bg-darkSurface text-slateInk dark:text-darkText border border-stone-200 dark:border-darkBorder hover:bg-sand dark:hover:bg-darkBorder font-medium';
+        const activeClass = isActive
+          ? 'bg-slateInk dark:bg-darkAccent text-white font-bold shadow-sm'
+          : 'bg-sand/80 dark:bg-darkSurface text-slateInk dark:text-darkText hover:bg-stone-200 dark:hover:bg-darkBorder font-medium';
         return `
           <button onclick="filterFood('${cat}')"
-                  class="shrink-0 px-3 py-1.5 rounded-xl text-xs transition ${btnClass}">
+                  class="shrink-0 px-3 py-1.5 rounded-xl text-xs transition ${activeClass}">
             ${cat}
           </button>
         `;
       }).join('');
     }
 
-    function filterFood(cat) {
-      currentFoodCategory = cat;
+    function filterFood(category) {
+      currentFoodCategory = category;
       renderFoodFilters();
       renderFoodList();
       lucide.createIcons();
@@ -2738,75 +2740,70 @@
     function renderFoodList() {
       const container = document.getElementById('food-list');
       if (!container) return;
-
       const filtered = currentFoodCategory === '全部'
         ? foodData
-        : foodData.filter(f => f.category === currentFoodCategory);
+        : foodData.filter(item => item.category === currentFoodCategory);
 
       container.innerHTML = filtered.map(item => `
-        <div class="bg-white dark:bg-darkCard rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200/70 dark:border-darkBorder card-transition">
+        <div class="bg-white dark:bg-darkCard rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200/70 dark:border-darkBorder space-y-2.5">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <span class="inline-block px-2 py-0.5 rounded bg-sand dark:bg-darkSurface text-slateInk dark:text-darkText text-[11px] font-semibold mb-1">
+              <span class="inline-block px-2 py-0.5 rounded bg-sand dark:bg-darkSurface text-slateInk dark:text-darkAmber text-[11px] font-bold mb-1">
                 ${item.category}
               </span>
-              <h3 class="font-bold text-slateInk dark:text-white text-base sm:text-lg">${item.name}</h3>
+              <h3 class="text-base sm:text-lg font-bold text-slateInk dark:text-white leading-snug">${item.name}</h3>
             </div>
-            <span class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-100/90 dark:bg-darkAmber/20 text-amber-900 dark:text-darkAmber text-xs font-bold">
+            <span class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-darkAmber/20 text-amber-900 dark:text-darkAmber text-xs font-bold">
               ★ ${item.tabelog}
             </span>
           </div>
-          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-warmGray dark:text-darkMuted">
+
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-warmGray dark:text-darkMuted">
             <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-terracotta dark:text-darkAccent"></i>${item.area}</span>
             <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-sage dark:text-darkMint"></i>${item.hours}</span>
           </div>
-          <p class="text-xs sm:text-sm text-slateInk/85 dark:text-darkText/90 mt-2.5 leading-relaxed">${item.note}</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}"
-             target="_blank" rel="noopener noreferrer"
-             class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream hover:bg-sand dark:bg-darkSurface dark:hover:bg-darkBorder border border-stone-200 dark:border-darkBorder text-slateInk dark:text-darkText text-xs font-semibold transition">
-            <i data-lucide="navigation" class="w-3.5 h-3.5 text-terracotta dark:text-darkAmber"></i>
-            <span>Google 地圖導航</span>
-          </a>
+
+          <p class="text-xs sm:text-sm text-slateInk/85 dark:text-darkText/90 leading-relaxed">${item.note}</p>
+
+          <div class="pt-2 border-t border-stone-100 dark:border-darkBorder flex items-center justify-end">
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slateInk hover:bg-slateInk/90 dark:bg-darkSurface dark:hover:bg-darkBorder border border-transparent dark:border-darkBorder text-white dark:text-darkText text-xs font-semibold transition">
+              <i data-lucide="navigation" class="w-3.5 h-3.5 text-amber-300 dark:text-darkAmber"></i>
+              <span>開啟 Google 地圖</span>
+            </a>
+          </div>
         </div>
       `).join('');
     }
 
-    // ==================== 伴手禮渲染與進度勾選 ====================
+    // ==================== 必買伴手禮渲染 ====================
     function renderSouvenirFilters() {
-      const categories = ['全部', '機場免稅必買', '福岡限定甜點', '景點限定特產', '明太子・博多料理', '宇治抹茶', '限定雜貨'];
+      const categories = ['全部', '福岡限定甜點', '景點限定特產', '明太子・博多料理', '宇治抹茶', '限定雜貨', '機場免稅必買'];
       const container = document.getElementById('souvenir-filters');
       if (!container) return;
-
       container.innerHTML = categories.map(cat => {
         const isActive = cat === currentSouvenirCategory;
-        const btnClass = isActive
-          ? 'bg-terracotta dark:bg-darkAccent text-white font-bold'
-          : 'bg-cream dark:bg-darkSurface text-slateInk dark:text-darkText border border-stone-200 dark:border-darkBorder hover:bg-sand dark:hover:bg-darkBorder font-medium';
+        const activeClass = isActive
+          ? 'bg-terracotta dark:bg-darkAccent text-white font-bold shadow-sm'
+          : 'bg-sand/80 dark:bg-darkSurface text-slateInk dark:text-darkText hover:bg-stone-200 dark:hover:bg-darkBorder font-medium';
         return `
           <button onclick="filterSouvenirs('${cat}')"
-                  class="shrink-0 px-3 py-1.5 rounded-xl text-xs transition ${btnClass}">
+                  class="shrink-0 px-3 py-1.5 rounded-xl text-xs transition ${activeClass}">
             ${cat}
           </button>
         `;
       }).join('');
     }
 
-    function filterSouvenirs(cat) {
-      currentSouvenirCategory = cat;
-      const matchaBox = document.getElementById('matcha-guide-box');
-      if (matchaBox) {
-        if (cat === '全部' || cat === '宇治抹茶') {
-          matchaBox.classList.remove('hidden');
-        } else {
-          matchaBox.classList.add('hidden');
-        }
-      }
+    function filterSouvenirs(category) {
+      currentSouvenirCategory = category;
       renderSouvenirFilters();
       renderSouvenirList();
       lucide.createIcons();
     }
 
-    function toggleSouvenirBought(id) {
+    function toggleBoughtSouvenir(id) {
       const idx = boughtSouvenirs.indexOf(id);
       if (idx > -1) {
         boughtSouvenirs.splice(idx, 1);
@@ -2828,75 +2825,60 @@
 
       const container = document.getElementById('souvenir-list');
       if (!container) return;
-
       const filtered = currentSouvenirCategory === '全部'
         ? souvenirData
-        : souvenirData.filter(s => s.category === currentSouvenirCategory);
+        : souvenirData.filter(item => item.category === currentSouvenirCategory);
 
       container.innerHTML = filtered.map(item => {
         const isBought = boughtSouvenirs.includes(item.id);
-        const cardOpacity = isBought ? 'opacity-75 border-emerald-400/60 dark:border-darkMint/50' : 'border-stone-200/70 dark:border-darkBorder';
-        const btnStyle = isBought
-          ? 'bg-sage dark:bg-darkMint text-white dark:text-darkBg font-bold'
-          : 'bg-sand hover:bg-stone-200 dark:bg-darkSurface dark:hover:bg-darkBorder text-slateInk dark:text-darkText border border-stone-300/70 dark:border-darkBorder font-semibold';
-
         return `
-          <div class="bg-white dark:bg-darkCard rounded-2xl p-4 sm:p-5 shadow-sm border ${cardOpacity} card-transition">
+          <div class="rounded-2xl p-4 sm:p-5 shadow-sm border transition ${isBought ? 'bg-emerald-50/50 dark:bg-darkCard/70 border-emerald-300 dark:border-darkMint/40' : 'bg-white dark:bg-darkCard border-stone-200/70 dark:border-darkBorder'}">
             <div class="flex items-start gap-3.5">
-              <!-- 包裝示意插畫縮圖 -->
-              <div class="w-24 h-20 sm:w-28 sm:h-24 shrink-0 rounded-xl overflow-hidden border border-stone-200/80 dark:border-darkBorder shadow-inner bg-cream dark:bg-darkSurface">
-                ${item.svgArt || ''}
+              <!-- 商品示意圖 -->
+              <div class="w-20 h-16 sm:w-24 sm:h-20 rounded-xl overflow-hidden shrink-0 border border-stone-200/80 dark:border-darkBorder shadow-inner">
+                ${item.svgArt}
               </div>
 
-              <!-- 標題與已買按鈕 -->
               <div class="flex-1 min-w-0">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                      <span class="px-2 py-0.5 rounded bg-terracotta/15 dark:bg-darkAccent/20 text-terracotta dark:text-darkAccent text-[11px] font-bold">
-                        ${item.category}
-                      </span>
-                      <span class="px-2 py-0.5 rounded bg-emerald-100/80 dark:bg-darkMint/15 text-emerald-900 dark:text-darkMint text-[11px] font-semibold">
-                        ${item.customsNote}
-                      </span>
-                    </div>
-                    <h3 class="font-bold text-slateInk dark:text-white text-base sm:text-lg leading-snug ${isBought ? 'line-through decoration-2' : ''}">${item.name}</h3>
-                    <div class="text-xs font-medium text-warmGray dark:text-darkMuted mt-0.5">日文原名：${item.jpName || ''}</div>
-                  </div>
-                  <button onclick="toggleSouvenirBought('${item.id}')"
-                          class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs transition ${btnStyle}">
+                <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                  <span class="px-2 py-0.5 rounded bg-sand dark:bg-darkSurface text-slateInk dark:text-darkAmber text-[11px] font-bold">
+                    ${item.category}
+                  </span>
+                  <button onclick="toggleBoughtSouvenir('${item.id}')"
+                          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition ${isBought ? 'bg-sage dark:bg-darkMint text-white dark:text-darkBg' : 'bg-cream hover:bg-sand dark:bg-darkSurface dark:hover:bg-darkBorder text-slateInk dark:text-darkText border border-stone-300 dark:border-darkBorder'}">
                     <i data-lucide="${isBought ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i>
                     <span>${isBought ? '已購買' : '標記已買'}</span>
                   </button>
                 </div>
+
+                <h3 class="text-base font-bold leading-snug ${isBought ? 'line-through text-warmGray dark:text-darkMuted' : 'text-slateInk dark:text-white'}">
+                  ${item.name}
+                </h3>
+                <div class="text-xs text-warmGray dark:text-darkMuted mt-0.5">${item.jpName}</div>
               </div>
             </div>
 
-            <!-- 包裝外觀辨識重點提示框 -->
-            <div class="mt-3 p-2.5 rounded-xl bg-amber-50/70 dark:bg-darkAmber/10 border border-amber-200/70 dark:border-darkAmber/30 text-xs text-slateInk/95 dark:text-darkText/95 flex items-start gap-2">
-              <i data-lucide="package-search" class="w-4 h-4 text-amber-700 dark:text-darkAmber shrink-0 mt-0.5"></i>
-              <span><strong class="text-amber-900 dark:text-darkAmber">包裝辨識特徵：</strong>${item.packFeature || ''}</span>
+            <div class="mt-3 space-y-1.5 text-xs text-slateInk/90 dark:text-darkText/90 leading-relaxed">
+              <div class="px-2.5 py-1.5 rounded-lg bg-emerald-50/80 dark:bg-darkMint/10 text-emerald-900 dark:text-darkMint font-semibold">
+                ${item.customsNote}
+              </div>
+              <div><strong class="dark:text-white">購買地點：</strong>${item.where}</div>
+              <div><strong class="dark:text-white">包裝辨識：</strong>${item.packFeature}</div>
+              <p class="text-slateInk/85 dark:text-darkText/85 pt-0.5">${item.desc}</p>
             </div>
 
-            <div class="text-xs font-semibold text-sage dark:text-darkMint mt-2.5 flex items-center gap-1">
-              <i data-lucide="store" class="w-3.5 h-3.5 shrink-0"></i>
-              <span>購買地點：${item.where}</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slateInk/85 dark:text-darkText/90 mt-1.5 leading-relaxed">${item.desc}</p>
-
-            <!-- 導航與實物包裝照查詢雙按鈕 -->
-            <div class="mt-3 flex flex-wrap gap-2">
+            <div class="mt-3 pt-2.5 border-t border-stone-100 dark:border-darkBorder flex flex-wrap items-center justify-end gap-2">
+              <a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.imgQuery)}"
+                 target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-cream hover:bg-sand dark:bg-darkSurface dark:hover:bg-darkBorder border border-stone-200 dark:border-darkBorder text-slateInk dark:text-darkText text-xs font-medium transition">
+                <i data-lucide="image" class="w-3.5 h-3.5 text-sage dark:text-darkMint"></i>
+                <span>看實物照片</span>
+              </a>
               <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}"
                  target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream hover:bg-sand dark:bg-darkSurface dark:hover:bg-darkBorder border border-stone-200 dark:border-darkBorder text-slateInk dark:text-darkText text-xs font-semibold transition">
-                <i data-lucide="navigation" class="w-3.5 h-3.5 text-terracotta dark:text-darkAmber"></i>
+                 class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slateInk hover:bg-slateInk/90 dark:bg-darkAccent dark:hover:bg-darkAccent/90 text-white text-xs font-semibold transition">
+                <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
                 <span>購買地點導航</span>
-              </a>
-              <a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.imgQuery || item.name)}"
-                 target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100/80 hover:bg-amber-200/80 dark:bg-darkAmber/20 dark:hover:bg-darkAmber/30 border border-amber-300/60 dark:border-darkAmber/40 text-amber-950 dark:text-darkAmber text-xs font-semibold transition">
-                <i data-lucide="image" class="w-3.5 h-3.5"></i>
-                <span>看實體包裝照片</span>
               </a>
             </div>
           </div>
@@ -2905,135 +2887,137 @@
     }
 
     // ==================== 匯率計算機邏輯 ====================
-    function renderQuickFxButtons() {
-      const amounts = [500, 1000, 3000, 5000, 10000, 30000, 50000];
+    const DEFAULT_FX_RATE = 0.2057;
+    const quickAmounts = [500, 1000, 3000, 5000, 10000, 30000, 50000];
+
+    function renderQuickCurrencyButtons() {
       const container = document.getElementById('fx-quick-buttons');
       if (!container) return;
-
-      container.innerHTML = amounts.map(amt => `
-        <button onclick="setQuickJpy(${amt})"
-                class="py-2 px-1.5 rounded-xl bg-cream hover:bg-sand dark:bg-darkSurface dark:hover:bg-darkBorder border border-stone-200/80 dark:border-darkBorder text-xs font-bold font-mono text-slateInk dark:text-darkText transition">
+      container.innerHTML = quickAmounts.map(amt => `
+        <button type="button" onclick="setQuickJpy(${amt})"
+                class="py-2 px-1 rounded-xl bg-cream hover:bg-sand dark:bg-darkSurface dark:hover:bg-darkBorder border border-stone-200 dark:border-darkBorder text-xs font-bold font-mono text-slateInk dark:text-darkText transition">
           ¥${amt.toLocaleString()}
         </button>
       `).join('');
     }
 
     function getCurrentRate() {
-      const rateVal = parseFloat(document.getElementById('fx-rate-input').value);
-      return (!isNaN(rateVal) && rateVal > 0) ? rateVal : 0.2057;
+      const rateEl = document.getElementById('fx-rate-input');
+      const val = parseFloat(rateEl ? rateEl.value : DEFAULT_FX_RATE);
+      return (!isNaN(val) && val > 0) ? val : DEFAULT_FX_RATE;
     }
 
-    function updateInverseRateDisplay(rate) {
+    function updateInverseRateDisplay() {
+      const rate = getCurrentRate();
       const invEl = document.getElementById('fx-inverse-rate');
-      if (invEl && rate > 0) {
+      if (invEl) {
         invEl.textContent = (1 / rate).toFixed(4);
       }
     }
 
     function handleRateChange() {
       const rate = getCurrentRate();
-      updateInverseRateDisplay(rate);
+      updateInverseRateDisplay();
       try {
-        localStorage.setItem(FX_RATE_STORAGE_KEY, rate.toString());
+        localStorage.setItem(FX_RATE_STORAGE_KEY, String(rate));
       } catch (e) {}
       handleJpyInput();
     }
 
     function resetFxRate() {
-      const rateInput = document.getElementById('fx-rate-input');
-      if (rateInput) {
-        rateInput.value = '0.2057';
-        handleRateChange();
-        showToast('已重設匯率為 1 JPY = 0.2057 TWD');
+      const rateEl = document.getElementById('fx-rate-input');
+      if (rateEl) rateEl.value = DEFAULT_FX_RATE;
+      handleRateChange();
+      showToast(`已重設匯率為 ${DEFAULT_FX_RATE}`);
+    }
+
+    function handleJpyInput() {
+      const jpyEl = document.getElementById('fx-jpy-input');
+      const twdEl = document.getElementById('fx-twd-input');
+      const taxToggle = document.getElementById('fx-tax-toggle');
+      const taxBadge = document.getElementById('fx-tax-badge');
+      const taxDetail = document.getElementById('fx-tax-calc-detail');
+      if (!jpyEl || !twdEl) return;
+
+      const rawJpy = parseFloat(jpyEl.value);
+      if (isNaN(rawJpy) || rawJpy < 0) {
+        twdEl.value = '';
+        if (taxDetail) taxDetail.textContent = '';
+        return;
+      }
+
+      const rate = getCurrentRate();
+      const withTax = taxToggle && taxToggle.checked;
+      const effectiveJpy = withTax ? Math.round(rawJpy * 1.1) : rawJpy;
+      const twdVal = Math.round(effectiveJpy * rate);
+
+      twdEl.value = twdVal;
+      if (taxBadge) {
+        taxBadge.classList.toggle('hidden', !withTax);
+      }
+      if (taxDetail) {
+        taxDetail.textContent = withTax ? `含稅 ¥${effectiveJpy.toLocaleString()}` : '';
       }
     }
 
-    function setQuickJpy(amt) {
-      const jpyInput = document.getElementById('fx-jpy-input');
-      if (jpyInput) {
-        jpyInput.value = amt;
+    function handleTwdInput() {
+      const jpyEl = document.getElementById('fx-jpy-input');
+      const twdEl = document.getElementById('fx-twd-input');
+      const taxToggle = document.getElementById('fx-tax-toggle');
+      const taxDetail = document.getElementById('fx-tax-calc-detail');
+      if (!jpyEl || !twdEl) return;
+
+      const rawTwd = parseFloat(twdEl.value);
+      if (isNaN(rawTwd) || rawTwd < 0) {
+        jpyEl.value = '';
+        if (taxDetail) taxDetail.textContent = '';
+        return;
+      }
+
+      const rate = getCurrentRate();
+      const withTax = taxToggle && taxToggle.checked;
+      const totalJpy = rawTwd / rate;
+      const baseJpy = withTax ? Math.round(totalJpy / 1.1) : Math.round(totalJpy);
+
+      jpyEl.value = baseJpy;
+      if (taxDetail) {
+        taxDetail.textContent = withTax ? `含稅 ¥${Math.round(totalJpy).toLocaleString()}` : '';
+      }
+    }
+
+    function handleTaxToggle() {
+      handleJpyInput();
+    }
+
+    function setQuickJpy(amount) {
+      const jpyEl = document.getElementById('fx-jpy-input');
+      if (jpyEl) {
+        jpyEl.value = amount;
         handleJpyInput();
       }
     }
 
     function clearFxInputs() {
-      document.getElementById('fx-jpy-input').value = '';
-      document.getElementById('fx-twd-input').value = '';
-      document.getElementById('fx-tax-calc-detail').textContent = '';
-    }
-
-    function handleTaxToggle() {
-      const isTaxed = document.getElementById('fx-tax-toggle').checked;
-      const badge = document.getElementById('fx-tax-badge');
-      if (badge) {
-        if (isTaxed) {
-          badge.classList.remove('hidden');
-        } else {
-          badge.classList.add('hidden');
-        }
-      }
-      handleJpyInput();
-    }
-
-    function handleJpyInput() {
-      const rate = getCurrentRate();
-      const jpyRaw = parseFloat(document.getElementById('fx-jpy-input').value);
-      const isTaxed = document.getElementById('fx-tax-toggle').checked;
-      const twdInput = document.getElementById('fx-twd-input');
-      const detailEl = document.getElementById('fx-tax-calc-detail');
-
-      if (isNaN(jpyRaw) || jpyRaw < 0) {
-        twdInput.value = '';
-        if (detailEl) detailEl.textContent = '';
-        return;
-      }
-
-      const effectiveJpy = isTaxed ? jpyRaw * 1.1 : jpyRaw;
-      const twdVal = Math.round(effectiveJpy * rate);
-      twdInput.value = twdVal;
-
-      if (detailEl) {
-        detailEl.textContent = isTaxed
-          ? `含稅價：¥${Math.round(effectiveJpy).toLocaleString()}`
-          : '';
-      }
-    }
-
-    function handleTwdInput() {
-      const rate = getCurrentRate();
-      const twdRaw = parseFloat(document.getElementById('fx-twd-input').value);
-      const isTaxed = document.getElementById('fx-tax-toggle').checked;
-      const jpyInput = document.getElementById('fx-jpy-input');
-      const detailEl = document.getElementById('fx-tax-calc-detail');
-
-      if (isNaN(twdRaw) || twdRaw < 0) {
-        jpyInput.value = '';
-        if (detailEl) detailEl.textContent = '';
-        return;
-      }
-
-      const effectiveJpy = twdRaw / rate;
-      const baseJpy = isTaxed ? (effectiveJpy / 1.1) : effectiveJpy;
-      jpyInput.value = Math.round(baseJpy);
-
-      if (detailEl) {
-        detailEl.textContent = isTaxed
-          ? `含稅價：¥${Math.round(effectiveJpy).toLocaleString()}`
-          : '';
-      }
+      const jpyEl = document.getElementById('fx-jpy-input');
+      const twdEl = document.getElementById('fx-twd-input');
+      const taxDetail = document.getElementById('fx-tax-calc-detail');
+      if (jpyEl) jpyEl.value = '';
+      if (twdEl) twdEl.value = '';
+      if (taxDetail) taxDetail.textContent = '';
     }
 
     function copyCurrencyResult() {
+      const jpyVal = document.getElementById('fx-jpy-input')?.value || '0';
+      const twdVal = document.getElementById('fx-twd-input')?.value || '0';
       const rate = getCurrentRate();
-      const jpy = document.getElementById('fx-jpy-input').value || '0';
-      const twd = document.getElementById('fx-twd-input').value || '0';
-      const isTaxed = document.getElementById('fx-tax-toggle').checked;
-      const taxNote = isTaxed ? '（已加計 10% 消費稅）' : '';
-      const summary = `日圓換算：¥${Number(jpy).toLocaleString()} JPY${taxNote} ≈ NT$${Number(twd).toLocaleString()} TWD（匯率 ${rate}）`;
-      copyText(summary, '已複製匯率換算結果');
+      const withTax = document.getElementById('fx-tax-toggle')?.checked;
+      const text = withTax
+        ? `日圓未稅 ¥${Number(jpyVal).toLocaleString()}（含10%稅 ¥${Math.round(Number(jpyVal) * 1.1).toLocaleString()}）≈ 新台幣 NT$${Number(twdVal).toLocaleString()}（匯率 ${rate}）`
+        : `日圓 ¥${Number(jpyVal).toLocaleString()} ≈ 新台幣 NT$${Number(twdVal).toLocaleString()}（匯率 ${rate}）`;
+      copyText(text, '已複製匯率試算結果');
     }
 
-    // ==================== 行李檢查清單互動 ====================
+    // ==================== 行前檢查清單邏輯 ====================
     function saveChecklist() {
       try {
         localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(checklistItems));
@@ -3042,28 +3026,28 @@
 
     function renderChecklist() {
       const container = document.getElementById('checklist-container');
+      const progressText = document.getElementById('checklist-progress-text');
+      const progressBar = document.getElementById('checklist-progress-bar');
       if (!container) return;
 
-      const completed = checklistItems.filter(i => i.checked).length;
       const total = checklistItems.length;
-      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+      const checkedCount = checklistItems.filter(i => i.checked).length;
+      const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
 
-      const textEl = document.getElementById('checklist-progress-text');
-      const barEl = document.getElementById('checklist-progress-bar');
-      if (textEl) textEl.textContent = `${completed} / ${total} (${pct}%)`;
-      if (barEl) barEl.style.width = `${pct}%`;
+      if (progressText) progressText.textContent = `${checkedCount} / ${total}`;
+      if (progressBar) progressBar.style.width = `${pct}%`;
 
       container.innerHTML = checklistItems.map((item, idx) => `
-        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-cream dark:bg-darkSurface border border-stone-200/70 dark:border-darkBorder">
-          <label class="flex items-center gap-3 cursor-pointer flex-1 select-none">
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl border transition ${item.checked ? 'bg-emerald-50/50 dark:bg-darkMint/10 border-emerald-200 dark:border-darkMint/30' : 'bg-cream dark:bg-darkSurface border-stone-200/70 dark:border-darkBorder'}">
+          <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0 select-none">
             <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleChecklistItem(${idx})"
                    class="w-4 h-4 rounded accent-sage dark:accent-darkMint cursor-pointer shrink-0">
-            <span class="text-xs sm:text-sm ${item.checked ? 'line-through text-warmGray dark:text-darkMuted' : 'text-slateInk dark:text-darkText font-medium'}">
+            <span class="text-xs sm:text-sm leading-snug ${item.checked ? 'line-through text-warmGray dark:text-darkMuted' : 'text-slateInk dark:text-darkText'}">
               ${item.text}
             </span>
           </label>
-          <button onclick="deleteChecklistItem(${idx})" class="p-1 text-warmGray dark:text-darkMuted hover:text-terracotta dark:hover:text-rose-400 transition" title="刪除項目">
-            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          <button onclick="deleteChecklistItem(${idx})" class="p-1 text-warmGray hover:text-terracotta dark:text-darkMuted dark:hover:text-darkAccent shrink-0" title="刪除項目">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
           </button>
         </div>
       `).join('');
@@ -3081,18 +3065,14 @@
     function addChecklistItem(e) {
       e.preventDefault();
       const input = document.getElementById('new-checklist-input');
+      if (!input) return;
       const val = input.value.trim();
       if (!val) return;
-      checklistItems.unshift({
-        id: 'chk-' + Date.now(),
-        text: val,
-        checked: false
-      });
+      checklistItems.push({ id: `chk-${Date.now()}`, text: val, checked: false });
       input.value = '';
       saveChecklist();
       renderChecklist();
       lucide.createIcons();
-      showToast('已新增至出發前檢查清單');
     }
 
     function deleteChecklistItem(idx) {
@@ -3107,23 +3087,23 @@
       saveChecklist();
       renderChecklist();
       lucide.createIcons();
-      showToast('已重置預設檢查清單');
+      showToast('已重置預設行前檢查清單');
     }
 
-    // ==================== 剪貼簿複製與 Toast 提示 ====================
+    // ==================== 剪貼簿與 Toast 通知 ====================
     let toastTimer = null;
 
     function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-msg');
-      if (!toast || !toastMsg) return;
-      toastMsg.textContent = msg;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
+      const toastEl = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      if (!toastEl || !msgEl) return;
+      msgEl.textContent = msg;
+      toastEl.classList.remove('opacity-0');
+      toastEl.classList.add('opacity-100');
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
+        toastEl.classList.remove('opacity-100');
+        toastEl.classList.add('opacity-0');
       }, 2400);
     }
 
@@ -3137,30 +3117,29 @@
       try {
         document.execCommand('copy');
         showToast(successMsg || '已複製到剪貼簿');
-      } catch (err) {
-        showToast('複製失敗，請手動選取複製');
+      } catch (e) {
+        showToast('複製失敗，請手動選取文字');
       }
       document.body.removeChild(textarea);
     }
 
     function copyShareSummary() {
-      const summaryText = [
-        "【2026 福岡五天四夜家族旅遊手冊】",
-        "日期：2026/12/15 (二) – 12/19 (六)｜4人同行",
-        "去程：12/15 (二) 星宇 JX842 桃園 07:45 → 福岡 11:00",
-        "回程：12/19 (六) 星宇 JX843 福岡 12:10 → 桃園 13:50",
-        "住宿：THE BLOSSOM HAKATA Premier（四晚連住）",
-        "・Day 1 12/15 (二)：人形町今半壽喜燒・博多運河城 ＋ JR博多站前聖誕市集",
-        "・Day 2 12/16 (三)：九州新幹線熊本城 ＋ 城彩苑",
-        "・Day 3 12/17 (四)：柳川暖桌遊船・蒸籠鰻魚飯 ＋ 太宰府天滿宮",
-        "・Day 4 12/18 (五)：大濠公園・福岡塔 ＋ 天神商圈與抹茶採買",
-        "・Day 5 12/19 (六)：博多最後伴手禮採買 ➔ 福岡機場返台"
+      const summary = [
+        "【2026 福岡五天四夜家族旅遊手冊｜12/15–12/19】",
+        "✈️ 去程 12/15 (二) 星宇 JX842 07:45 TPE → 11:00 FUK",
+        "✈️ 回程 12/19 (六) 星宇 JX843 12:10 FUK → 13:50 TPE",
+        "🏨 連住飯店：THE BLOSSOM HAKATA Premier（博多站步行7分）",
+        "📅 Day 1 (12/15)：人形町今半壽喜燒 → 博多運河城(含新開幕東大樓) → 前田屋牛腸鍋 → 博多聖誕市集",
+        "📅 Day 2 (12/16)：九州新幹線 → 熊本城天守閣 → 城彩苑 → SAKURA MACHI 櫻町購物中心 → 博多拉麵",
+        "📅 Day 3 (12/17)：西鐵觀光套票 → 柳川暖桌遊船 → 元祖本吉屋鰻魚飯 → 太宰府天滿宮＆梅枝餅",
+        "📅 Day 4 (12/18)：大濠公園 → 福岡塔 → 天神地下街＆終極抹茶地圖採買 → 黒毛和牛 博多牛まぶし 武蔵 天神店",
+        "📅 Day 5 (12/19)：博多站最後伴手禮採買 → 福岡機場免稅店 → 平安返台"
       ].join("\n");
-      copyText(summaryText, '已複製五天四夜行程摘要（可貼至家族 LINE 群組）');
+      copyText(summary, '已複製五天四夜家族旅遊行程摘要！');
     }
 
     // ==================== 頁面初始化 ====================
-    document.addEventListener('DOMContentLoaded', () => {
+    window.onload = function () {
       loadSavedState();
       renderDayPills();
       renderDayContent(currentDay);
@@ -3168,12 +3147,12 @@
       renderFoodList();
       renderSouvenirFilters();
       renderSouvenirList();
-      renderQuickFxButtons();
-      updateInverseRateDisplay(getCurrentRate());
+      renderQuickCurrencyButtons();
+      updateInverseRateDisplay();
       handleJpyInput();
       renderChecklist();
       lucide.createIcons();
-    });
+    };
   </script>
 </body>
 </html>
